@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dp34vw18spk8"]
+
+[ext_resource type="Script" uid="uid://b46hf7opoco4r" path="res://globals/sound_manager/sound_manager.gd" id="1_fyjx2"]
+[ext_resource type="AudioStream" uid="uid://b8m3eivh1sfun" path="res://sounds/key_strokes/stroke_01.ogg" id="2_qu4yp"]
+[ext_resource type="AudioStream" uid="uid://c8032hb85ul87" path="res://sounds/key_strokes/stroke_02.ogg" id="3_2a5cl"]
+[ext_resource type="AudioStream" uid="uid://bppifj0voyh8u" path="res://sounds/key_strokes/stroke_03.ogg" id="4_hgqfu"]
+[ext_resource type="AudioStream" uid="uid://dx0gn6rilot6p" path="res://sounds/key_strokes/stroke_04.ogg" id="5_dmdnw"]
+[ext_resource type="AudioStream" uid="uid://cv1o8qmxvlyxk" path="res://sounds/key_strokes/stroke_05.ogg" id="6_gbcdf"]
+[ext_resource type="AudioStream" uid="uid://bpcjjh3d5yp2h" path="res://sounds/key_strokes/stroke_06.ogg" id="7_0xjot"]
+[ext_resource type="AudioStream" uid="uid://d15xcien0tlop" path="res://sounds/key_strokes/stroke_07.ogg" id="8_x6p0s"]
+[ext_resource type="AudioStream" uid="uid://iqe7comfjx43" path="res://sounds/key_strokes/stroke_08.ogg" id="9_m0av4"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_servx"]
+random_pitch = 1.0594631
+random_volume_offset_db = 4.0
+streams_count = 8
+stream_0/stream = ExtResource("2_qu4yp")
+stream_1/stream = ExtResource("3_2a5cl")
+stream_2/stream = ExtResource("4_hgqfu")
+stream_3/stream = ExtResource("5_dmdnw")
+stream_4/stream = ExtResource("6_gbcdf")
+stream_5/stream = ExtResource("7_0xjot")
+stream_6/stream = ExtResource("8_x6p0s")
+stream_7/stream = ExtResource("9_m0av4")
+
+[node name="SoundManager" type="Node" unique_id=1300959645]
+process_mode = 3
+script = ExtResource("1_fyjx2")
+
+[node name="KeystrokeAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1559666156]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_servx")
+bus = &"SoundEffects"
