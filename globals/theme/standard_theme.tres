@@ -1,0 +1,25 @@
+[gd_resource type="Theme" format=3 uid="uid://cmfoothcd01hf"]
+
+[ext_resource type="FontFile" uid="uid://mr45eu28e4nk" path="res://globals/fonts/m5x7.ttf" id="1_ou1b0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7j45k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ou1b0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aqvab"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l1067"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6kd5v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hkpvv"]
+
+[resource]
+default_font = ExtResource("1_ou1b0")
+default_font_size = 32
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_7j45k")
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_ou1b0")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_aqvab")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_l1067")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_6kd5v")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_hkpvv")
