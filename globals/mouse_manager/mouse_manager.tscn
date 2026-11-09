@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bd7kb78whgg11"]
+
+[ext_resource type="Script" uid="uid://p6cvcp2ebujt" path="res://globals/mouse_manager/mouse_manager.gd" id="1_va6kv"]
+[ext_resource type="PackedScene" uid="uid://c3wsmorno551v" path="res://objects/fake_cursor/fake_cursor.tscn" id="2_qjgoe"]
+
+[node name="MouseManager" type="Node2D" unique_id=1881522579]
+process_mode = 3
+z_index = 100
+script = ExtResource("1_va6kv")
+
+[node name="FakeCursor" parent="." unique_id=51647325 instance=ExtResource("2_qjgoe")]
+unique_name_in_owner = true
