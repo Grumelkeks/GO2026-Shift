@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c0n3o0ekkik5p"]
+
+[ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_rxeyc"]
+[ext_resource type="Script" uid="uid://bgwrff48hy8em" path="res://ui/menus/minigames/minigame_buttons.gd" id="2_inhgh"]
+
+[node name="MinigameButtons" unique_id=1209737737 instance=ExtResource("1_rxeyc")]
+script = ExtResource("2_inhgh")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=1680726451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Control/MarginContainer" index="0" unique_id=662203519]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="YesButton" type="Button" parent="VBoxContainer/Control/MarginContainer/HBoxContainer" index="0" unique_id=309022290]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Yes"
+
+[node name="Control" type="Control" parent="VBoxContainer/Control/MarginContainer/HBoxContainer" index="1" unique_id=1964167040]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NoButton" type="Button" parent="VBoxContainer/Control/MarginContainer/HBoxContainer" index="2" unique_id=924639200]
+unique_name_in_owner = true
+layout_mode = 2
+text = "No"
