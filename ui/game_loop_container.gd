@@ -1,6 +1,8 @@
 extends VBoxContainer
 class_name GameLoopContainer
 
+signal done(won: bool)
+
 var bit_map : Array[bool] = []
 var hacking_array : Array[HackingRow] = []
 var current_hack_pointer : int = 0
@@ -45,10 +47,10 @@ func _build_hacking_rows():
 	hacking_array[current_hack_pointer - 1].set_next()
 
 func _fail():
-	print("fail")
+	done.emit(false)
 
 func _win():
-	print("win")
+	done.emit(true)
 
 func _next(side : HackingRow.SIDE):
 	current_hack_pointer -= 1
