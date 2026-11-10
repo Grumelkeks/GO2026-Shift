@@ -1,6 +1,12 @@
 extends HBoxContainer
 class_name HackingRow
 
+enum SIDE {
+	Left = 0,
+	Right = 1,
+	None = 2,
+}
+
 @export var tree_trunk := "|<>|"
 @export var left_branch := "<<<<"
 @export var right_branch := ">>>>"
@@ -17,10 +23,7 @@ class_name HackingRow
 
 var labels : Array[Label] = []
 
-var side : bool = 0
-# if sideless == 1 -> generates without a side
-# (so the tree starts without branches)
-var sideless : bool = 0
+var side : SIDE = SIDE.Left
 # the n-th hacking row; starts at the highest and goes to 0
 var number : int = 1
 
@@ -30,10 +33,9 @@ func _ready() -> void:
 	_reset_row()
 	_build_row()
 
-func set_hacking_row(_side : bool, _number : int, _sideless : bool = 0):
+func set_hacking_row(_side : SIDE, _number : int):
 	side = _side
 	number = _number
-	sideless = _sideless
 
 func _reset_row():
 	for label in labels:
@@ -45,22 +47,24 @@ func _build_row() -> void:
 	row_num_r.text = str(number)
 	label_m.text = tree_trunk
 	
-	if sideless:
-		return
-	if side: # right
-		label_r.text = right_branch
-	else: # left
-		label_l.text = left_branch
+	match side:
+		SIDE.Right: 
+			label_r.text = right_branch
+		SIDE.Left:
+			label_l.text = left_branch
+		SIDE.None:
+			return
 	
 
 func set_current(_side : bool = 0):
 	for label in labels:
 		label.modulate = Color(1.0, 1.0, 1.0, 0.2)
-		
-	if _side: # right
-		label_r.text = character
-	else: # left
-		label_l.text = character
+	
+	match _side:
+		SIDE.Right: 
+			label_r.text = character
+		SIDE.Left:
+			label_l.text = character
 	# reset pointers
 	pointer_l.text = ""
 	pointer_r.text = ""
@@ -70,9 +74,6 @@ func set_next():
 	pointer_r.text = "   <"
 
 func check_for_collision(_side) -> bool:
-	if sideless:
-		return false
-	
 	if _side == side:
 		return true
 	else:
