@@ -3,6 +3,8 @@ class_name GameLoopContainer
 
 signal done(won: bool)
 
+@export var row_count: int = 49
+
 var bit_map : Array[bool] = []
 var hacking_array : Array[HackingRow] = []
 var current_hack_pointer : int = 0
@@ -12,12 +14,16 @@ var warmup_count : int = 3
 
 const HACKING_ROW = preload("uid://djfgeewdao4as")
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	_populate_bit_map()
+func setup() -> void:
+	clear()
+	_populate_bit_map(row_count)
 	_build_hacking_rows()
-	#for child in get_children():
-		#print(child.side)
+
+func clear() -> void:
+	for child in get_children():
+		child.queue_free()
+	bit_map = []
+	hacking_array = []
 
 func _populate_bit_map(length : int = 13) -> void:
 	# 50/50 split for now; maybe we need to change this in the future,
@@ -77,4 +83,6 @@ func _input(event: InputEvent) -> void:
 				_process_input(HackingRow.SIDE.Left)
 			SIDE_RIGHT:
 				_process_input(HackingRow.SIDE.Right)
+	if event.is_action_pressed("down_arrow"):
+		_process_input(HackingRow.SIDE.Right)
 	# TODO: Implementation for alternative controls (e.g. A & D)
