@@ -8,8 +8,8 @@ enum SIDE {
 }
 
 @export var tree_trunk := "|<>|"
-@export var left_branch := "<<<<"
-@export var right_branch := ">>>>"
+@export var left_branch := ">>>>"
+@export var right_branch := "<<<<"
 @export var character := "@"
 
 @onready var pointer_l: Label = %PointerL
