@@ -2,7 +2,7 @@ class_name EffectCamera2D extends Camera2D
 
 @export_category("Mouse Follow")
 @export var follow_sensitivity : float = 0.02;
-@export var follow_speed : float = 120;
+@export var follow_speed : float = 100;
 
 @export_category("Camera Shake")
 @export var std_period : float = 0.1
@@ -15,12 +15,12 @@ func _ready() -> void:
 	anchor_mode = Camera2D.ANCHOR_MODE_FIXED_TOP_LEFT
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		target_pos = MouseManager.fake_cursor.get_pos() * follow_sensitivity
 	if event.is_action_pressed("ui_accept"):
 		camera_shake()
 
 func _process(delta: float) -> void:
+	target_pos = MouseManager.fake_cursor.get_pos() * follow_sensitivity
+	
 	offset.x = move_toward(offset.x, target_pos.x, follow_speed * delta);
 	offset.y = move_toward(offset.y, target_pos.y, follow_speed * delta);
 
