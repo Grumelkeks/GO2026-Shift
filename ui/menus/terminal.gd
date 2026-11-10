@@ -10,6 +10,12 @@ extends Control
 
 const MINIGAME_POP_UP = preload("uid://bcak5mp18dghp")
 
+@onready var scroll_container_2: ScrollContainer = $MarginContainer/ScrollContainer2
+@onready var game_loop_container: GameLoopContainer = $MarginContainer/ScrollContainer2/GameLoopContainer
+
+func _process(delta: float) -> void:
+	scroll_container_2.ensure_control_visible(game_loop_container.hacking_array.back())
+
 func _ready() -> void:
 	on_history_container_start()
 	
