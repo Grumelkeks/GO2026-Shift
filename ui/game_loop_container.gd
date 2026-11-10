@@ -1,30 +1,80 @@
 extends VBoxContainer
 class_name GameLoopContainer
 
-var hacking_array : Array[bool] = []
+var bit_map : Array[bool] = []
+var hacking_array : Array[HackingRow] = []
+var current_hack_pointer : int = 0
+
+# number of sideless trunk pieces appended to the array
+var warmup_count : int = 3
 
 const HACKING_ROW = preload("uid://djfgeewdao4as")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_populate_hacking_array()
+	_populate_bit_map()
 	_build_hacking_rows()
 	#for child in get_children():
 		#print(child.side)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
-func _populate_hacking_array(length : int = 13) -> void:
+func _populate_bit_map(length : int = 13) -> void:
 	# 50/50 split for now; maybe we need to change this in the future,
 	# e.g. to have a higher change of same booleans in a row
 	for i in range(length):
-		hacking_array.append(randi_range(0,1))
+		bit_map.append(randi_range(0,1))
 
 func _build_hacking_rows():
-	for i in range(hacking_array.size()):
-		var side = hacking_array[i]
+	for i in range(bit_map.size()):
+		var side = bit_map[i]
 		var row : HackingRow = HACKING_ROW.instantiate()
 		row.set_hacking_row(side, i)
+		hacking_array.append(row)
 		self.add_child(row)
+	
+	# Add n sideless trunk pieces as warmup
+	for i in range(warmup_count):
+		var row : HackingRow = HACKING_ROW.instantiate()
+		row.set_hacking_row(0, bit_map.size() + i, 1)
+		hacking_array.append(row)
+		self.add_child(row)
+		
+	# So we can begin from the end and pop
+	current_hack_pointer = hacking_array.size() - 1
+	
+	hacking_array[current_hack_pointer].set_current()
+	hacking_array[current_hack_pointer - 1].set_next()
+
+func _fail():
+	print("fail")
+
+func _win():
+	print("win")
+
+func _next(side : bool):
+	current_hack_pointer -= 1
+	# pop the last 
+	var current_row = hacking_array.pop_back()
+	current_row.queue_free()
+	hacking_array[current_hack_pointer].set_current(side)
+	hacking_array[current_hack_pointer - 1].set_next()
+
+func _process_input(side : bool):
+	# Assert: 1 -> right, 0 -> left
+	# We never get to -1 because of the winning condition check later
+	if hacking_array[current_hack_pointer - 1].check_for_collision(side):
+		_fail()
+	else:
+		if current_hack_pointer == 0:
+			_win()
+		else:
+			_next(side)
+		
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("shift"):
+		match event.location:
+			SIDE_TOP: # No idea why top and not left???
+				_process_input(0)
+			SIDE_RIGHT:
+				_process_input(1)
+	# TODO: Implementation for alternative controls (e.g. A & D)

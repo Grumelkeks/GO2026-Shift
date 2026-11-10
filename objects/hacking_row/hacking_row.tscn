@@ -28,8 +28,16 @@ custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 
 [node name="TreeContainer" type="HBoxContainer" parent="." unique_id=768871866]
+custom_minimum_size = Vector2(174, 0)
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="PointerL" type="Label" parent="TreeContainer" unique_id=1851653526]
+layout_mode = 2
+size_flags_horizontal = 3
+text = ">   "
+horizontal_alignment = 1
 
 [node name="LabelL" type="Label" parent="TreeContainer" unique_id=835761315]
 layout_mode = 2
@@ -47,6 +55,12 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 text = ">>>>"
+horizontal_alignment = 1
+
+[node name="PointerR" type="Label" parent="TreeContainer" unique_id=278074041]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "   <"
 horizontal_alignment = 1
 
 [node name="VSeparator2" type="VSeparator" parent="." unique_id=1671143439]
