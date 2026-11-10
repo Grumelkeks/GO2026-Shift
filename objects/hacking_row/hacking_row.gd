@@ -56,7 +56,7 @@ func _build_row() -> void:
 			return
 	
 
-func set_current(_side : bool = 0):
+func set_current(_side : SIDE = SIDE.Left):
 	for label in labels:
 		label.modulate = Color(1.0, 1.0, 1.0, 0.2)
 	
@@ -73,7 +73,7 @@ func set_next():
 	pointer_l.text = ">   "
 	pointer_r.text = "   <"
 
-func check_for_collision(_side) -> bool:
+func check_for_collision(_side : SIDE) -> bool:
 	if _side == side:
 		return true
 	else:
