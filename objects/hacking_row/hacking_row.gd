@@ -6,15 +6,14 @@ class_name HackingRow
 @export var right_branch := ">>>>"
 @export var character := "@"
 
-@onready var label_l: Label = $TreeContainer/LabelL
-@onready var label_m: Label = $TreeContainer/LabelM
-@onready var label_r: Label = $TreeContainer/LabelR
+@onready var pointer_l: Label = %PointerL
+@onready var label_l: Label = %LabelL
+@onready var label_m: Label = %LabelM
+@onready var label_r: Label = %LabelR
+@onready var pointer_r: Label = %PointerR
 
-@onready var pointer_l: Label = $TreeContainer/PointerL
-@onready var pointer_r: Label = $TreeContainer/PointerR
-
-@onready var row_num_l: Label = $RowNumL
-@onready var row_num_r: Label = $RowNumR
+@onready var row_num_l: Label = %RowNumL
+@onready var row_num_r: Label = %RowNumR
 
 var labels : Array[Label] = []
 
@@ -24,7 +23,6 @@ var side : bool = 0
 var sideless : bool = 0
 # the n-th hacking row; starts at the highest and goes to 0
 var number : int = 1
-var current : bool = 0 #deprecated
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
