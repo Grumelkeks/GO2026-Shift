@@ -20,7 +20,6 @@ func clear() -> void:
 			label_child.queue_free()
 
 func add_welcome_text() -> void:
-	clear()
 	add_animated_history_line(WELCOME_TEXT)
 
 func init_label(label: Label, text: String) -> void:
@@ -36,6 +35,8 @@ func add_history_line(text: String) -> void:
 	done.emit()
 
 func add_animated_history_line(text: String) -> void:
+	clear()
+	
 	start.emit()
 	var animated_label := AnimatedLabel.new()
 	init_label(animated_label, text)
