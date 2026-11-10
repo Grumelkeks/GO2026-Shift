@@ -15,16 +15,18 @@ const MINIGAME_POP_UP = preload("uid://bcak5mp18dghp")
 
 var state : STATES = STATES.Term:
 	set(new_state):
-		state = new_state
-		match state:
+		match new_state:
 			STATES.Term:
 				deactivate_all()
 				activate_container(terminal)
 			STATES.Game:
+				if state == STATES.Term: #previous state
+					scroll_container_game_loop.game_loop_container.setup()
 				deactivate_all()
 				activate_container(scroll_container_game_loop)
 			STATES.MiniGame:
 				deactivate_all()
+		state = new_state
 
 var minigame_pop_up : MinigamePopUp
 
