@@ -2,7 +2,7 @@ class_name StickyKeyManager extends Node
 
 signal activate
 
-@export var max_time : float = 2
+@export var max_time : float = 2.0
 @export var min_count : int = 5
 
 var count : int = 0 : set = set_count
