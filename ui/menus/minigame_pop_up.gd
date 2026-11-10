@@ -1,13 +1,15 @@
 class_name MinigamePopUp extends Control
 
+signal done(won: bool)
+
 @onready var minigame_container: MarginContainer = %MinigameContainer
 
 var minigame: Minigame:
 	set(new_minigame):
 		minigame = new_minigame
 		if minigame:
-			minigame.won.connect(on_won)
-			minigame.lost.connect(on_lost)
+			minigame.won.connect(func(): done.emit(true))
+			minigame.lost.connect(func(): done.emit(false))
 
 var minigames: Array[PackedScene] = [
 	#preload("uid://c0n3o0ekkik5p"),
@@ -19,10 +21,5 @@ func _ready() -> void:
 	minigame = minigames.pick_random().instantiate()
 	minigame_container.add_child(minigame)
 
-func on_won() -> void:
-	get_tree().paused = false
-	queue_free()
-
-func on_lost() -> void:
-	get_tree().paused = false
+func delete() -> void:
 	queue_free()
