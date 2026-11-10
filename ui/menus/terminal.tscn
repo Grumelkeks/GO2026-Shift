@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dp16thn636qhl" path="res://ui/menus/history_output_container.gd" id="4_c0whc"]
 [ext_resource type="Script" uid="uid://dokmmm14mwtuf" path="res://objects/input_row/input_row.gd" id="6_lsenf"]
 [ext_resource type="Script" uid="uid://db557jn5dhtk8" path="res://objects/sticky_key_manager/sticky_key_manager.gd" id="7_07hsb"]
+[ext_resource type="PackedScene" uid="uid://dcfiqsvnpbxcs" path="res://ui/game_loop_container.tscn" id="7_erex3"]
 [ext_resource type="Script" uid="uid://cm163k627b2m3" path="res://objects/fake_cursor_spawn_marker/fake_cursor_spawn_marker.gd" id="8_qisn1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8vrlf"]
@@ -96,6 +97,10 @@ keep_editing_on_text_submit = true
 expand_to_text_length = true
 flat = true
 caret_blink = true
+
+[node name="GameLoopContainer" parent="MarginContainer" unique_id=78225623 instance=ExtResource("7_erex3")]
+layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="StickyKeyManager" type="Node" parent="." unique_id=575469532]
 unique_name_in_owner = true
