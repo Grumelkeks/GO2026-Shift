@@ -64,11 +64,9 @@ func _process_input(side : bool):
 	if hacking_array[current_hack_pointer - 1].check_for_collision(side):
 		_fail()
 	else:
+		_next(side)
 		if current_hack_pointer == 0:
 			_win()
-		else:
-			_next(side)
-		
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("shift"):
