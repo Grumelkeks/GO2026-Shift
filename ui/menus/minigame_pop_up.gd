@@ -11,14 +11,8 @@ var minigame: Minigame:
 			minigame.won.connect(func(): done.emit(true))
 			minigame.lost.connect(func(): done.emit(false))
 
-var minigames: Array[PackedScene] = [
-	#preload("uid://c0n3o0ekkik5p"),
-	#preload("uid://bg75hftwes842"),
-	preload("uid://cl2361e62ld3f")
-]
-
 func _ready() -> void:
-	minigame = minigames.pick_random().instantiate()
+	minigame = GlobalVariables.minigames_dict[GlobalVariables.minigames.pick_random()].instantiate()
 	minigame_container.add_child(minigame)
 
 func delete() -> void:

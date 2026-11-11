@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://brgoxay4kft2t" path="res://aseprite/PopUpWindow.png" id="1_l660v"]
 [ext_resource type="Script" uid="uid://df8kmhquxpbn1" path="res://ui/menus/minigame_pop_up.gd" id="1_o23dd"]
 
-[node name="MinigamePopUp" type="Control" unique_id=1680088017]
+[node name="MinigamePopUp" type="Control" unique_id=657567308]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -13,6 +13,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o23dd")
+metadata/_custom_type_script = "uid://df8kmhquxpbn1"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=124525698]
 custom_minimum_size = Vector2(640, 360)
