@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://0ete8tplmawc"]
+
+[ext_resource type="Script" uid="uid://6st7eor555rn" path="res://objects/fake_mouse_detection_area/fake_mouse_detection_area.gd" id="1_m10vp"]
+
+[node name="FakeMouseDetectionArea" type="Area2D" unique_id=2060105947]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_m10vp")
+metadata/_custom_type_script = "uid://6st7eor555rn"
