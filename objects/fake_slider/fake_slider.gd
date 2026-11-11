@@ -3,6 +3,7 @@ class_name FakeSlider extends Node2D
 
 signal value_changed(value: float)
 
+@export var up_down: bool = false
 @export_range(32, 512, 16) var length: int = 128:
 	set(new_length):
 		length = new_length
@@ -30,6 +31,7 @@ var value: float = 0.5:
 var currently_pressed : bool = false
 
 func _ready() -> void:
+	rotation_degrees = 90 if up_down else 0
 	nine_patch_rect.custom_minimum_size.x = length
 	nine_patch_rect.custom_maximum_size.x = length
 	
@@ -44,6 +46,10 @@ func on_fake_button_released() -> void:
 
 func _process(_delta: float) -> void:
 	if currently_pressed:
-		fake_button.global_position.x = MouseManager.fake_cursor.global_position.x
-		fake_button.position.x = clamp(fake_button.position.x, lower_bound, upper_bound)
+		if up_down:
+			fake_button.global_position.y = MouseManager.fake_cursor.global_position.y
+			fake_button.position.y = clamp(fake_button.position.y, lower_bound, upper_bound)
+		else:
+			fake_button.global_position.x = MouseManager.fake_cursor.global_position.x
+			fake_button.position.x = clamp(fake_button.position.x, lower_bound, upper_bound)
 		value = remap(fake_button.position.x, lower_bound, upper_bound, 0.0, 1.0)

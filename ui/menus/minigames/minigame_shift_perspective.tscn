@@ -17,3 +17,9 @@ scale = Vector2(4, 4)
 unique_name_in_owner = true
 position = Vector2(318, 284)
 length = 256
+
+[node name="FakeSlider2" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=1289265883 instance=ExtResource("4_wlv2m")]
+unique_name_in_owner = true
+position = Vector2(510, 156)
+rotation = 1.5707964
+up_down = true

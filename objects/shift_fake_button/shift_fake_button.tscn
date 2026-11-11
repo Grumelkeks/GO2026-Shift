@@ -4,37 +4,22 @@
 [ext_resource type="Script" uid="uid://bij3nnj6okrw5" path="res://objects/shift_fake_button/shift_fake_button.gd" id="2_aeue0"]
 [ext_resource type="Shader" uid="uid://dnd5k3028icac" path="res://shaders/shift_fake_button.gdshader" id="3_o4n20"]
 [ext_resource type="Texture2D" uid="uid://5soweir6wt3f" path="res://aseprite/ShiftButtonFront.png" id="4_3wl5y"]
-[ext_resource type="Texture2D" uid="uid://c7j6jtkaaggtl" path="res://aseprite/MazeButton.png" id="4_r6w4c"]
 [ext_resource type="Texture2D" uid="uid://yr1lsimdphwt" path="res://aseprite/ShiftButtonBack.png" id="5_r6w4c"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wlv2m"]
-shader = ExtResource("3_o4n20")
-shader_parameter/tiles = 10.0
-shader_parameter/phase = 0.0
-shader_parameter/back_color = Color(0, 0, 0, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_aeue0"]
-shader = ExtResource("3_o4n20")
-shader_parameter/target = ExtResource("4_r6w4c")
-shader_parameter/tiles = 10.0
-shader_parameter/phase = 0.0
-shader_parameter/back_color = Color(0.3, 0.3, 0.3, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kiwuv"]
 shader = ExtResource("3_o4n20")
 shader_parameter/target = ExtResource("4_3wl5y")
-shader_parameter/tiles = 10.0
-shader_parameter/phase = 0.0
+shader_parameter/tiles_x = 10.0
+shader_parameter/phase_x = 0.0
+shader_parameter/tiles_y = 5.0
+shader_parameter/phase_y = 0.0
 shader_parameter/back_color = Color(0.3, 0.3, 0.3, 1)
 
 [node name="ShiftFakeButton" unique_id=784361352 instance=ExtResource("1_3lw73")]
-material = SubResource("ShaderMaterial_wlv2m")
 script = ExtResource("2_aeue0")
+texture = null
 
-[node name="Sprite2D" parent="." index="0" unique_id=2035641931]
-material = SubResource("ShaderMaterial_aeue0")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D" index="0" unique_id=1656414439]
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D" parent_id_path=PackedInt32Array(2035641931) index="0" unique_id=1656414439]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_kiwuv")
 texture = ExtResource("5_r6w4c")
