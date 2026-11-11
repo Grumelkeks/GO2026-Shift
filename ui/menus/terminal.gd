@@ -1,6 +1,7 @@
 class_name Terminal extends ScrollContainer
 
 signal switch_to_game
+signal switch_to_minigame(minigame_name: String)
 
 @onready var history_container: HistoryOutputContainer = %HistoryOutputContainer
 @onready var input_row: InputRow = %InputRow
@@ -21,6 +22,11 @@ func on_command_submitted(prompt: String, new_text: String) -> void:
 func process_command(cmd: String) -> void:
 	var parts = cmd.split(" ", false)
 	if parts.size() == 0:
+		return
+
+	if parts[0] in GlobalVariables.minigames:
+		switch_to_minigame.emit(parts[0])
+		history_container.add_history_line("'%s' got started." % parts[0])
 		return
 	
 	match parts[0].to_lower():
