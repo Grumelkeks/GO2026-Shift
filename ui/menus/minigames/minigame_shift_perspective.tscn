@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cgmc00q75mox7"]
+
+[ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_2kmep"]
+[ext_resource type="Script" uid="uid://b3ty02ohhm5oq" path="res://ui/menus/minigames/minigame_shift_perspective.gd" id="2_hn1yl"]
+[ext_resource type="PackedScene" uid="uid://vwuqq0jxawki" path="res://objects/shift_fake_button/shift_fake_button.tscn" id="3_hn1yl"]
+[ext_resource type="PackedScene" uid="uid://bl27hrpu4ujrg" path="res://objects/fake_slider/fake_slider.tscn" id="4_wlv2m"]
+
+[node name="MinigameShiftPerspective" unique_id=988719515 instance=ExtResource("1_2kmep")]
+script = ExtResource("2_hn1yl")
+
+[node name="ShiftFakeButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=784361352 instance=ExtResource("3_hn1yl")]
+unique_name_in_owner = true
+position = Vector2(318, 156)
+scale = Vector2(4, 4)
+
+[node name="FakeSlider" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="1" unique_id=509076146 instance=ExtResource("4_wlv2m")]
+unique_name_in_owner = true
+position = Vector2(318, 284)
+length = 256
