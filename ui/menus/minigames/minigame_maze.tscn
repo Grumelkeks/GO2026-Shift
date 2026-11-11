@@ -3,23 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_4snms"]
 [ext_resource type="Script" uid="uid://bbe8nm0rsh0jo" path="res://ui/menus/minigames/minigame_maze.gd" id="2_hj2ei"]
 [ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="4_rierm"]
-[ext_resource type="Script" uid="uid://cm163k627b2m3" path="res://objects/fake_cursor_spawn_marker/fake_cursor_spawn_marker.gd" id="5_ewdqt"]
 [ext_resource type="TileSet" uid="uid://dif4irrxke63q" path="res://objects/maze_tile_map_layer/maze_tile_set.tres" id="5_fpugy"]
 [ext_resource type="Script" uid="uid://ccf87ta6040px" path="res://objects/maze_tile_map_layer/maze_tile_map_layer.gd" id="6_fpugy"]
 
-[node name="MinigameMaze" unique_id=1209737737 node_paths=PackedStringArray("fake_cursor_spawn") instance=ExtResource("1_4snms")]
+[node name="MinigameMaze" unique_id=1209737737 instance=ExtResource("1_4snms")]
 script = ExtResource("2_hj2ei")
-fake_cursor_spawn = NodePath("VBoxContainer/Control/FakeCursorSpawnMarker")
 
 [node name="NoButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=1434877793 instance=ExtResource("4_rierm")]
 unique_name_in_owner = true
 
-[node name="FakeCursorSpawnMarker" type="Marker2D" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="1" unique_id=292181663]
-unique_name_in_owner = true
-script = ExtResource("5_ewdqt")
-metadata/_custom_type_script = "uid://cm163k627b2m3"
-
-[node name="MazeTileMapLayer" type="TileMapLayer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=500704978]
+[node name="MazeTileMapLayer" type="TileMapLayer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="1" unique_id=500704978]
 unique_name_in_owner = true
 position = Vector2(38, 42)
 tile_set = ExtResource("5_fpugy")

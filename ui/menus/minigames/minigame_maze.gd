@@ -1,7 +1,6 @@
 extends Minigame
 
 @onready var no_button: FakeButton = %NoButton
-@onready var fake_cursor_spawn_marker: FakeCursorSpawnMarker = %FakeCursorSpawnMarker
 @onready var maze_tile_map_layer: MazeTileMapLayer = %MazeTileMapLayer
 
 func _ready() -> void:
