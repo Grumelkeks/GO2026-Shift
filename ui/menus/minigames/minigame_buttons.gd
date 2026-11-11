@@ -1,7 +1,7 @@
 extends Minigame
 
-@onready var yes_button: Button = %YesButton
-@onready var no_button: Button = %NoButton
+@onready var yes_button: FakeButton = %YesButton
+@onready var no_button: FakeButton = %NoButton
 
 func _ready() -> void:
 	super()
