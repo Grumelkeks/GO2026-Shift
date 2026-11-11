@@ -10,25 +10,26 @@ enum STATES { #State! This! State! Hit the road dude that ain't no state propert
 
 @onready var terminal: Terminal = %Terminal
 @onready var scroll_container_game_loop: ScrollContainerGameLoop = $MarginContainer/ScrollContainerGameLoop
+@onready var minigame_pop_up: MinigamePopUp = %MinigamePopUp
 
-const MINIGAME_POP_UP = preload("uid://bcak5mp18dghp")
-
+var prev_state : STATES
 var state : STATES = STATES.Term:
 	set(new_state):
-		match new_state:
+		prev_state = state
+		state = new_state
+		match state:
 			STATES.Term:
 				deactivate_all()
 				activate_container(terminal)
 			STATES.Game:
-				if state == STATES.Term: #previous state
+				if prev_state == STATES.Term: #previous state
 					scroll_container_game_loop.game_loop_container.setup()
 				deactivate_all()
 				activate_container(scroll_container_game_loop)
 			STATES.MiniGame:
-				deactivate_all()
-		state = new_state
-
-var minigame_pop_up : MinigamePopUp
+				scroll_container_game_loop.process_mode = Node.PROCESS_MODE_DISABLED
+				minigame_pop_up.process_mode = Node.PROCESS_MODE_INHERIT
+				minigame_pop_up.activate()
 
 const LOST_TEXT = "
 STATE! THIS! STATE! Hit the road dude.
@@ -43,30 +44,43 @@ func _ready() -> void:
 	
 	sticky_key_manager.activate.connect(on_sticky_key_manager_active)
 	
-	terminal.switch_to_game.connect(on_terminal_switch_to_game)
-	
+	connect_terminal()
 	scroll_container_game_loop.game_loop_container.done.connect(on_game_done)
+	connect_minigame_pop_up()
+
+func connect_terminal() -> void:
+	terminal.switch_to_game.connect(on_terminal_switch_to_game)
+	terminal.switch_to_minigame.connect(on_terminal_switch_to_minigame)
+
+func connect_minigame_pop_up() -> void:
+	minigame_pop_up.done.connect(on_minigame_done)
+	minigame_pop_up.activity_changed.connect(on_minigame_pop_up_activity_changed)
 
 func activate_container(container: Node) -> void:
 	container.process_mode = Node.PROCESS_MODE_INHERIT
 	container.visible = true
 
+func deactivate_container(container: Node) -> void:
+	container.process_mode = Node.PROCESS_MODE_DISABLED
+	container.visible = false
+
 func deactivate_all() -> void:
-	terminal.process_mode = Node.PROCESS_MODE_DISABLED
-	terminal.visible = false
-	scroll_container_game_loop.process_mode = Node.PROCESS_MODE_DISABLED
-	scroll_container_game_loop.visible = false
+	deactivate_container(terminal)
+	deactivate_container(scroll_container_game_loop)
 
 func on_sticky_key_manager_active() -> void:
 	match state:
 		STATES.Game:
 			state = STATES.MiniGame
-			minigame_pop_up = MINIGAME_POP_UP.instantiate()
-			add_child(minigame_pop_up)
-			minigame_pop_up.done.connect(on_minigame_done)
-			#get_tree().paused = true
 		_:
 			return
+
+func on_terminal_switch_to_game() -> void:
+	state = STATES.Game
+
+func on_terminal_switch_to_minigame(minigame_name: String) -> void:
+	state = STATES.MiniGame
+	minigame_pop_up.activate(minigame_name)
 
 func on_game_done(won: bool) -> void:
 	state = STATES.Term
@@ -77,8 +91,8 @@ func on_game_done(won: bool) -> void:
 			terminal.history_container.add_animated_history_line(LOST_TEXT)
 
 func on_minigame_done(_won: bool) -> void:
-	state = STATES.Game
-	minigame_pop_up.delete()
+	minigame_pop_up.deactivate()
 
-func on_terminal_switch_to_game() -> void:
-	state = STATES.Game
+func on_minigame_pop_up_activity_changed(active: bool) -> void:
+	if not active:
+		state = prev_state
