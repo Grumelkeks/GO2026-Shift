@@ -83,6 +83,6 @@ func _input(event: InputEvent) -> void:
 				_process_input(HackingRow.SIDE.Left)
 			SIDE_RIGHT:
 				_process_input(HackingRow.SIDE.Right)
-	if event.is_action_pressed("down_arrow"):
+	if event.is_action_pressed("y"):
 		_process_input(HackingRow.SIDE.Right)
 	# TODO: Implementation for alternative controls (e.g. A & D)
