@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://oc5ex1t0pwya"]
 
 [ext_resource type="Script" uid="uid://bsodcp7j6yfn5" path="res://ui/menus/minigames/minigame.gd" id="1_k3n16"]
+[ext_resource type="Script" uid="uid://cm163k627b2m3" path="res://objects/fake_cursor_spawn_marker/fake_cursor_spawn_marker.gd" id="2_ymah0"]
 
 [node name="Minigame" type="Control" unique_id=988719515]
 custom_minimum_size = Vector2(636, 344)
@@ -41,3 +42,9 @@ horizontal_alignment = 1
 [node name="Control" type="Control" parent="VBoxContainer" unique_id=1498289272]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="FakeCursorSpawnMarker" type="Marker2D" parent="VBoxContainer" unique_id=639812382]
+unique_name_in_owner = true
+position = Vector2(318, 64)
+script = ExtResource("2_ymah0")
+metadata/_custom_type_script = "uid://cm163k627b2m3"
