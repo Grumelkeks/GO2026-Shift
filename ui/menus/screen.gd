@@ -11,6 +11,7 @@ enum STATES { #State! This! State! Hit the road dude that ain't no state propert
 @onready var terminal: Terminal = %Terminal
 @onready var scroll_container_game_loop: ScrollContainerGameLoop = $MarginContainer/ScrollContainerGameLoop
 @onready var minigame_pop_up: MinigamePopUp = %MinigamePopUp
+@onready var effect_camera_2d: EffectCamera2D = %EffectCamera2D
 
 var prev_state : STATES
 var state : STATES = STATES.Term:
@@ -42,11 +43,14 @@ STATE! THIS! STATE! Yes this is state property.
 func _ready() -> void:
 	state = STATES.Term
 	
-	sticky_key_manager.activate.connect(on_sticky_key_manager_active)
-	
+	connect_sticky_key_manager()
 	connect_terminal()
 	scroll_container_game_loop.game_loop_container.done.connect(on_game_done)
 	connect_minigame_pop_up()
+
+func connect_sticky_key_manager() -> void:
+	sticky_key_manager.activate.connect(on_sticky_key_manager_active)
+	sticky_key_manager.progress_changed.connect(func(progress: float): effect_camera_2d.camera_shake(progress * progress * 4.0, 0.05))
 
 func connect_terminal() -> void:
 	terminal.switch_to_game.connect(on_terminal_switch_to_game)
@@ -90,7 +94,8 @@ func on_game_done(won: bool) -> void:
 		false:
 			terminal.history_container.add_animated_history_line(LOST_TEXT)
 
-func on_minigame_done(_won: bool) -> void:
+func on_minigame_done(won: bool) -> void:
+	print(won)
 	minigame_pop_up.deactivate()
 
 func on_minigame_pop_up_activity_changed(active: bool) -> void:

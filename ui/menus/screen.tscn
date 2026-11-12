@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dlqvctuly3cnt" path="res://objects/effect_camera_2d/effect_camera_2d.gd" id="2_ihwwh"]
 [ext_resource type="Shader" uid="uid://dpfe6mmu68yps" path="res://shaders/crt.gdshader" id="3_1m65g"]
 [ext_resource type="PackedScene" uid="uid://bmkw38wkrsaxk" path="res://ui/menus/terminal.tscn" id="4_1qwq6"]
+[ext_resource type="PackedScene" uid="uid://befk2jt5e0ep7" path="res://ui/menus/desktop.tscn" id="4_ihwwh"]
 [ext_resource type="Script" uid="uid://cy1axfmefk0ga" path="res://ui/menus/scroll_container_game_loop.gd" id="5_1qwq6"]
 [ext_resource type="PackedScene" uid="uid://dcfiqsvnpbxcs" path="res://ui/game_loop_container.tscn" id="7_qlle2"]
 [ext_resource type="Script" uid="uid://db557jn5dhtk8" path="res://objects/sticky_key_manager/sticky_key_manager.gd" id="8_yafo7"]
@@ -51,8 +52,13 @@ theme_override_constants/margin_top = 80
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 104
 
+[node name="Desktop" parent="MarginContainer" unique_id=1782727315 instance=ExtResource("4_ihwwh")]
+visible = false
+layout_mode = 2
+
 [node name="Terminal" parent="MarginContainer" unique_id=1571755649 instance=ExtResource("4_1qwq6")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="ScrollContainerGameLoop" type="ScrollContainer" parent="MarginContainer" unique_id=1149367908]
