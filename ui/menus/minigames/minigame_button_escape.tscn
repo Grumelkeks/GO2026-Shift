@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d2ang6gmhhhts"]
 
 [ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_s7rqo"]
-[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="2_1ci32"]
 [ext_resource type="Script" uid="uid://75ythkblqpgr" path="res://ui/menus/minigames/minigame_button_escape.gd" id="2_26tq8"]
 [ext_resource type="PackedScene" uid="uid://0ete8tplmawc" path="res://objects/fake_mouse_detection_area/fake_mouse_detection_area.tscn" id="3_j65xm"]
+[ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="3_nd806"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_26tq8"]
 radius = 37.0
@@ -16,7 +16,7 @@ button_escape_distance = 256
 bounds = Rect2(64, 48, 508, 216)
 tween_duration = 0.2
 
-[node name="YesButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=784361352 instance=ExtResource("2_1ci32")]
+[node name="YesButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=784361352 instance=ExtResource("3_nd806")]
 unique_name_in_owner = true
 position = Vector2(572, 264)
 
@@ -24,6 +24,10 @@ position = Vector2(572, 264)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -13.0
+offset_right = 18.0
+offset_bottom = 13.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
@@ -33,19 +37,25 @@ text = "Yes"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="NoButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="1" unique_id=1427447651 instance=ExtResource("2_1ci32")]
+[node name="NoButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="1" unique_id=933805391 instance=ExtResource("3_nd806")]
 unique_name_in_owner = true
 position = Vector2(64, 264)
 
-[node name="Label" type="Label" parent="VBoxContainer/Control/NoButton" index="2" unique_id=1277140621]
+[node name="Label" type="Label" parent="VBoxContainer/Control/NoButton" index="2" unique_id=360729450]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -13.0
+offset_right = 18.0
+offset_bottom = 13.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -2)
 text = "No"
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="FakeMouseDetectionArea" parent="VBoxContainer/Control/NoButton" index="3" unique_id=1094034378 instance=ExtResource("3_j65xm")]

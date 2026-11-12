@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://btb3vsna320bh"]
+
+[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="1_dg2jx"]
+[ext_resource type="Texture2D" uid="uid://c7j6jtkaaggtl" path="res://aseprite/MazeButton.png" id="2_2kavo"]
+
+[node name="MazeFakeButton" unique_id=784361352 instance=ExtResource("1_dg2jx")]
+button_texture = ExtResource("2_2kavo")
+
+[node name="ButtonSprite2D" parent="." index="0" unique_id=2035641931]
+texture = ExtResource("2_2kavo")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." index="1" unique_id=1670379297]
+polygon = PackedVector2Array(-31, 10, -31, -10, -30, -10, -30, -12, -29, -12, -29, -13, -28, -13, -28, -14, -26, -14, -26, -15, 26, -15, 26, -14, 28, -14, 28, -13, 29, -13, 29, -12, 30, -12, 30, -10, 31, -10, 31, 10, 30, 10, 30, 12, 29, 12, 29, 13, 28, 13, 28, 14, 26, 14, 26, 15, -26, 15, -26, 14, -28, 14, -28, 13, -29, 13, -29, 12, -30, 12, -30, 10)
