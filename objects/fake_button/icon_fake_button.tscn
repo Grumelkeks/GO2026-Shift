@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c25rybkhn075j"]
+
+[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="1_lr2d0"]
+[ext_resource type="Script" uid="uid://b0ix2f2a11sr" path="res://objects/fake_button/icon_fake_button.gd" id="2_mh7m6"]
+[ext_resource type="Texture2D" uid="uid://cf6dqyg7fx2m7" path="res://aseprite/IconButton.png" id="2_x38m0"]
+
+[node name="IconFakeButton" unique_id=784361352 instance=ExtResource("1_lr2d0")]
+script = ExtResource("2_mh7m6")
+icon_texture = null
+button_texture = ExtResource("2_x38m0")
+
+[node name="ButtonSprite2D" parent="." index="0" unique_id=2035641931]
+texture = ExtResource("2_x38m0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." index="1" unique_id=1602682012]
+polygon = PackedVector2Array(-10, -15, -10, -14, -12, -14, -12, -13, -13, -13, -13, -12, -14, -12, -14, -10, -15, -10, -15, 10, -14, 10, -14, 12, -13, 12, -13, 13, -12, 13, -12, 14, -10, 14, -10, 15, 10, 15, 10, 14, 12, 14, 12, 13, 13, 13, 13, 12, 14, 12, 14, 10, 15, 10, 15, -10, 14, -10, 14, -12, 13, -12, 13, -13, 12, -13, 12, -14, 10, -14, 10, -15)
+
+[node name="IconSprite2D" type="Sprite2D" parent="." index="2" unique_id=215574995]
+unique_name_in_owner = true
