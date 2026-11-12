@@ -32,12 +32,12 @@ patch_margin_bottom = 8
 
 [node name="FakeButton" parent="." unique_id=784361352 instance=ExtResource("2_pnywh")]
 unique_name_in_owner = true
+button_texture = ExtResource("3_w0ryh")
+
+[node name="ButtonSprite2D" parent="FakeButton" index="0" unique_id=2035641931]
 texture = ExtResource("3_w0ryh")
 
-[node name="Sprite2D" parent="FakeButton" index="0" unique_id=2035641931]
-texture = ExtResource("3_w0ryh")
-
-[node name="CollisionPolygon2D" parent="FakeButton" index="1" unique_id=289810325]
-polygon = PackedVector2Array(-6, -2, -6, -4, -5, -4, -5, -5, -4, -5, -4, -6, -2, -6, -2, -7, 2, -7, 2, -6, 4, -6, 4, -5, 5, -5, 5, -4, 6, -4, 6, -2, 7, -2, 7, 2, 6, 2, 6, 4, 5, 4, 5, 5, 4, 5, 4, 6, 2, 6, 2, 7, -2, 7, -2, 6, -4, 6, -4, 5, -5, 5, -5, 4, -6, 4, -6, 2, -7, 2, -7, -2)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FakeButton" unique_id=292801824]
+polygon = PackedVector2Array(-7, 2, -7, -2, -6, -2, -6, -4, -5, -4, -5, -5, -4, -5, -4, -6, -2, -6, -2, -7, 2, -7, 2, -6, 4, -6, 4, -5, 5, -5, 5, -4, 6, -4, 6, -2, 7, -2, 7, 2, 6, 2, 6, 4, 5, 4, 5, 5, 4, 5, 4, 6, 2, 6, 2, 7, -2, 7, -2, 6, -4, 6, -4, 5, -5, 5, -5, 4, -6, 4, -6, 2)
 
 [editable path="FakeButton"]

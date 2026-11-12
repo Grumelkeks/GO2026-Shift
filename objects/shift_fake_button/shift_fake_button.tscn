@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://vwuqq0jxawki"]
 
 [ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="1_3lw73"]
+[ext_resource type="Texture2D" uid="uid://c7j6jtkaaggtl" path="res://aseprite/MazeButton.png" id="2_3wl5y"]
 [ext_resource type="Script" uid="uid://bij3nnj6okrw5" path="res://objects/shift_fake_button/shift_fake_button.gd" id="2_aeue0"]
 [ext_resource type="Shader" uid="uid://dnd5k3028icac" path="res://shaders/shift_fake_button.gdshader" id="3_o4n20"]
 [ext_resource type="Texture2D" uid="uid://5soweir6wt3f" path="res://aseprite/ShiftButtonFront.png" id="4_3wl5y"]
@@ -17,9 +18,17 @@ shader_parameter/back_color = Color(0.3, 0.3, 0.3, 1)
 
 [node name="ShiftFakeButton" unique_id=784361352 instance=ExtResource("1_3lw73")]
 script = ExtResource("2_aeue0")
-texture = null
+min_phase = 0.1
+max_phase = 0.9
+button_texture = ExtResource("2_3wl5y")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D" parent_id_path=PackedInt32Array(2035641931) index="0" unique_id=1656414439]
+[node name="ButtonSprite2D" parent="." index="0" unique_id=2035641931]
+texture = ExtResource("2_3wl5y")
+
+[node name="Sprite2D2" type="Sprite2D" parent="ButtonSprite2D" index="0" unique_id=1910734446]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_kiwuv")
 texture = ExtResource("5_r6w4c")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." index="1" unique_id=1047300307]
+polygon = PackedVector2Array(-31, -10, -30, -10, -30, -12, -29, -12, -29, -13, -28, -13, -28, -14, -26, -14, -26, -15, 26, -15, 26, -14, 28, -14, 28, -13, 29, -13, 29, -12, 30, -12, 30, -10, 31, -10, 31, 10, 30, 10, 30, 12, 29, 12, 29, 13, 28, 13, 28, 14, 26, 14, 26, 15, -26, 15, -26, 14, -28, 14, -28, 13, -29, 13, -29, 12, -30, 12, -30, 10, -31, 10)

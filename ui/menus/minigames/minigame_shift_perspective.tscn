@@ -7,18 +7,20 @@
 
 [node name="MinigameShiftPerspective" unique_id=988719515 instance=ExtResource("1_2kmep")]
 script = ExtResource("2_hn1yl")
+sensitivity = 0.7
+max_scramble = 0.5
 
 [node name="ShiftFakeButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=784361352 instance=ExtResource("3_hn1yl")]
 unique_name_in_owner = true
 position = Vector2(318, 156)
 scale = Vector2(4, 4)
 
-[node name="FakeSlider" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="1" unique_id=509076146 instance=ExtResource("4_wlv2m")]
+[node name="FakeSliderX" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="1" unique_id=509076146 instance=ExtResource("4_wlv2m")]
 unique_name_in_owner = true
 position = Vector2(318, 284)
 length = 256
 
-[node name="FakeSlider2" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=1289265883 instance=ExtResource("4_wlv2m")]
+[node name="FakeSliderY" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=1289265883 instance=ExtResource("4_wlv2m")]
 unique_name_in_owner = true
 position = Vector2(510, 156)
 rotation = 1.5707964

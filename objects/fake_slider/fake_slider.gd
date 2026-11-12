@@ -26,6 +26,8 @@ var upper_bound: float = length/2 - 8
 var value: float = 0.5:
 	set(new_value):
 		value = new_value
+		value = clamp(value, 0.0, 1.0)
+		fake_button.position.x = remap(value, 0.0, 1.0, lower_bound, upper_bound)
 		value_changed.emit(value)
 
 var currently_pressed : bool = false
@@ -46,10 +48,4 @@ func on_fake_button_released() -> void:
 
 func _process(_delta: float) -> void:
 	if currently_pressed:
-		if up_down:
-			fake_button.global_position.y = MouseManager.fake_cursor.global_position.y
-			fake_button.position.y = clamp(fake_button.position.y, lower_bound, upper_bound)
-		else:
-			fake_button.global_position.x = MouseManager.fake_cursor.global_position.x
-			fake_button.position.x = clamp(fake_button.position.x, lower_bound, upper_bound)
-		value = remap(fake_button.position.x, lower_bound, upper_bound, 0.0, 1.0)
+		value = remap(to_local(MouseManager.fake_cursor.global_position).x, lower_bound, upper_bound, 0.0, 1.0)
