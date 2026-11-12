@@ -1,5 +1,6 @@
 class_name StickyKeyManager extends Node
 
+signal progress_changed(progress: float)
 signal activate
 
 @export var max_time : float = 2.0
@@ -19,6 +20,7 @@ func init_count_timer() -> void:
 
 func set_count(new_count: int) -> void:
 	count = new_count
+	progress_changed.emit(count/float(min_count))
 	if count == 1:
 		count_timer.start(max_time)
 	if count >= min_count:
