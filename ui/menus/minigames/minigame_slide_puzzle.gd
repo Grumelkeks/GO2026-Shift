@@ -2,16 +2,22 @@ class_name MinigameSlidePuzzle extends Minigame
 
 signal grid_changed
 
+@export_category("Internal")
 @export var grid_size: Vector2i = Vector2i(4, 4)
-@export var scramble_count: int = 20
+@export var scramble_count: int = 80
 
-const SLIDING_PUZZLE_FAKE_BUTTON = preload("uid://t47kykeyeoky")
+@export_category("UI")
+@export var tile_distance: float = 2.0
+
+const SLIDE_PUZZLE_FAKE_BUTTON = preload("uid://t47kykeyeoky")
 const DIRS : Array[Vector2i] = [Vector2i.UP, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT]
 
-@onready var control: Control = %Control
+@onready var nine_patch_rect: NinePatchRect = %NinePatchRect
 
 var idx_air : int = (grid_size.x * grid_size.y) - 1
 var grid: Dictionary[Vector2i, int] = {}
+
+var tween: Tween
 
 func _ready() -> void:
 	grid_changed.connect(_on_grid_changed)
@@ -92,24 +98,32 @@ func _on_grid_changed() -> void:
 
 #region ui
 func grid_pos_to_ui_pos(tile_pos: Vector2i) -> Vector2:
-	return (tile_pos * 64.0) + Vector2(224, 64)
+	return (tile_pos * (SlidePuzzleFakeButton.size + tile_distance)) + Vector2(SlidePuzzleFakeButton.size/2, SlidePuzzleFakeButton.size/2) + Vector2(tile_distance * 2, tile_distance * 2)
 
+func _init_nine_patch_rect() -> void:
+	nine_patch_rect.custom_minimum_size = grid_size * (SlidePuzzleFakeButton.size + tile_distance) + Vector2(tile_distance * 3, tile_distance * 3)
+	
 func _init_ui_grid() -> void:
+	_init_nine_patch_rect()
 	for tile_pos in grid.keys():
 		var tile_idx: int = grid.get(tile_pos)
 		if tile_idx == idx_air:
 			continue
-		var tile: SlidingPuzzleFakeButton = SLIDING_PUZZLE_FAKE_BUTTON.instantiate()
+		var tile: SlidePuzzleFakeButton = SLIDE_PUZZLE_FAKE_BUTTON.instantiate()
 		tile.pressed.connect(_on_tile_pressed.bind(tile_idx, tile))
 		tile.position = grid_pos_to_ui_pos(tile_pos)
-		control.add_child(tile)
+		nine_patch_rect.add_child(tile)
 		tile.set_number_label_text(str(tile_idx))
 
-func _on_tile_pressed(idx: int, tile: SlidingPuzzleFakeButton) -> void:
+func _on_tile_pressed(idx: int, tile: SlidePuzzleFakeButton) -> void:
 	var worked: bool = swap_with_air(idx)
 	if not worked:
 		return #maybe play "doesn't work sound" here
 	
 	var new_tile_pos: Vector2i = grid.find_key(idx)
-	tile.position = grid_pos_to_ui_pos(new_tile_pos)
+	_reset_tween()
+	tween.tween_property(tile, "position", grid_pos_to_ui_pos(new_tile_pos), 0.2)
+
+func _reset_tween(ease_type: Tween.EaseType = Tween.EaseType.EASE_IN_OUT, trans_type: Tween.TransitionType = Tween.TransitionType.TRANS_SINE) -> void:
+	tween = create_tween().parallel().set_ease(ease_type).set_trans(trans_type)
 #endregion
