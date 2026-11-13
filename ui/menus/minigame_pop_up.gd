@@ -29,7 +29,7 @@ func _reset_random() -> void:
 	_reset(GlobalVariables.minigames.pick_random())
 
 func _reset(minigame_name: String) -> void:
-	var minigame_packed : PackedScene = GlobalVariables.minigames_dict.get(minigame_name)
+	var minigame_packed : PackedScene = load(GlobalVariables.minigames_dict.get(minigame_name))
 	if minigame_packed == null:
 		return
 	minigame = minigame_packed.instantiate()
