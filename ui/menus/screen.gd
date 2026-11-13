@@ -30,7 +30,7 @@ var state : STATES = STATES.Term:
 			STATES.MiniGame:
 				scroll_container_game_loop.process_mode = Node.PROCESS_MODE_DISABLED
 				minigame_pop_up.process_mode = Node.PROCESS_MODE_INHERIT
-				minigame_pop_up.activate()
+				minigame_pop_up.open()
 
 const LOST_TEXT = "
 STATE! THIS! STATE! Hit the road dude.
@@ -84,7 +84,7 @@ func on_terminal_switch_to_game() -> void:
 
 func on_terminal_switch_to_minigame(minigame_name: String) -> void:
 	state = STATES.MiniGame
-	minigame_pop_up.activate(minigame_name)
+	minigame_pop_up.open(minigame_name)
 
 func on_game_done(won: bool) -> void:
 	state = STATES.Term
@@ -96,8 +96,9 @@ func on_game_done(won: bool) -> void:
 
 func on_minigame_done(won: bool) -> void:
 	print(won)
-	minigame_pop_up.deactivate()
+	minigame_pop_up.close()
 
-func on_minigame_pop_up_activity_changed(active: bool) -> void:
-	if not active:
-		state = prev_state
+func on_minigame_pop_up_activity_changed(status: MinigamePopUp.STATUS) -> void:
+	match status:
+		MinigamePopUp.STATUS.CLOSED:
+			state = prev_state

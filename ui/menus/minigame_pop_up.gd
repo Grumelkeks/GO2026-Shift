@@ -1,8 +1,14 @@
 class_name MinigamePopUp extends Control
 
-signal done(won: bool)
-signal activity_changed(active: bool)
+enum STATUS{
+	OPEN,
+	CLOSED,
+	OPENING,
+	CLOSING,
+}
 
+signal done(won: bool)
+signal status_changed(status: STATUS)
 
 @onready var minigame_container: MarginContainer = %MinigameContainer
 
@@ -29,21 +35,24 @@ func _reset(minigame_name: String) -> void:
 	minigame = minigame_packed.instantiate()
 	for child in minigame_container.get_children():
 		child.queue_free()
+	status_changed.connect(minigame.on_status_changed)
 	minigame_container.add_child(minigame)
 
-func activate(minigame_name: String = "", duration: float = 0.4) -> void:
-	activity_changed.emit(true)
+func open(minigame_name: String = "", duration: float = 0.4) -> void:
+	status_changed.emit(STATUS.OPENING)
 	if not minigame_name == "":
 		_reset(minigame_name)
 	else:
 		_reset_random()
 	_reset_tween()
 	tween.tween_property(self, "scale", Vector2(1.0, 1.0), duration)
+	tween.finished.connect(func(): status_changed.emit(STATUS.OPEN))
 
-func deactivate(duration: float = 0.2) -> void:
+func close(duration: float = 0.2) -> void:
+	status_changed.emit(STATUS.CLOSING)
 	_reset_tween()
 	tween.tween_property(self, "scale", Vector2(0.0, 0.0), duration)
-	tween.finished.connect(func(): activity_changed.emit(false))
+	tween.finished.connect(func(): status_changed.emit(STATUS.CLOSED))
 
 func _reset_tween() -> void:
 	if tween:
