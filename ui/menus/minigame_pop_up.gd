@@ -36,6 +36,7 @@ func _reset(minigame_name: String) -> void:
 	for child in minigame_container.get_children():
 		child.queue_free()
 	status_changed.connect(minigame.on_status_changed)
+	minigame.blocked = true
 	minigame_container.add_child(minigame)
 
 func open(minigame_name: String = "", duration: float = 0.4) -> void:
