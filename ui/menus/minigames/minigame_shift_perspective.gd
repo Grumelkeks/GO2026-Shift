@@ -36,5 +36,5 @@ func _ready() -> void:
 	fake_slider_x.value = 1.0
 	fake_slider_y.value = 1.0
 	
-	shift_fake_button.front_pressed.connect(func(): lost.emit())
-	shift_fake_button.back_pressed.connect(func(): won.emit())
+	shift_fake_button.front_pressed.connect(func(): _lost())
+	shift_fake_button.back_pressed.connect(func(): _won())

@@ -1,8 +1,6 @@
 class_name Minigame extends Control
 
-@warning_ignore("unused_signal")
 signal won
-@warning_ignore("unused_signal")
 signal lost
 
 @export var unblock_time : float = 0.5
@@ -20,6 +18,16 @@ var blocked : bool = false:
 
 func _ready() -> void:
 	pass
+
+func _won() -> void:
+	#TODO: REMOVE
+	print("WON")
+	won.emit()
+
+func _lost() -> void:
+	#TODO: REMOVE
+	print("LOST")
+	lost.emit()
 
 func on_status_changed(status: MinigamePopUp.STATUS) -> void:
 	match status:

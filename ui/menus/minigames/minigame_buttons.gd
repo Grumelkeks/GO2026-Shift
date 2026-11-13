@@ -5,5 +5,5 @@ extends Minigame
 
 func _ready() -> void:
 	super()
-	yes_button.pressed.connect(func(): lost.emit())
-	no_button.pressed.connect(func(): won.emit())
+	yes_button.pressed.connect(func(): _lost())
+	no_button.pressed.connect(func(): _won())

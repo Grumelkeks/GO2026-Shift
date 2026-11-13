@@ -17,8 +17,8 @@ var tween : Tween
 
 func _ready() -> void:
 	super()
-	yes_button.pressed.connect(func(): lost.emit())
-	no_button.pressed.connect(func(): won.emit())
+	yes_button.pressed.connect(func(): _lost())
+	no_button.pressed.connect(func(): _won())
 	fake_mouse_detection_area.entered.connect(on_fake_mouse_detection_area_entered)
 
 func on_fake_mouse_detection_area_entered() -> void:

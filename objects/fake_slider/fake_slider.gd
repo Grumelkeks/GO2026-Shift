@@ -11,7 +11,7 @@ signal value_changed(value: float)
 		lower_bound = -length/2 + 8
 		@warning_ignore("integer_division")
 		upper_bound = length/2 - 8
-		if Engine.is_editor_hint():
+		if Engine.is_editor_hint() and nine_patch_rect:
 			nine_patch_rect.custom_minimum_size.x = length
 			nine_patch_rect.custom_maximum_size.x = length
 

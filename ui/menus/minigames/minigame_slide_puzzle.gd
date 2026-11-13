@@ -4,7 +4,7 @@ signal grid_changed
 
 @export_category("Internal")
 @export var grid_size: Vector2i = Vector2i(4, 4)
-@export var scramble_count: int = 80
+@export var scramble_count: int = 20
 
 @export_category("UI")
 @export var tile_distance: float = 2.0
@@ -94,7 +94,7 @@ func _on_grid_changed() -> void:
 		return #grid not solved
 	
 	#grid correctly solved
-	won.emit()
+	_won()
 #endregion
 
 #region ui
