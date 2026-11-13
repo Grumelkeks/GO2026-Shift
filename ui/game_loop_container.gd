@@ -24,6 +24,7 @@ func clear() -> void:
 		child.queue_free()
 	bit_map = []
 	hacking_array = []
+	GlobalVariables.reset_stats()
 
 func _populate_bit_map(length : int = 13) -> void:
 	# 50/50 split for now; maybe we need to change this in the future,
@@ -62,7 +63,7 @@ func _next(side : HackingRow.SIDE):
 	current_hack_pointer -= 1
 	# pop the last 
 	var current_row = hacking_array.pop_back()
-	current_row.queue_free()
+	current_row.complete_row()
 	hacking_array[current_hack_pointer].set_current(side)
 	hacking_array[current_hack_pointer - 1].set_next()
 

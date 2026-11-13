@@ -17,7 +17,7 @@ var blocked : bool = false:
 			process_mode = Node.PROCESS_MODE_DISABLED
 
 func _ready() -> void:
-	pass
+	_set_difficulty(GlobalVariables.minigames_played)
 
 func _won() -> void:
 	#TODO: REMOVE
@@ -28,6 +28,10 @@ func _lost() -> void:
 	#TODO: REMOVE
 	print("LOST")
 	lost.emit()
+
+func _set_difficulty(number : int) -> void:
+	printerr("Difficulty Setter not implemented in %s" % [name])
+	
 
 func on_status_changed(status: MinigamePopUp.STATUS) -> void:
 	match status:

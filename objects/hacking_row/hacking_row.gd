@@ -73,6 +73,10 @@ func set_next():
 	pointer_l.text = ">   "
 	pointer_r.text = "   <"
 
+func complete_row():
+	GlobalVariables.hacking_rows_completed += 1
+	queue_free()
+
 func check_for_collision(_side : SIDE) -> bool:
 	if _side == side:
 		return true

@@ -16,14 +16,18 @@ var minigame: Minigame:
 	set(new_minigame):
 		minigame = new_minigame
 		if minigame:
-			minigame.won.connect(func(): done.emit(true))
-			minigame.lost.connect(func(): done.emit(false))
+			minigame.won.connect(func(): _emit_done(true))
+			minigame.lost.connect(func(): _emit_done(false))
 
 var tween: Tween
 
 func _ready() -> void:
 	scale = Vector2(0.0, 0.0)
 	process_mode = Node.PROCESS_MODE_DISABLED
+
+func _emit_done(won : bool) -> void:
+	done.emit(won)
+	GlobalVariables.minigames_played += 1
 
 func _reset_random() -> void:
 	_reset(GlobalVariables.minigames.pick_random())
