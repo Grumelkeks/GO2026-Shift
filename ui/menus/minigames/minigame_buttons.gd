@@ -7,3 +7,6 @@ func _ready() -> void:
 	super()
 	yes_button.pressed.connect(func(): _lost())
 	no_button.pressed.connect(func(): _won())
+
+func _set_difficulty(_number : int) -> void:
+	pass

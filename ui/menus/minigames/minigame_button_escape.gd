@@ -3,6 +3,7 @@ extends Minigame
 ## Number of times the button tries to escape
 @export_category("Button Escape")
 @export var button_escapes : int = 4
+@export var max_button_escapes : int = 12
 @export var button_escape_distance : int = 256
 @export var bounds: Rect2 = Rect2(Vector2(64, 48), Vector2(508, 216))
 
@@ -31,7 +32,9 @@ func on_fake_mouse_detection_area_entered() -> void:
 			target_pos = no_button.position + target_vector
 		_reset_tween()
 		tween.tween_property(no_button, "position", target_pos, tween_duration)
-		
+
+func _set_difficulty(number : int) -> void:
+	button_escapes += clamp(floor(float(number)/4), 0, max_button_escapes)
 
 func _reset_tween() -> void:
 	if tween:
