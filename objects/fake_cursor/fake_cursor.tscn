@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c5lrcixldqd7e" path="res://objects/fake_cursor/fake_cursor.gd" id="1_55nq0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
-radius = 7.0
+radius = 1.0
 
 [node name="FakeCursor" type="CharacterBody2D" unique_id=530994248]
 collision_layer = 2
@@ -16,5 +16,4 @@ texture = ExtResource("1_28ftu")
 offset = Vector2(8, 8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1667734939]
-position = Vector2(5, 5)
 shape = SubResource("CircleShape2D_1vivr")
