@@ -4,6 +4,7 @@ extends Minigame
 @onready var maze_tile_map_layer: MazeTileMapLayer = %MazeTileMapLayer
 
 func _ready() -> void:
+	super()
 	no_button.pressed.connect(func(): won.emit())
 	var maze_info = maze_tile_map_layer.generate()
 	no_button.global_position = maze_info[MazeTileMapLayer.INFO.ButtonPos]

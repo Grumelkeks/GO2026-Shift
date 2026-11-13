@@ -20,6 +20,7 @@ var grid: Dictionary[Vector2i, int] = {}
 var tween: Tween
 
 func _ready() -> void:
+	super()
 	grid_changed.connect(_on_grid_changed)
 	
 	_init_grid()

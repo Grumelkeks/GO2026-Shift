@@ -10,9 +10,19 @@ signal lost
 
 @onready var capslock_label: Label = %CapslockLabel
 
-var blocked : bool = true
+var blocked : bool = true:
+	set(new_value):
+		blocked = new_value
+		if not blocked:
+			process_mode = Node.PROCESS_MODE_INHERIT
+		else:
+			process_mode = Node.PROCESS_MODE_DISABLED
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
 
 func on_status_changed(status: MinigamePopUp.STATUS) -> void:
 	match status:
 		MinigamePopUp.STATUS.OPEN:
+			fake_cursor_spawn_marker.update()
 			blocked = false

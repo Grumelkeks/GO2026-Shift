@@ -43,8 +43,8 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="FakeCursorSpawnMarker" type="Marker2D" parent="VBoxContainer" unique_id=639812382]
+[node name="FakeCursorSpawnMarker" type="Marker2D" parent="VBoxContainer/Control" unique_id=639812382]
 unique_name_in_owner = true
-position = Vector2(318, 64)
+position = Vector2(318, 28)
 script = ExtResource("2_ymah0")
 metadata/_custom_type_script = "uid://cm163k627b2m3"
