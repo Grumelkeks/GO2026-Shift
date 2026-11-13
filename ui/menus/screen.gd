@@ -32,7 +32,6 @@ var state : STATES = STATES.Term:
 			STATES.MiniGame:
 				scroll_container_game_loop.process_mode = Node.PROCESS_MODE_DISABLED
 				minigame_pop_up.process_mode = Node.PROCESS_MODE_INHERIT
-				minigame_pop_up.open()
 
 const LOST_TEXT = "
 STATE! THIS! STATE! Hit the road dude.
@@ -79,6 +78,7 @@ func on_sticky_key_manager_active() -> void:
 	match state:
 		STATES.Game:
 			state = STATES.MiniGame
+			minigame_pop_up.open()
 		_:
 			return
 
