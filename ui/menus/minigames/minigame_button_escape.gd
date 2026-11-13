@@ -16,7 +16,6 @@ var current_button_escapes : int = 0
 var tween : Tween
 
 func _ready() -> void:
-	super()
 	yes_button.pressed.connect(func(): lost.emit())
 	no_button.pressed.connect(func(): won.emit())
 	fake_mouse_detection_area.entered.connect(on_fake_mouse_detection_area_entered)

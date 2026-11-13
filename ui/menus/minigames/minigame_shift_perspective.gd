@@ -24,7 +24,6 @@ func scramble_input(value: float, rand_zero: float, rand_one: float) -> float:
 	return scrambled_value
 
 func _ready() -> void:
-	super()
 	var rand_x_zero : float = randf_range(0.2, 0.5)
 	var rand_x_one : float = randf_range(rand_x_zero + 0.2, 0.8)
 	var rand_y_zero : float = randf_range(0.2, 0.5)

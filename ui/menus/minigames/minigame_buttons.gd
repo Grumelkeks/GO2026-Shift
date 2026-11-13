@@ -4,6 +4,5 @@ extends Minigame
 @onready var no_button: FakeButton = %NoButton
 
 func _ready() -> void:
-	super()
 	yes_button.pressed.connect(func(): lost.emit())
 	no_button.pressed.connect(func(): won.emit())
