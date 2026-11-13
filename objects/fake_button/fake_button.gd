@@ -7,7 +7,7 @@ signal released
 @export var button_texture: Texture2D:
 	set(new_texture):
 		button_texture = new_texture
-		if Engine.is_editor_hint():
+		if Engine.is_editor_hint() and button_sprite_2d:
 			button_sprite_2d.texture = button_texture
 
 @onready var button_sprite_2d: Sprite2D = %ButtonSprite2D
