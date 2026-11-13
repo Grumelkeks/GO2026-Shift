@@ -58,7 +58,6 @@ layout_mode = 2
 
 [node name="Terminal" parent="MarginContainer" unique_id=1571755649 instance=ExtResource("4_1qwq6")]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 
 [node name="ScrollContainerGameLoop" type="ScrollContainer" parent="MarginContainer" unique_id=1149367908]
@@ -80,7 +79,7 @@ metadata/_custom_type_script = "uid://db557jn5dhtk8"
 
 [node name="FakeCursorSpawnMarker" type="Marker2D" parent="." unique_id=1852843480]
 unique_name_in_owner = true
-position = Vector2(480, 270)
+position = Vector2(736, 270)
 script = ExtResource("9_pqmom")
 metadata/_custom_type_script = "uid://cm163k627b2m3"
 

@@ -13,6 +13,8 @@ enum STATES { #State! This! State! Hit the road dude that ain't no state propert
 @onready var minigame_pop_up: MinigamePopUp = %MinigamePopUp
 @onready var effect_camera_2d: EffectCamera2D = %EffectCamera2D
 
+@onready var fake_cursor_spawn_marker: FakeCursorSpawnMarker = %FakeCursorSpawnMarker
+
 var prev_state : STATES
 var state : STATES = STATES.Term:
 	set(new_state):
@@ -41,6 +43,7 @@ STATE! THIS! STATE! Yes this is state property.
 "
 
 func _ready() -> void:
+	fake_cursor_spawn_marker.update()
 	state = STATES.Term
 	
 	connect_sticky_key_manager()
@@ -58,7 +61,7 @@ func connect_terminal() -> void:
 
 func connect_minigame_pop_up() -> void:
 	minigame_pop_up.done.connect(on_minigame_done)
-	minigame_pop_up.activity_changed.connect(on_minigame_pop_up_activity_changed)
+	minigame_pop_up.status_changed.connect(on_minigame_pop_up_status_changed)
 
 func activate_container(container: Node) -> void:
 	container.process_mode = Node.PROCESS_MODE_INHERIT
@@ -98,7 +101,7 @@ func on_minigame_done(won: bool) -> void:
 	print(won)
 	minigame_pop_up.close()
 
-func on_minigame_pop_up_activity_changed(status: MinigamePopUp.STATUS) -> void:
+func on_minigame_pop_up_status_changed(status: MinigamePopUp.STATUS) -> void:
 	match status:
 		MinigamePopUp.STATUS.CLOSED:
 			state = prev_state
