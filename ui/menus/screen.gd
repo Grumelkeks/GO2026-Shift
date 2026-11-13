@@ -1,6 +1,6 @@
 class_name Screen extends Control
 
-enum STATES { #State! This! State! Hit the road dude that ain't no state property, this is priiiivate propertyyyy.
+enum STATES { #State? This? State? Hit the road dude that ain't no state property, this is priiiivate propertyyyy.
 	Term = 0,
 	Game = 1,
 	MiniGame = 2
