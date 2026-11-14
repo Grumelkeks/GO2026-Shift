@@ -14,7 +14,8 @@ signal released
 
 func _ready() -> void:
 	super()
-	button_sprite_2d.texture = button_texture
+	if button_texture:
+		button_sprite_2d.texture = button_texture
 
 func set_mouse_state(new_state: MOUSE_STATES) -> void:
 	mouse_state = new_state
