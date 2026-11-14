@@ -12,3 +12,16 @@ class_name IconFakeButton extends FakeButton
 func _ready() -> void:
 	super()
 	icon_sprite_2d.texture = icon_texture
+
+func set_mouse_state(new_state: MOUSE_STATES) -> void:
+	mouse_state = new_state
+	
+	#Mouse animation logic here:
+	match mouse_state:
+		MOUSE_STATES.Normal:
+			pass
+		MOUSE_STATES.Hovered:
+			pass
+	
+	push_error("Delete later")
+	button_sprite_2d.frame = mouse_state
