@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://db4q3fc85yfs6"]
 
 [ext_resource type="Script" uid="uid://6lnbbm5ocaov" path="res://ui/menus/screen.gd" id="1_3jm7v"]
-[ext_resource type="Texture2D" uid="uid://dcwj7raxwgxvy" path="res://aseprite/desktop/Desktop.png" id="2_1m65g"]
 [ext_resource type="Script" uid="uid://dlqvctuly3cnt" path="res://objects/effect_camera_2d/effect_camera_2d.gd" id="2_ihwwh"]
 [ext_resource type="Shader" uid="uid://dpfe6mmu68yps" path="res://shaders/crt.gdshader" id="3_1m65g"]
 [ext_resource type="PackedScene" uid="uid://bmkw38wkrsaxk" path="res://ui/menus/terminal.tscn" id="4_1qwq6"]
@@ -24,15 +23,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_3jm7v")
 metadata/_custom_type_script = "uid://6lnbbm5ocaov"
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=750481379]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_1m65g")
 
 [node name="EffectCamera2D" type="Camera2D" parent="." unique_id=1059128050]
 unique_name_in_owner = true
@@ -61,9 +51,6 @@ theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 80
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 104
-
-[node name="Desktop" parent="MarginContainer" unique_id=1782727315 instance=ExtResource("4_ihwwh")]
-layout_mode = 2
 
 [node name="Terminal" parent="MarginContainer" unique_id=1571755649 instance=ExtResource("4_1qwq6")]
 unique_name_in_owner = true
@@ -103,3 +90,14 @@ polygon = PackedVector2Array(32, 32, 928, 32, 928, 508, 32, 508)
 unique_name_in_owner = true
 layout_mode = 1
 scale = Vector2(1e-05, 1e-05)
+
+[node name="Desktop" parent="." unique_id=1782727315 instance=ExtResource("4_ihwwh")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 480.0
+offset_bottom = 270.0
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(2, 2)
