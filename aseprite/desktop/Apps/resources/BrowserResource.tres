@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AppResource" format=3 uid="uid://fuypyyu8l1rn"]
+
+[ext_resource type="Script" uid="uid://dt1ygri6qcnat" path="res://aseprite/desktop/Apps/resources/app_resource.gd" id="1_y40a8"]
+[ext_resource type="Texture2D" uid="uid://dsnevsy2hyjh6" path="res://aseprite/desktop/Apps/Browser.png" id="2_be3m7"]
+
+[resource]
+script = ExtResource("1_y40a8")
+texture = ExtResource("2_be3m7")
+looping = true
+animation_time = 0.5
+metadata/_custom_type_script = "uid://dt1ygri6qcnat"

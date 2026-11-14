@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AppResource" format=3 uid="uid://cfteji4kssvv3"]
+
+[ext_resource type="Script" uid="uid://dt1ygri6qcnat" path="res://aseprite/desktop/Apps/resources/app_resource.gd" id="1_ryfx7"]
+[ext_resource type="Texture2D" uid="uid://ctgkurlrl54b0" path="res://aseprite/desktop/Apps/Text.png" id="2_v3kfl"]
+
+[resource]
+script = ExtResource("1_ryfx7")
+app_name = "scores.txt"
+texture = ExtResource("2_v3kfl")
+animation_time = 0.5
+metadata/_custom_type_script = "uid://dt1ygri6qcnat"
