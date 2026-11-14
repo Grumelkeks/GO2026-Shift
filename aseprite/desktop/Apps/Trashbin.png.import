@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcwj7raxwgxvy"
-path="res://.godot/imported/Desktop.png-6c65909cdcaf18803c68f4c2cf6e6e21.ctex"
+uid="uid://lve8blhlcdti"
+path="res://.godot/imported/Trashbin.png-ef5f844bd711846f42093a3067bc9e7f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://aseprite/desktop/Desktop.png"
-dest_files=["res://.godot/imported/Desktop.png-6c65909cdcaf18803c68f4c2cf6e6e21.ctex"]
+source_file="res://aseprite/desktop/Apps/Trashbin.png"
+dest_files=["res://.godot/imported/Trashbin.png-ef5f844bd711846f42093a3067bc9e7f.ctex"]
 
 [params]
 
