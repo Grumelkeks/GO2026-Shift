@@ -17,6 +17,8 @@ func init_app_list() -> void:
 		var app : IconFakeButton = child as IconFakeButton
 		if app:
 			app_list.append(app.app_resource.app_name)
+	
+	app_list.append("terminal")
 
 func _connect_apps() -> void:
 	for child in get_children():

@@ -71,6 +71,8 @@ func _ready() -> void:
 func on_desktop_app_pressed(app_name: String) -> void:
 	match app_name:
 		"hack.exe":
+			state = STATES.Game
+		"terminal":
 			state = STATES.Terminal
 		_:
 			push_error("'%s' not yet set up!" % [app_name])
