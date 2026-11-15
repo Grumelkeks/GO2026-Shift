@@ -3,6 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="1_a37g7"]
 [ext_resource type="Script" uid="uid://k4pk7fkasg8l" path="res://objects/fake_button/slide_puzzle_fake_button.gd" id="2_eu7f8"]
 [ext_resource type="Texture2D" uid="uid://cu2h4shh1lujx" path="res://aseprite/SlidePuzzleButton.png" id="3_sedsh"]
+[ext_resource type="Texture2D" uid="uid://bs5u2rdvjixns" path="res://aseprite/buttons/BigButtonSlide.png" id="4_wj8ue"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wj8ue"]
+load_path = "res://.godot/imported/BigButtonSlide.png-55f02edf7dd05a314b295a6b773596fa.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw6fo"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_wj8ue")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
 size = Vector2(32, 32)
@@ -15,10 +24,32 @@ button_texture = ExtResource("3_sedsh")
 [node name="ButtonSprite2D" parent="." index="0" unique_id=2035641931]
 texture = ExtResource("3_sedsh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1" unique_id=146989551]
+[node name="TextureRect" type="TextureRect" parent="." index="1" unique_id=692213470]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_dw6fo")
+
+[node name="ButtonRegion" type="Sprite2D" parent="." index="2" unique_id=342435633]
+visible = false
+texture = ExtResource("4_wj8ue")
+region_enabled = true
+region_rect = Rect2(0, 0, 25, 25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="3" unique_id=146989551]
 shape = SubResource("RectangleShape2D_1vivr")
 
-[node name="NumberLabel" type="Label" parent="." index="2" unique_id=871623688]
+[node name="NumberLabel" type="Label" parent="." index="4" unique_id=871623688]
 unique_name_in_owner = true
 anchors_preset = 8
 anchor_left = 0.5

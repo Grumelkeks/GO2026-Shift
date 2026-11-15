@@ -14,7 +14,7 @@ shader_parameter/tiles_x = 10.0
 shader_parameter/phase_x = 0.0
 shader_parameter/tiles_y = 5.0
 shader_parameter/phase_y = 0.0
-shader_parameter/back_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/back_color = Color(0.93333334, 0.93333334, 0.93333334, 1)
 
 [node name="ShiftFakeButton" unique_id=784361352 instance=ExtResource("1_3lw73")]
 script = ExtResource("2_aeue0")

@@ -13,6 +13,7 @@ const SLIDE_PUZZLE_FAKE_BUTTON = preload("uid://t47kykeyeoky")
 const DIRS : Array[Vector2i] = [Vector2i.UP, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT]
 
 @onready var nine_patch_rect: NinePatchRect = %NinePatchRect
+@onready var yes_button: FakeButton = %YesButton
 
 var idx_air : int = (grid_size.x * grid_size.y) - 1
 var grid: Dictionary[Vector2i, int] = {}
@@ -21,6 +22,7 @@ var tween: Tween
 
 func _ready() -> void:
 	super()
+	yes_button.pressed.connect(func(): _lost())
 	grid_changed.connect(_on_grid_changed)
 	
 	_init_grid()
@@ -116,6 +118,7 @@ func _init_ui_grid() -> void:
 		tile.position = grid_pos_to_ui_pos(tile_pos)
 		nine_patch_rect.add_child(tile)
 		tile.set_number_label_text(str(tile_idx))
+		tile.initialize_slide_button(tile_idx, tile_pos, grid_size)
 
 func _on_tile_pressed(idx: int, tile: SlidePuzzleFakeButton) -> void:
 	var worked: bool = swap_with_air(idx)
