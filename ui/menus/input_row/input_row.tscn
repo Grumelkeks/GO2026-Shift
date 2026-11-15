@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cyhq6idxhi2n4"]
+
+[ext_resource type="Script" uid="uid://dokmmm14mwtuf" path="res://objects/input_row/input_row.gd" id="1_aqq8c"]
+
+[node name="InputRow" type="HBoxContainer" unique_id=1699342620]
+theme_override_constants/separation = 0
+script = ExtResource("1_aqq8c")
+metadata/_custom_type_script = "uid://dokmmm14mwtuf"
+
+[node name="PromptLabel" type="Label" parent="." unique_id=897195051]
+unique_name_in_owner = true
+layout_mode = 2
+text = "C:\\User\\Admin> "
+
+[node name="CommandInput" type="LineEdit" parent="." unique_id=61348042]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(-1, 26)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-4, 0)
+keep_editing_on_text_submit = true
+expand_to_text_length = true
+flat = true
+caret_blink = true

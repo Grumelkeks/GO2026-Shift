@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://38koymjejowm" path="res://aseprite/desktop/Apps/Settings.png" id="5_naya8"]
 
 [node name="IconFakeButton" unique_id=784361352 instance=ExtResource("1_lr2d0")]
+scale = Vector2(2, 2)
 script = ExtResource("2_mh7m6")
 app_resource = ExtResource("3_mh7m6")
 button_texture = ExtResource("2_x38m0")

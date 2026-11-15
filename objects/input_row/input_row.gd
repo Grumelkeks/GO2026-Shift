@@ -2,15 +2,18 @@ class_name InputRow extends HBoxContainer
 
 signal command_submitted(prompt: String, command: String)
 
+@export var start_prompt : String = ""
+
 @onready var prompt_label: Label = %PromptLabel
 @onready var command_input: LineEdit = %CommandInput
 
-var current_prompt: String = "C:\\User\\Admin> "
+var current_prompt: String = start_prompt
 
 var count : int = 0;
 var past_commands : Array[String] = []
 
 func _ready() -> void:
+	current_prompt = start_prompt
 	prompt_label.text = current_prompt
 	
 	command_input.text_submitted.connect(on_command_input_text_submitted)
