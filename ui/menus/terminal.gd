@@ -49,3 +49,11 @@ func on_history_container_done() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	ensure_control_visible(input_row)
+
+func activate() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
+	visible = true
+
+func deactivate() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	visible = false

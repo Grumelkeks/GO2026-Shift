@@ -1,10 +1,18 @@
 class_name Screen extends Control
 
 enum STATES { #State? This? State? Hit the road dude that ain't no state property, this is priiiivate propertyyyy.
-	Term = 0,
-	Game = 1,
-	MiniGame = 2
+	Desktop = 0,
+	Terminal = 1,
+	Game = 2,
 }
+
+@export var LOST_TEXT = "
+STATE! THIS! STATE! Hit the road dude.
+"
+
+@export var WON_TEXT = "
+STATE! THIS! STATE! Yes this is state property.
+"
 
 @onready var sticky_key_manager: StickyKeyManager = %StickyKeyManager
 
@@ -12,43 +20,60 @@ enum STATES { #State? This? State? Hit the road dude that ain't no state propert
 @onready var scroll_container_game_loop: ScrollContainerGameLoop = $MarginContainer/ScrollContainerGameLoop
 @onready var minigame_pop_up: MinigamePopUp = %MinigamePopUp
 @onready var effect_camera_2d: EffectCamera2D = %EffectCamera2D
+@onready var desktop: Desktop = %Desktop
 
 @onready var fake_cursor_spawn_marker: FakeCursorSpawnMarker = %FakeCursorSpawnMarker
 
 var prev_state : STATES
-var state : STATES = STATES.Term:
+var state : STATES = STATES.Desktop:
 	set(new_state):
 		prev_state = state
 		state = new_state
 		match state:
-			STATES.Term:
+			STATES.Desktop:
+				deactivate_all()
+				activate_container(desktop)
+			STATES.Terminal:
 				deactivate_all()
 				activate_container(terminal)
 			STATES.Game:
-				if prev_state == STATES.Term: #previous state
-					scroll_container_game_loop.game_loop_container.setup()
 				deactivate_all()
 				activate_container(scroll_container_game_loop)
-			STATES.MiniGame:
-				scroll_container_game_loop.process_mode = Node.PROCESS_MODE_DISABLED
-				minigame_pop_up.process_mode = Node.PROCESS_MODE_INHERIT
 
-const LOST_TEXT = "
-STATE! THIS! STATE! Hit the road dude.
-"
-
-const WON_TEXT = "
-STATE! THIS! STATE! Yes this is state property.
-"
+var minigame_pop_up_open: bool = false:
+	set(new_value):
+		minigame_pop_up_open = new_value
+		if minigame_pop_up_open:
+			match state:
+				STATES.Terminal:
+					terminal.process_mode = Node.PROCESS_MODE_DISABLED
+				STATES.Game:
+					scroll_container_game_loop.process_mode = Node.PROCESS_MODE_DISABLED
+			activate_container(minigame_pop_up)
+		else:
+			match state:
+				STATES.Terminal:
+					terminal.process_mode = Node.PROCESS_MODE_INHERIT
+				STATES.Game:
+					scroll_container_game_loop.process_mode = Node.PROCESS_MODE_INHERIT
 
 func _ready() -> void:
-	fake_cursor_spawn_marker.update()
-	state = STATES.Term
+	desktop.app_pressed.connect(on_desktop_app_pressed)
 	
 	connect_sticky_key_manager()
 	connect_terminal()
 	scroll_container_game_loop.game_loop_container.done.connect(on_game_done)
 	connect_minigame_pop_up()
+	
+	fake_cursor_spawn_marker.update()
+	state = STATES.Desktop
+
+func on_desktop_app_pressed(app_name: String) -> void:
+	match app_name:
+		"hack.exe":
+			state = STATES.Terminal
+		_:
+			push_error("'%s' not yet set up!" % [app_name])
 
 func connect_sticky_key_manager() -> void:
 	sticky_key_manager.activate.connect(on_sticky_key_manager_active)
@@ -63,34 +88,30 @@ func connect_minigame_pop_up() -> void:
 	minigame_pop_up.status_changed.connect(on_minigame_pop_up_status_changed)
 
 func activate_container(container: Node) -> void:
-	container.process_mode = Node.PROCESS_MODE_INHERIT
-	container.visible = true
+	container.activate()
 
 func deactivate_container(container: Node) -> void:
-	container.process_mode = Node.PROCESS_MODE_DISABLED
-	container.visible = false
+	container.deactivate()
 
 func deactivate_all() -> void:
 	deactivate_container(terminal)
 	deactivate_container(scroll_container_game_loop)
+	deactivate_container(desktop)
 
 func on_sticky_key_manager_active() -> void:
-	match state:
-		STATES.Game:
-			state = STATES.MiniGame
-			minigame_pop_up.open()
-		_:
-			return
+	minigame_pop_up_open = true
+	minigame_pop_up.open()
 
 func on_terminal_switch_to_game() -> void:
 	state = STATES.Game
 
 func on_terminal_switch_to_minigame(minigame_name: String) -> void:
-	state = STATES.MiniGame
+	minigame_pop_up_open = true
 	minigame_pop_up.open(minigame_name)
 
 func on_game_done(won: bool) -> void:
-	state = STATES.Term
+	push_error("What happens after game is done? Not yet implemented")
+	state = prev_state
 	match won:
 		true:
 			terminal.history_container.add_animated_history_line(WON_TEXT)
@@ -98,10 +119,11 @@ func on_game_done(won: bool) -> void:
 			terminal.history_container.add_animated_history_line(LOST_TEXT)
 
 func on_minigame_done(won: bool) -> void:
-	print(won)
+	printerr(won)
 	minigame_pop_up.close()
 
 func on_minigame_pop_up_status_changed(status: MinigamePopUp.STATUS) -> void:
 	match status:
 		MinigamePopUp.STATUS.CLOSED:
-			state = prev_state
+			minigame_pop_up_open = false
+			print(state)

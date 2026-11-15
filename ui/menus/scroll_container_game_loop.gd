@@ -4,3 +4,12 @@ class_name ScrollContainerGameLoop extends ScrollContainer
 
 func _process(_delta: float) -> void:
 	ensure_control_visible(game_loop_container.hacking_array.back())
+
+func activate() -> void:
+	game_loop_container.setup()
+	process_mode = Node.PROCESS_MODE_INHERIT
+	visible = true
+
+func deactivate() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	visible = false
