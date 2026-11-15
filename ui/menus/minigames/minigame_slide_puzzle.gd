@@ -24,7 +24,8 @@ func _ready() -> void:
 	grid_changed.connect(_on_grid_changed)
 	
 	_init_grid()
-	scramble(scramble_count)
+	while _check_grid_correct():
+		scramble(scramble_count)
 	_init_ui_grid()
 
 #region internal logic
@@ -64,7 +65,7 @@ func swap_tiles(from: Vector2i, to: Vector2i) -> bool:
 	var from_idx = grid[from]
 	grid[from] = grid[to]
 	grid[to] = from_idx
-	grid_changed.emit()
+	#grid_changed.emit()
 	return true
 
 func print_grid() -> void:
@@ -124,6 +125,10 @@ func _on_tile_pressed(idx: int, tile: SlidePuzzleFakeButton) -> void:
 	var new_tile_pos: Vector2i = grid.find_key(idx)
 	_reset_tween()
 	tween.tween_property(tile, "position", grid_pos_to_ui_pos(new_tile_pos), 0.2)
+	tween.finished.connect(on_tile_tween_finished)
+
+func on_tile_tween_finished() -> void:
+	grid_changed.emit()
 
 func _reset_tween(ease_type: Tween.EaseType = Tween.EaseType.EASE_IN_OUT, trans_type: Tween.TransitionType = Tween.TransitionType.TRANS_SINE) -> void:
 	tween = create_tween().parallel().set_ease(ease_type).set_trans(trans_type)
