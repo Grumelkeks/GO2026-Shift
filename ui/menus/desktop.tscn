@@ -46,7 +46,7 @@ app_resource = ExtResource("5_b57ky")
 position = Vector2(96, 384)
 app_resource = ExtResource("6_68nvl")
 
-[node name="VideoButton2" parent="." unique_id=1260860824 instance=ExtResource("1_wtyei")]
+[node name="Browser" parent="." unique_id=1260860824 instance=ExtResource("1_wtyei")]
 position = Vector2(192, 96)
 app_resource = ExtResource("6_b57ky")
 

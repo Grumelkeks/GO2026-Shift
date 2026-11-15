@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_y40a8")
+app_name = "Browser"
 texture = ExtResource("2_be3m7")
 looping = true
 animation_time = 0.5

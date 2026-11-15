@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vc54bbyc212a"]
 
-[ext_resource type="Texture2D" uid="uid://brgoxay4kft2t" path="res://aseprite/PopUpWindow.png" id="1_a6san"]
 [ext_resource type="Script" uid="uid://7okbxrif8kaf" path="res://ui/menus/pop_up_window.gd" id="1_uv3p4"]
+[ext_resource type="Texture2D" uid="uid://pewekvmyq3s8" path="res://aseprite/popups/PopUp.png" id="2_uv3p4"]
 
 [node name="PopUpWindow" type="Control" unique_id=136482560]
 layout_mode = 3
@@ -31,7 +31,7 @@ grow_vertical = 2
 
 [node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer" unique_id=1439256622]
 layout_mode = 2
-texture = ExtResource("1_a6san")
+texture = ExtResource("2_uv3p4")
 region_rect = Rect2(0, 0, 64, 64)
 patch_margin_left = 16
 patch_margin_top = 16
