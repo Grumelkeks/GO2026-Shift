@@ -18,6 +18,9 @@
 default_font = ExtResource("1_ou1b0")
 default_font_size = 32
 LineEdit/styles/focus = SubResource("StyleBoxEmpty_7j45k")
+LineEditSearch/base_type = &"LineEdit"
+LineEditSearch/colors/caret_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
+LineEditSearch/constants/caret_width = 2
 VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_ou1b0")
 VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_aqvab")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_l1067")
