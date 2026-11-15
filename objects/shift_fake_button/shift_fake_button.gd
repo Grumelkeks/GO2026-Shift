@@ -47,7 +47,7 @@ func on_pressed() -> void:
 func check_active() -> void:
 	if (phase_x >= max_phase and phase_y >= max_phase) or (phase_x <= min_phase and phase_y <= min_phase): 
 		active_side = SIDE.Front
-	elif phase_x >= max_phase or phase_y >= max_phase:
+	elif (phase_x >= max_phase and phase_y <= min_phase) or (phase_y >= max_phase and phase_x <= min_phase):
 		active_side = SIDE.Back
 	else:
 		active_side = SIDE.None
