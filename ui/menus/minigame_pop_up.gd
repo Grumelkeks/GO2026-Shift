@@ -1,16 +1,6 @@
-class_name MinigamePopUp extends Control
-
-enum STATUS{
-	OPEN,
-	CLOSED,
-	OPENING,
-	CLOSING,
-}
+class_name MinigamePopUp extends PopUpWindow
 
 signal done(won: bool)
-signal status_changed(status: STATUS)
-
-@onready var minigame_container: MarginContainer = %MinigameContainer
 
 var minigame: Minigame:
 	set(new_minigame):
@@ -18,12 +8,6 @@ var minigame: Minigame:
 		if minigame:
 			minigame.won.connect(func(): _emit_done(true))
 			minigame.lost.connect(func(): _emit_done(false))
-
-var tween: Tween
-
-func _ready() -> void:
-	scale = Vector2(0.0, 0.0)
-	process_mode = Node.PROCESS_MODE_DISABLED
 
 func _emit_done(won : bool) -> void:
 	done.emit(won)
@@ -37,30 +21,23 @@ func _reset(minigame_name: String) -> void:
 	if minigame_packed == null:
 		return
 	minigame = minigame_packed.instantiate()
-	for child in minigame_container.get_children():
+	for child in data_container.get_children():
 		child.queue_free()
 	status_changed.connect(minigame.on_status_changed)
 	minigame.blocked = true
-	minigame_container.add_child(minigame)
+	data_container.add_child(minigame)
 
 func open(minigame_name: String = "", duration: float = 0.4) -> void:
-	status_changed.emit(STATUS.OPENING)
+	super(minigame_name, duration)
 	if not minigame_name == "":
 		_reset(minigame_name)
 	else:
 		_reset_random()
-	_reset_tween()
-	tween.tween_property(self, "scale", Vector2(1.0, 1.0), duration)
-	tween.finished.connect(func(): status_changed.emit(STATUS.OPEN))
 
-func close(duration: float = 0.2) -> void:
-	status_changed.emit(STATUS.CLOSING)
-	_reset_tween()
-	tween.tween_property(self, "scale", Vector2(0.0, 0.0), duration)
-	tween.finished.connect(func(): status_changed.emit(STATUS.CLOSED))
+func activate() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
+	visible = true
 
-func _reset_tween() -> void:
-	if tween:
-		tween.kill()
-	
-	tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CIRC)
+func deactivate() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	visible = false
