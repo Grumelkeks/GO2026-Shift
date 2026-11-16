@@ -64,11 +64,52 @@ func _generate_maze_simple() -> void:
 			else:
 				break
 	
-	for x in field_size.x:
-		var pos: Vector2i = Vector2i(x, 1)
-		if grid[pos] == TILES.Floor:
-			grid[Vector2i(x, 0)] = TILES.Floor
-			break
+	_generate_opening()
+
+func _generate_opening():
+	var start_axis = randi_range(0, 1)
+	var start_side = randi_range(0, 1)
+	var start_point = 0
+	match start_axis:
+		0: # Top/Bottom
+			start_point = randi_range(0, field_size.x - 1)
+			var wall
+			var core
+			
+			match start_side:
+				0: # Top
+					wall = 0
+					core = 1
+				1: # Bottom
+					wall = field_size.y - 1
+					core = field_size.y -2
+			
+			for x in field_size.x:
+				var new_x = (x + start_point) % (field_size.x - 1)
+				var pos: Vector2i = Vector2i(new_x, core)
+				if grid[pos] == TILES.Floor:
+					grid[Vector2i(new_x, wall)] = TILES.Floor
+					break
+		
+		1: # Left/Right
+			start_point = randi_range(0, field_size.y - 1)
+			var wall
+			var core
+			
+			match start_side:
+				0: # Top
+					wall = 0
+					core = 1
+				1: # Bottom
+					wall = field_size.x - 1
+					core = field_size.x -2
+			
+			for y in field_size.y:
+				var new_y = (y + start_point) % (field_size.y - 1)
+				var pos: Vector2i = Vector2i(core, new_y)
+				if grid[pos] == TILES.Floor:
+					grid[Vector2i(wall, new_y)] = TILES.Floor
+					break
 
 func _valid_neighbors(pos: Vector2i) -> Array[Vector2i]:
 	var neighbors: Array[Vector2i] = []
