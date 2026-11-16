@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://db557jn5dhtk8" path="res://objects/sticky_key_manager/sticky_key_manager.gd" id="8_yafo7"]
 [ext_resource type="PackedScene" uid="uid://bcak5mp18dghp" path="res://ui/menus/minigame_pop_up.tscn" id="9_4crq8"]
 [ext_resource type="Script" uid="uid://cm163k627b2m3" path="res://objects/fake_cursor_spawn_marker/fake_cursor_spawn_marker.gd" id="9_pqmom"]
+[ext_resource type="Texture2D" uid="uid://dmrxgk24glffv" path="res://aseprite/hacking_game/HackTerminal.png" id="10_1m65g"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1m65g"]
 shader = ExtResource("3_1m65g")
@@ -30,6 +31,15 @@ metadata/_custom_type_script = "uid://6lnbbm5ocaov"
 unique_name_in_owner = true
 script = ExtResource("2_ihwwh")
 metadata/_custom_type_script = "uid://dlqvctuly3cnt"
+
+[node name="TerminalBG" type="TextureRect" parent="." unique_id=2111544861]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_1m65g")
 
 [node name="ShaderLayer" type="CanvasLayer" parent="." unique_id=1980498392]
 
