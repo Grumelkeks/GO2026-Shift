@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dq32um13db1ml"]
+
+[ext_resource type="TileSet" uid="uid://dif4irrxke63q" path="res://objects/maze_tile_map_layer/maze_tile_set.tres" id="1_mgssk"]
+[ext_resource type="Script" uid="uid://b8r5hoadaglij" path="res://ui/menus/minigames/maze_algorithms/maze_algo_simple.gd" id="2_vvugq"]
+
+[node name="MazeTileMapLayer" type="TileMapLayer" unique_id=2005813961]
+tile_set = ExtResource("1_mgssk")
+script = ExtResource("2_vvugq")
