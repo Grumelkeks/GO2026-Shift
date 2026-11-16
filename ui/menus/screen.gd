@@ -17,7 +17,7 @@ STATE! THIS! STATE! Yes this is state property.
 @onready var sticky_key_manager: StickyKeyManager = %StickyKeyManager
 
 @onready var terminal: Terminal = %Terminal
-@onready var scroll_container_game_loop: ScrollContainerGameLoop = $MarginContainer/ScrollContainerGameLoop
+@onready var hacking_game: Control = %HackingGame
 @onready var minigame_pop_up: MinigamePopUp = %MinigamePopUp
 @onready var effect_camera_2d: EffectCamera2D = %EffectCamera2D
 @onready var desktop: Desktop = %Desktop
@@ -38,7 +38,7 @@ var state : STATES = STATES.Desktop:
 				activate_container(terminal)
 			STATES.Game:
 				deactivate_all()
-				activate_container(scroll_container_game_loop)
+				activate_container(hacking_game)
 
 var minigame_pop_up_open: bool = false:
 	set(new_value):
@@ -50,7 +50,7 @@ var minigame_pop_up_open: bool = false:
 				STATES.Terminal:
 					terminal.process_mode = Node.PROCESS_MODE_DISABLED
 				STATES.Game:
-					scroll_container_game_loop.process_mode = Node.PROCESS_MODE_DISABLED
+					hacking_game.process_mode = Node.PROCESS_MODE_DISABLED
 			activate_container(minigame_pop_up)
 		else:
 			match state:
@@ -59,14 +59,14 @@ var minigame_pop_up_open: bool = false:
 				STATES.Terminal:
 					terminal.process_mode = Node.PROCESS_MODE_INHERIT
 				STATES.Game:
-					scroll_container_game_loop.process_mode = Node.PROCESS_MODE_INHERIT
+					hacking_game.process_mode = Node.PROCESS_MODE_INHERIT
 
 func _ready() -> void:
 	desktop.app_pressed.connect(on_desktop_app_pressed)
 	
 	connect_sticky_key_manager()
 	connect_terminal()
-	scroll_container_game_loop.game_loop_container.done.connect(on_game_done)
+	hacking_game.game_loop_container.done.connect(on_game_done)
 	connect_minigame_pop_up()
 	
 	fake_cursor_spawn_marker.update()
@@ -103,7 +103,7 @@ func deactivate_container(container: Node) -> void:
 
 func deactivate_all() -> void:
 	deactivate_container(terminal)
-	deactivate_container(scroll_container_game_loop)
+	deactivate_container(hacking_game)
 	deactivate_container(desktop)
 
 func on_sticky_key_manager_active() -> void:

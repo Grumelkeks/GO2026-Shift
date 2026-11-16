@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dnmkmck8s7it3"]
+
+[ext_resource type="PackedScene" uid="uid://bcak5mp18dghp" path="res://ui/menus/minigame_pop_up.tscn" id="1_f232q"]
+[ext_resource type="Texture2D" uid="uid://bx5d2ktutdn4u" path="res://aseprite/popups/PopUpGray.png" id="2_c25au"]
+[ext_resource type="Script" uid="uid://dkhkwtbyknnnh" path="res://ui/menus/onboarding/tutorial_pop_up.gd" id="2_m761i"]
+[ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="3_yu70f"]
+[ext_resource type="Texture2D" uid="uid://dfhssc3jwhc8e" path="res://aseprite/buttons/ButtonHighlighted.png" id="4_m761i"]
+
+[node name="TutorialPopUp" unique_id=136482560 instance=ExtResource("1_f232q")]
+script = ExtResource("2_m761i")
+
+[node name="NinePatchRect" parent="MarginContainer" parent_id_path=PackedInt32Array(725174578) index="0" unique_id=1439256622]
+texture = ExtResource("2_c25au")
+
+[node name="DataContainer" parent="MarginContainer/NinePatchRect" index="0" unique_id=749297957]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer" index="0" unique_id=760357798]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="0" unique_id=1497285627]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "This is a Tutorial
+
+It teaches you how to hack
+
+Don't let any Pop-Ups distract you!"
+
+[node name="Label" parent="MarginContainer/NinePatchRect" index="1" unique_id=1862245929]
+text = "hack.info"
+
+[node name="OKButton" parent="." index="1" unique_id=784361352 instance=ExtResource("3_yu70f")]
+unique_name_in_owner = true
+position = Vector2(256, 136)
+button_texture = ExtResource("4_m761i")
+
+[node name="Label" type="Label" parent="OKButton" index="2" unique_id=2116132576]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -13.0
+offset_right = 18.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "OK"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true

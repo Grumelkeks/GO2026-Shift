@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://bf066g1q5q50f"]
+
+[ext_resource type="Texture2D" uid="uid://dmrxgk24glffv" path="res://aseprite/hacking_game/HackTerminal.png" id="1_bydx3"]
+[ext_resource type="Texture2D" uid="uid://dpuj33vfupg7v" path="res://aseprite/hacking_game/LoadingCircle.png" id="2_2xiye"]
+[ext_resource type="Script" uid="uid://b8tn5kbr37ip2" path="res://ui/menus/terminal_bg.gd" id="2_rtjwf"]
+[ext_resource type="Script" uid="uid://lrs3yponsp07" path="res://objects/animated_label/animated_label.gd" id="3_muadg"]
+
+[sub_resource type="Animation" id="Animation_2xiye"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CenterContainer/WelcomeLabel:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["hacking."]
+}
+
+[sub_resource type="Animation" id="Animation_muadg"]
+resource_name = "load"
+length = 2.4000000000000004
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.70000005, 0.8, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4000001, 1.5, 1.6, 1.7, 1.8000001, 1.9000001, 2, 2.1000001, 2.2, 2.3000002),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2, 1.8000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 1.5707964, 3.1415927, 4.712389]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CenterContainer/WelcomeLabel:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4000001, 1.6, 1.8000001, 2, 2.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["hacking", "hacking.", "hacking..", "hacking...", "hacking", "hacking.", "hacking..", "hacking...", "hacking", "hacking.", "hacking..", "hacking..."]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rtjwf"]
+_data = {
+&"RESET": SubResource("Animation_2xiye"),
+&"load": SubResource("Animation_muadg")
+}
+
+[node name="TerminalBG" type="TextureRect" unique_id=118472679]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bydx3")
+script = ExtResource("2_rtjwf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1853205075]
+position = Vector2(480, 200)
+scale = Vector2(2, 2)
+texture = ExtResource("2_2xiye")
+hframes = 6
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=21750666]
+libraries/ = SubResource("AnimationLibrary_rtjwf")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=15092434]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WelcomeLabel" type="Label" parent="CenterContainer" unique_id=430572590]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20.365)
+text = "hacking."
+script = ExtResource("3_muadg")
+metadata/_custom_type_script = "uid://lrs3yponsp07"
