@@ -45,6 +45,8 @@ var minigame_pop_up_open: bool = false:
 		minigame_pop_up_open = new_value
 		if minigame_pop_up_open:
 			match state:
+				STATES.Desktop:
+					desktop.process_mode = Node.PROCESS_MODE_DISABLED
 				STATES.Terminal:
 					terminal.process_mode = Node.PROCESS_MODE_DISABLED
 				STATES.Game:
@@ -52,6 +54,8 @@ var minigame_pop_up_open: bool = false:
 			activate_container(minigame_pop_up)
 		else:
 			match state:
+				STATES.Desktop:
+					desktop.process_mode = Node.PROCESS_MODE_INHERIT
 				STATES.Terminal:
 					terminal.process_mode = Node.PROCESS_MODE_INHERIT
 				STATES.Game:

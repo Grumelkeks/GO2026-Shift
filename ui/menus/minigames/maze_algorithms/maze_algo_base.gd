@@ -9,9 +9,14 @@ enum TILES {
 
 @export var field_size: Vector2i = Vector2i(35, 15)
 @export var button_field_size: Vector2i = Vector2i(6, 4)
+@export var button_field_position_variation: Vector2i = Vector2i(3, 2)
 
 @export var DIRECTIONS: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1)]
-@export var DIRECTIONS_CHECK: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, -1), Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1)]
+@export var DIRECTIONS_CHECK: Array[Vector2i] = [
+	Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1),
+	Vector2i(-1, 0), 					Vector2i(1, 0),
+	Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1),
+]
 
 var button_pos_int : Vector2i = Vector2i.ZERO
 var start_pos : Vector2 = Vector2.ZERO
@@ -25,10 +30,6 @@ func generate() -> void:
 	_generate_maze()
 	_generate_opening()
 	_draw_ui()
-	
-	start_pos = Vector2.ZERO
-	button_pos = (_grid_to_ui(button_pos_int - Vector2i(1, 1)) + \
-				  _grid_to_ui(button_pos_int + button_field_size)) / 2.0
 
 func set_difficulty(number : int) -> void:
 	var extra_size_x = clamp(floor(float(number)/4), 0, 12) # arbitrary numbers for now
@@ -43,80 +44,61 @@ func _init_grid() -> void:
 			grid[pos] = TILES.Wall
 
 func _generate_button_area() -> void:
-	var rand_button_pos: Vector2i = Vector2i(randi_range(12, 20), randi_range(5, 7))
+	var rand_button_pos: Vector2i = Vector2i(randi_range(-button_field_position_variation.x, button_field_position_variation.x), randi_range(-button_field_position_variation.y, button_field_position_variation.y))
+	@warning_ignore("integer_division")
+	rand_button_pos += (field_size/2) - (button_field_size/2)
 	button_pos_int = rand_button_pos
 	for y in button_field_size.y:
 		for x in button_field_size.x:
 			var pos: Vector2i = Vector2i(x, y) + rand_button_pos
 			grid[pos] = TILES.Floor
+	
+	button_pos = (_grid_to_ui(button_pos_int - Vector2i(1, 1)) + \
+			  _grid_to_ui(button_pos_int + button_field_size)) / 2.0
 
 @abstract
 func _generate_maze() -> void
 
 func _generate_opening():
-	var start_axis = randi_range(0, 1)
-	var start_side = randi_range(0, 1)
-	var start_point = 0
-	match start_axis:
-		0: # Top/Bottom
-			start_point = randi_range(0, field_size.x - 1)
-			var wall
-			var core
-			
-			match start_side:
-				0: # Top
-					wall = 0
-					core = 1
-				1: # Bottom
-					wall = field_size.y - 1
-					core = field_size.y -2
-			
-			for x in field_size.x:
-				var new_x = (x + start_point) % (field_size.x - 1)
-				var pos: Vector2i = Vector2i(new_x, core)
-				if grid[pos] == TILES.Floor:
-					grid[Vector2i(new_x, wall)] = TILES.Floor
-					break
+	var valid_edge_tiles: Array[Vector2i] = []
+	
+	for y in field_size.y:
+		for x in field_size.x:
+			var pos : Vector2i = Vector2i(x, y)
+			if grid.has(pos):
+				pass
+			if (x == 0 or x == field_size.x - 1) or (y == 0 or y == field_size.y - 1):
+				# pos is an edge tile position
+				for dir in DIRECTIONS:
+					var neighbor: Vector2i = pos + dir
+					if grid.has(neighbor) and grid[neighbor] == TILES.Floor:
+						valid_edge_tiles.append(pos)
 		
-		1: # Left/Right
-			start_point = randi_range(0, field_size.y - 1)
-			var wall
-			var core
-			
-			match start_side:
-				0: # Left
-					wall = 0
-					core = 1
-				1: # Right
-					wall = field_size.x - 1
-					core = field_size.x -2
-			
-			for y in field_size.y:
-				var new_y = (y + start_point) % (field_size.y - 1)
-				var pos: Vector2i = Vector2i(core, new_y)
-				if grid[pos] == TILES.Floor:
-					grid[Vector2i(wall, new_y)] = TILES.Floor
-					break
+	var rand_tile = valid_edge_tiles.pick_random()
+	grid[rand_tile] = TILES.Floor
+	start_pos = _grid_to_ui(rand_tile)
 
 func _valid_neighbors(pos: Vector2i) -> Array[Vector2i]:
 	var neighbors: Array[Vector2i] = []
 	
 	for dir in DIRECTIONS:
 		var neigbor: Vector2i = pos + dir
-		if grid.has(neigbor) and grid[neigbor] == TILES.Wall and _valid_neighbor_neighbors(neigbor):
+		if grid.has(neigbor) and grid[neigbor] == TILES.Wall and _valid_neighbor_neighbors(neigbor, dir):
 				neighbors.append(neigbor)
 	
 	return neighbors
 
-func _valid_neighbor_neighbors(pos: Vector2i) -> bool:
+func _valid_neighbor_neighbors(pos: Vector2i, dir: Vector2i = Vector2i(1, 1)) -> bool:
 	var count: int = 0
 	
-	for dir in DIRECTIONS_CHECK:
-		var neigbor: Vector2i = pos + dir
+	for dir_check in DIRECTIONS_CHECK:
+		if (dir.y == 0 and dir.x == -dir_check.x) or (dir.x == 0 and dir.y == -dir_check.y):
+			continue
+		var neigbor: Vector2i = pos + dir_check
 		if grid.has(neigbor) and grid[neigbor] == TILES.Wall:
 				count += 1
 	
-	return (count >= 6)
+	return (count >= 5)
 
 func print_maze() -> void:
 	for y in field_size.y:

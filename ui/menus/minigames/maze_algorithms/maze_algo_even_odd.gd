@@ -34,7 +34,7 @@ func _valid_neighbors(pos: Vector2i) -> Array[Vector2i]:
 	
 	for dir in POSSIBLE_DIRECTIONS:
 		var neigbor: Vector2i = pos + dir
-		if grid.has(neigbor) and grid[neigbor] == TILES.Wall and _valid_neighbor_neighbors(neigbor):
+		if grid.has(neigbor) and grid[neigbor] == TILES.Wall and _valid_neighbor_neighbors(neigbor, dir):
 				neighbors.append(neigbor)
 	
 	return neighbors
