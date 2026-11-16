@@ -22,7 +22,6 @@ func on_app_pressed(app_name: String) -> void:
 	app_pressed.emit(app_name)
 
 func on_input_row_command_submitted(_prompt: String, command: String) -> void:
-	push_warning("%s! This is not implemented yet" % [command])
 	app_pressed.emit(command)
 
 func activate() -> void:
