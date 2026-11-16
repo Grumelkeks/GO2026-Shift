@@ -84,10 +84,10 @@ func _generate_opening():
 			var core
 			
 			match start_side:
-				0: # Top
+				0: # Left
 					wall = 0
 					core = 1
-				1: # Bottom
+				1: # Right
 					wall = field_size.x - 1
 					core = field_size.x -2
 			
