@@ -11,7 +11,7 @@ enum TILES {
 }
 
 @export var field_size: Vector2i = Vector2i(35, 15)
-@export var button_field_field_size: Vector2i = Vector2i(6, 4)
+@export var button_field_size: Vector2i = Vector2i(6, 4)
 
 @export var DIRECTIONS: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1)]
 @export var DIRECTIONS_CHECK: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, -1), Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1)]
@@ -32,25 +32,25 @@ func init_grid() -> void:
 func generate() -> Dictionary[int, Vector2]:
 	init_grid()
 	
-	var rand_start_pos: Vector2i = Vector2i(randi_range(8, 24), randi_range(4, 8))
-	for y in button_field_field_size.y:
-		for x in button_field_field_size.x:
-			var pos: Vector2i = Vector2i(x, y) + rand_start_pos
+	var rand_button_pos: Vector2i = Vector2i(randi_range(8, 24), randi_range(4, 8))
+	var button_pos: Vector2i = rand_button_pos
+	for y in button_field_size.y:
+		for x in button_field_size.x:
+			var pos: Vector2i = Vector2i(x, y) + rand_button_pos
 			grid[pos] = TILES.Floor
-	var button_pos: Vector2i = rand_start_pos
 	
-	var start_pos: Vector2i = Vector2i(rand_start_pos.x - 1, rand_start_pos.y + 2)
-	var prev_positions: Array[Vector2i] = []
-	grid[start_pos] = TILES.Floor
-	for i in range(2000):
-		var neighbor_array: Array[Vector2i] = valid_neighbors(start_pos)
+	var current_pos: Vector2i = Vector2i(rand_button_pos.x - 1, rand_button_pos.y + 2)
+	var prev_positions: Array[Vector2i] = [current_pos]
+	grid[current_pos] = TILES.Floor
+	while not prev_positions.is_empty():
+		var neighbor_array: Array[Vector2i] = valid_neighbors(current_pos)
 		if neighbor_array:
-			start_pos = neighbor_array.pick_random()
-			grid[start_pos] = TILES.Floor
-			prev_positions.append(start_pos)
+			current_pos = neighbor_array.pick_random()
+			grid[current_pos] = TILES.Floor
+			prev_positions.append(current_pos)
 		else:
 			if not prev_positions.is_empty():
-				start_pos = prev_positions.pop_back()
+				current_pos = prev_positions.pop_back()
 			else:
 				break
 	
@@ -62,7 +62,7 @@ func generate() -> Dictionary[int, Vector2]:
 	
 	return {
 		INFO.StartPos : Vector2.ZERO,
-		INFO.ButtonPos: grid_to_ui(button_pos)
+		INFO.ButtonPos: grid_to_ui(button_pos) # Why does this not work? It seems to give back a completely random position
 	}
 
 func valid_neighbors(pos: Vector2i) -> Array[Vector2i]:
@@ -70,8 +70,7 @@ func valid_neighbors(pos: Vector2i) -> Array[Vector2i]:
 	
 	for dir in DIRECTIONS:
 		var neigbor: Vector2i = pos + dir
-		if grid.has(neigbor) and grid[neigbor] == TILES.Wall:
-			if valid_neighbor_neighbors(neigbor):
+		if grid.has(neigbor) and grid[neigbor] == TILES.Wall and valid_neighbor_neighbors(neigbor):
 				neighbors.append(neigbor)
 	
 	return neighbors
@@ -94,8 +93,10 @@ func print_maze() -> void:
 			row.append(grid.get(pos))
 		print(row)
 
+#region UI
+
 func grid_to_ui(pos: Vector2i) -> Vector2:
-	return (pos * 16)
+	return map_to_local(pos)
 
 func draw_ui() -> void:
 	var tile_array: Array[Vector2i]
@@ -103,5 +104,7 @@ func draw_ui() -> void:
 	for tile in grid:
 		if grid[tile] == TILES.Wall:
 			tile_array.append(tile)
+			set_cell(tile, 0, Vector2i(1, 1))
 	
-	set_cells_terrain_connect(tile_array, 0, 0)
+
+#endregion
