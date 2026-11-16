@@ -10,8 +10,30 @@ func _ready() -> void:
 
 func init_maze() -> void:
 	maze_tile_map_layer.generate()
+	_center_maze()
 	no_button.global_position = maze_tile_map_layer.to_global(maze_tile_map_layer.get_button_pos())
 	fake_cursor_spawn_marker.set_pos(maze_tile_map_layer.to_global(maze_tile_map_layer.get_start_pos()))
+
+func _center_maze() -> void:
+	var extents = maze_tile_map_layer.get_extents()
+	var maze_top_center = (extents["top_left"].x + extents["top_right"].x) / 2
+	var own_top_center = size.x / 2
+	maze_tile_map_layer.position.x =  own_top_center - maze_top_center
+	if maze_tile_map_layer.field_size.y <= 15:
+		maze_tile_map_layer.position.y = 32
+
+# Not used currently, doesn't work
+#func _resize_pop_up() -> void:
+	#var extents = maze_tile_map_layer.get_extents()
+	#print(extents)
+	#var width = (extents["top_right"].x - extents["bottom_left"].x)
+	#var height = (extents["bottom_left"].y - extents["top_right"].y)
+	#if width > size.x - 8:
+		#print(width)
+		#size.x = width + 8
+	#if height > size.y - 8:
+		#print(height)
+		#size.y = height + 8
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):

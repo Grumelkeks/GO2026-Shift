@@ -7,8 +7,8 @@ enum TILES {
 	Wall = 1
 }
 
-@export var field_size: Vector2i = Vector2i(35, 15)
-@export var button_field_size: Vector2i = Vector2i(6, 4)
+@export var field_size: Vector2i = Vector2i(31, 15)
+@export var button_field_size: Vector2i = Vector2i(6, 3)
 @export var button_field_position_variation: Vector2i = Vector2i(3, 2)
 
 @export var DIRECTIONS: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1)]
@@ -32,8 +32,9 @@ func generate() -> void:
 	_draw_ui()
 
 func set_difficulty(number : int) -> void:
-	var extra_size_x = clamp(floor(float(number)/4), 0, 12) # arbitrary numbers for now
-	var extra_size_y = ceil(extra_size_x * 0.6)
+	var extra_size_x = clamp(floor(float(number)/4), 0, 3) * 2
+	var extra_size_y = clamp(floor(float(number)/6), 0, 1) * 2
+	# Max Size without needing to resize the PopUp is 37x17
 	field_size += Vector2i(extra_size_x, extra_size_y)
 
 func _init_grid() -> void:
@@ -47,6 +48,8 @@ func _generate_button_area() -> void:
 	var rand_button_pos: Vector2i = Vector2i(randi_range(-button_field_position_variation.x, button_field_position_variation.x), randi_range(-button_field_position_variation.y, button_field_position_variation.y))
 	@warning_ignore("integer_division")
 	rand_button_pos += (field_size/2) - (button_field_size/2)
+	rand_button_pos.x += rand_button_pos.x % 2 - 1 # makes sure the maze walls are placed \
+	rand_button_pos.y += rand_button_pos.y % 2 - 1 # where walls usually are (odd columns/rows)
 	button_pos_int = rand_button_pos
 	for y in button_field_size.y:
 		for x in button_field_size.x:
@@ -108,6 +111,18 @@ func print_maze() -> void:
 			row.append(grid.get(pos))
 		print(row)
 
+func get_extents() -> Dictionary[String, Vector2]:
+	var top : int = 0
+	var left : int = 0
+	var right : int = field_size.x - 1
+	var bottom : int = field_size.y - 1
+	return {
+		"top_left" : map_to_local(Vector2i(left, top)),
+		"top_right" : map_to_local(Vector2i(right, top)),
+		"bottom_left" : map_to_local(Vector2i(left, bottom)),
+		"bottom_right" : map_to_local(Vector2i(right, bottom)),
+	}
+
 func get_config() -> Dictionary[String, Vector2]:
 	return {
 		"start_position" : start_pos,
@@ -133,7 +148,9 @@ func _draw_ui() -> void:
 	for tile in grid:
 		if grid[tile] == TILES.Wall:
 			tile_array.append(tile)
-			set_cell(tile, 0, Vector2i(1, 1))
+			#set_cell(tile, 0, Vector2i(1, 1))
+	
+	set_cells_terrain_connect(tile_array, 0, 0)
 	
 
 #endregion
