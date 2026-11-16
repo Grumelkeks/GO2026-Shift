@@ -16,6 +16,7 @@ func initialize_slide_button(number : int, _tile_pos : Vector2i, grid_size : Vec
 	var grid_width = grid_size[0]
 	var grid_height = grid_size[1]
 	var x = number % grid_width
+	@warning_ignore("integer_division")
 	var y = number / grid_width
 	# Assert Button Texture is 128x128
 	var region_width = 128.0 / grid_width
