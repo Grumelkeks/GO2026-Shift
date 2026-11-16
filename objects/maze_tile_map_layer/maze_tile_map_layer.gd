@@ -16,11 +16,10 @@ enum TILES {
 @export var DIRECTIONS: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1)]
 @export var DIRECTIONS_CHECK: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, -1), Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1)]
 
+@export var button_pos : Vector2i = Vector2i.ZERO
+
 var grid: Dictionary[Vector2i, TILES] = {}
 
-func _ready() -> void:
-	generate()
-	draw_ui()
 
 func init_grid() -> void:
 	for y in field_size.y:
@@ -32,8 +31,8 @@ func init_grid() -> void:
 func generate() -> Dictionary[int, Vector2]:
 	init_grid()
 	
-	var rand_button_pos: Vector2i = Vector2i(randi_range(8, 24), randi_range(4, 8))
-	var button_pos: Vector2i = rand_button_pos
+	var rand_button_pos: Vector2i = Vector2i(randi_range(12, 20), randi_range(5, 7))
+	button_pos = rand_button_pos
 	for y in button_field_size.y:
 		for x in button_field_size.x:
 			var pos: Vector2i = Vector2i(x, y) + rand_button_pos
@@ -60,9 +59,12 @@ func generate() -> Dictionary[int, Vector2]:
 			grid[Vector2i(x, 0)] = TILES.Floor
 			break
 	
+	print_maze()
+	draw_ui()
+	
 	return {
 		INFO.StartPos : Vector2.ZERO,
-		INFO.ButtonPos: grid_to_ui(button_pos) # Why does this not work? It seems to give back a completely random position
+		INFO.ButtonPos: (grid_to_ui(button_pos - Vector2i(1, 1)) + grid_to_ui(button_pos + button_field_size)) / 2.0
 	}
 
 func valid_neighbors(pos: Vector2i) -> Array[Vector2i]:
@@ -100,6 +102,8 @@ func grid_to_ui(pos: Vector2i) -> Vector2:
 
 func draw_ui() -> void:
 	var tile_array: Array[Vector2i]
+	
+	clear()
 	
 	for tile in grid:
 		if grid[tile] == TILES.Wall:
