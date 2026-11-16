@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bbe8nm0rsh0jo" path="res://ui/menus/minigames/minigame_maze.gd" id="2_hj2ei"]
 [ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="3_ewdqt"]
 [ext_resource type="PackedScene" uid="uid://dq32um13db1ml" path="res://ui/menus/minigames/maze_algorithms/maze_tile_map_layer.tscn" id="3_vwfr5"]
+[ext_resource type="Script" uid="uid://flchihgcegdv" path="res://ui/menus/minigames/maze_algorithms/maze_algo_even_odd.gd" id="4_ewdqt"]
 
 [node name="MinigameMaze" unique_id=1209737737 instance=ExtResource("1_4snms")]
 script = ExtResource("2_hj2ei")
@@ -11,6 +12,7 @@ script = ExtResource("2_hj2ei")
 [node name="MazeTileMapLayer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=2005813961 instance=ExtResource("3_vwfr5")]
 unique_name_in_owner = true
 position = Vector2(38, 42)
+script = ExtResource("4_ewdqt")
 
 [node name="NoButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=784361352 instance=ExtResource("3_ewdqt")]
 unique_name_in_owner = true
