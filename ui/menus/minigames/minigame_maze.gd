@@ -7,5 +7,5 @@ func _ready() -> void:
 	super()
 	no_button.pressed.connect(func(): _won())
 	var maze_info = maze_tile_map_layer.generate()
-	no_button.global_position = maze_info[MazeTileMapLayer.INFO.ButtonPos]
+	no_button.position = maze_info[MazeTileMapLayer.INFO.ButtonPos]
 	fake_cursor_spawn_marker.set_pos(maze_info[MazeTileMapLayer.INFO.StartPos])

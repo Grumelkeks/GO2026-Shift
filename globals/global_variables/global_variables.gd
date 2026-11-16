@@ -5,6 +5,7 @@ extends Node
 	"ButtonsEscape" : "uid://d2ang6gmhhhts",
 	"ButtonShift" : "uid://cgmc00q75mox7",
 	"SlidePuzzle" : "uid://0cl5yg7vylpf",
+	"Maze": "uid://cl2361e62ld3f",
 }
 
 var minigames : Array[String] = []

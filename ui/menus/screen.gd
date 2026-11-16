@@ -70,10 +70,12 @@ func _ready() -> void:
 
 func on_desktop_app_pressed(app_name: String) -> void:
 	match app_name:
-		"hack.exe":
+		"hack.exe", "g":
 			state = STATES.Game
-		"terminal":
+		"terminal", "t":
 			state = STATES.Terminal
+		"m":
+			on_terminal_switch_to_minigame("Maze")
 		_:
 			push_error("'%s' not yet set up!" % [app_name])
 
