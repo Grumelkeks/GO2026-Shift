@@ -6,6 +6,10 @@ extends Minigame
 func _ready() -> void:
 	super()
 	no_button.pressed.connect(func(): _won())
-	var maze_info = maze_tile_map_layer.generate()
-	no_button.position = maze_info[MazeTileMapLayer.INFO.ButtonPos]
-	fake_cursor_spawn_marker.set_pos(maze_info[MazeTileMapLayer.INFO.StartPos])
+	maze_tile_map_layer.generate()
+	no_button.position = maze_tile_map_layer.get_button_pos()
+	fake_cursor_spawn_marker.set_pos(maze_tile_map_layer.get_start_pos())
+
+func _set_difficulty(number : int) -> void:
+	printerr("Maze PopUp not yet resizing with maze size!")
+	maze_tile_map_layer.set_difficulty(number)

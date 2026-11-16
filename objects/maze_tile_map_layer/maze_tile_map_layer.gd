@@ -1,9 +1,5 @@
-class_name MazeTileMapLayer extends TileMapLayer
-
-enum INFO {
-	StartPos = 0,
-	ButtonPos = 1
-}
+extends TileMapLayer
+class_name MazeTileMapLayer 
 
 enum TILES {
 	Floor = 0,
@@ -16,33 +12,48 @@ enum TILES {
 @export var DIRECTIONS: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1)]
 @export var DIRECTIONS_CHECK: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(0, -1), Vector2i(-1, -1), Vector2i(1, 1), Vector2i(1, -1), Vector2i(-1, 1)]
 
-@export var button_pos : Vector2i = Vector2i.ZERO
+var button_pos_int : Vector2i = Vector2i.ZERO
+var start_pos : Vector2 = Vector2.ZERO
+var button_pos : Vector2 = Vector2.ZERO
 
 var grid: Dictionary[Vector2i, TILES] = {}
 
+func generate() -> void:
+	_init_grid()
+	_generate_button_area()
+	_generate_maze_simple()
+	_draw_ui()
+	
+	start_pos = Vector2.ZERO
+	button_pos = (_grid_to_ui(button_pos_int - Vector2i(1, 1)) + \
+				  _grid_to_ui(button_pos_int + button_field_size)) / 2.0
 
-func init_grid() -> void:
+func set_difficulty(number : int) -> void:
+	var extra_size_x = clamp(floor(float(number)/4), 0, 12) # arbitrary numbers for now
+	var extra_size_y = ceil(extra_size_x * 0.6)
+	field_size += Vector2i(extra_size_x, extra_size_y)
+
+func _init_grid() -> void:
 	for y in field_size.y:
 		var pos: Vector2i
 		for x in field_size.x:
 			pos = Vector2i(x, y)
 			grid[pos] = TILES.Wall
 
-func generate() -> Dictionary[int, Vector2]:
-	init_grid()
-	
+func _generate_button_area() -> void:
 	var rand_button_pos: Vector2i = Vector2i(randi_range(12, 20), randi_range(5, 7))
-	button_pos = rand_button_pos
+	button_pos_int = rand_button_pos
 	for y in button_field_size.y:
 		for x in button_field_size.x:
 			var pos: Vector2i = Vector2i(x, y) + rand_button_pos
 			grid[pos] = TILES.Floor
-	
-	var current_pos: Vector2i = Vector2i(rand_button_pos.x - 1, rand_button_pos.y + 2)
+
+func _generate_maze_simple() -> void:
+	var current_pos: Vector2i = Vector2i(button_pos_int.x - 1, button_pos_int.y + 2)
 	var prev_positions: Array[Vector2i] = [current_pos]
 	grid[current_pos] = TILES.Floor
 	while not prev_positions.is_empty():
-		var neighbor_array: Array[Vector2i] = valid_neighbors(current_pos)
+		var neighbor_array: Array[Vector2i] = _valid_neighbors(current_pos)
 		if neighbor_array:
 			current_pos = neighbor_array.pick_random()
 			grid[current_pos] = TILES.Floor
@@ -58,26 +69,18 @@ func generate() -> Dictionary[int, Vector2]:
 		if grid[pos] == TILES.Floor:
 			grid[Vector2i(x, 0)] = TILES.Floor
 			break
-	
-	print_maze()
-	draw_ui()
-	
-	return {
-		INFO.StartPos : Vector2.ZERO,
-		INFO.ButtonPos: (grid_to_ui(button_pos - Vector2i(1, 1)) + grid_to_ui(button_pos + button_field_size)) / 2.0
-	}
 
-func valid_neighbors(pos: Vector2i) -> Array[Vector2i]:
+func _valid_neighbors(pos: Vector2i) -> Array[Vector2i]:
 	var neighbors: Array[Vector2i] = []
 	
 	for dir in DIRECTIONS:
 		var neigbor: Vector2i = pos + dir
-		if grid.has(neigbor) and grid[neigbor] == TILES.Wall and valid_neighbor_neighbors(neigbor):
+		if grid.has(neigbor) and grid[neigbor] == TILES.Wall and _valid_neighbor_neighbors(neigbor):
 				neighbors.append(neigbor)
 	
 	return neighbors
 
-func valid_neighbor_neighbors(pos: Vector2i) -> bool:
+func _valid_neighbor_neighbors(pos: Vector2i) -> bool:
 	var count: int = 0
 	
 	for dir in DIRECTIONS_CHECK:
@@ -95,12 +98,24 @@ func print_maze() -> void:
 			row.append(grid.get(pos))
 		print(row)
 
+func get_config() -> Dictionary[String, Vector2]:
+	return {
+		"start_position" : start_pos,
+		"button_position" : button_pos,
+	}
+
+func get_button_pos() -> Vector2:
+	return button_pos
+
+func get_start_pos() -> Vector2:
+	return start_pos
+
 #region UI
 
-func grid_to_ui(pos: Vector2i) -> Vector2:
+func _grid_to_ui(pos: Vector2i) -> Vector2:
 	return map_to_local(pos)
 
-func draw_ui() -> void:
+func _draw_ui() -> void:
 	var tile_array: Array[Vector2i]
 	
 	clear()
