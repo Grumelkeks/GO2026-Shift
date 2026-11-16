@@ -52,10 +52,11 @@ app_resource = ExtResource("6_b57ky")
 
 [node name="StickyNote" parent="." unique_id=1008777256 instance=ExtResource("7_68nvl")]
 layout_mode = 0
-offset_left = 768.0
-offset_top = 64.0
-offset_right = 896.0
-offset_bottom = 192.0
+offset_left = 678.0
+offset_top = 198.0
+offset_right = 806.0
+offset_bottom = 326.0
+scale = Vector2(2, 2)
 size_flags_horizontal = 8
 size_flags_vertical = 0
 
