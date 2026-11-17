@@ -120,7 +120,6 @@ func on_terminal_switch_to_minigame(minigame_name: String) -> void:
 	minigame_pop_up.open(minigame_name)
 
 func on_game_done(won: bool) -> void:
-	push_error("What happens after game is done? Not yet implemented")
 	state = prev_state
 	match won:
 		true:

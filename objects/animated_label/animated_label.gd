@@ -11,7 +11,7 @@ func _ready() -> void:
 
 func animate(duration: float = (len(text)/CHARS_PER_SECOND)) -> void:
 	_reset_tween()
-	
+	self.visible_ratio = 0.0
 	tween.tween_property(self, "visible_ratio", 1.0, duration)
 
 func _reset_tween() -> void:
