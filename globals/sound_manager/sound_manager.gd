@@ -10,7 +10,6 @@ extends Node
 @onready var error_player: AudioStreamPlayer = %ErrorPlayer
 @onready var info_player: AudioStreamPlayer = %InfoPlayer
 @onready var correct_player: AudioStreamPlayer = %CorrectPlayer
-@onready var startup_player: AudioStreamPlayer = $SingleSFX/StartupPlayer
 # Ambient
 @onready var loading_player: AudioStreamPlayer = %LoadingPlayer
 @onready var computer_hum_player: AudioStreamPlayer = %ComputerHumPlayer
