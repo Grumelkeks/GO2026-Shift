@@ -14,7 +14,7 @@ func _emit_done(won : bool) -> void:
 	GlobalVariables.minigames_played += 1
 
 func _reset_random() -> void:
-	_reset(GlobalVariables.minigames.pick_random())
+	_reset(GlobalVariables.pick_next_minigame())
 
 func _reset(minigame_name: String) -> void:
 	var minigame_packed : PackedScene = load(GlobalVariables.minigames_dict.get(minigame_name))
