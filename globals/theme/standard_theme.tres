@@ -4,6 +4,10 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7j45k"]
 
+[sub_resource type="FontVariation" id="FontVariation_cdan5"]
+base_font = ExtResource("1_ou1b0")
+baseline_offset = -0.12
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ou1b0"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aqvab"]
@@ -21,6 +25,11 @@ LineEdit/styles/focus = SubResource("StyleBoxEmpty_7j45k")
 LineEditSearch/base_type = &"LineEdit"
 LineEditSearch/colors/caret_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
 LineEditSearch/constants/caret_width = 2
+RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
+RichTextLabel/constants/strikethrough_alpha = 100
+RichTextLabel/fonts/normal_font = SubResource("FontVariation_cdan5")
+TodoLabel/base_type = &"Label"
+TodoLabel/colors/font_color = Color(0, 0, 0, 1)
 VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_ou1b0")
 VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_aqvab")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_l1067")
