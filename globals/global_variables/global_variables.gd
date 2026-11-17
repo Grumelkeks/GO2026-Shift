@@ -35,8 +35,10 @@ func reset_stats() -> void:
 func pick_next_minigame() -> String:
 	match minigames_played:
 		0:
+			unlock_minigame("Buttons")
 			return "Buttons"
 		1:
+			unlock_minigame("ButtonsEscape")
 			return "ButtonsEscape"
 		_:
 			return _semi_random_minigame()
