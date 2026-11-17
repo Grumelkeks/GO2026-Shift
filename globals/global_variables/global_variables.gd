@@ -9,7 +9,9 @@ extends Node
 }
 
 var minigames : Array[String] = []
+var minigames_ordered : Array[String] = []
 var minigames_unlocked_list : Dictionary[String, bool] = {}
+var last_minigame : String = "ButtonsEscape"
 
 var hacking_rows_highscore : int = 0
 var minigames_played : int = 0
@@ -31,6 +33,27 @@ func reset_stats() -> void:
 	hacking_rows_completed = 0
 
 func pick_next_minigame() -> String:
+	match minigames_played:
+		0:
+			return "Buttons"
+		1:
+			return "ButtonsEscape"
+		_:
+			return _semi_random_minigame()
+
+func _fully_random_minigame() -> String:
 	var next_minigame = minigames.pick_random()
 	unlock_minigame(next_minigame)
+	return next_minigame
+
+func _semi_random_minigame() -> String:
+	if minigames_ordered.size() < 3:
+		minigames_ordered = minigames.duplicate()
+		minigames_ordered.erase("Buttons") #Buttons would be boring later
+		minigames_ordered.shuffle()
+	var next_minigame = minigames_ordered.pop_back()
+	if next_minigame == last_minigame:
+		next_minigame = minigames_ordered.pop_back()
+	unlock_minigame(next_minigame)
+	last_minigame = next_minigame # for future reference
 	return next_minigame
