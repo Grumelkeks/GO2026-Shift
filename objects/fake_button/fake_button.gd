@@ -21,8 +21,9 @@ func set_mouse_state(new_state: MOUSE_STATES) -> void:
 	mouse_state = new_state
 	button_sprite_2d.frame = mouse_state
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("left_mouse") and mouse_state == MOUSE_STATES.Hovered:
+		get_viewport().set_input_as_handled()
 		pressed.emit()
 	if event.is_action_released("left_mouse"):
 		released.emit()
