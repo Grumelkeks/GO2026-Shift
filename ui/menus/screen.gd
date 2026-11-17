@@ -14,10 +14,8 @@ STATE! THIS! STATE! Hit the road dude.
 STATE! THIS! STATE! Yes this is state property.
 "
 
-@onready var sticky_key_manager: StickyKeyManager = %StickyKeyManager
-
 @onready var terminal: Terminal = %Terminal
-@onready var hacking_game: Control = %HackingGame
+@onready var hacking_game: HackingGame = %HackingGame
 @onready var minigame_pop_up: MinigamePopUp = %MinigamePopUp
 @onready var effect_camera_2d: EffectCamera2D = %EffectCamera2D
 @onready var desktop: Desktop = %Desktop
@@ -64,7 +62,7 @@ var minigame_pop_up_open: bool = false:
 func _ready() -> void:
 	desktop.app_pressed.connect(on_desktop_app_pressed)
 	
-	connect_sticky_key_manager()
+	connect_hacking_game()
 	connect_terminal()
 	hacking_game.game_done.connect(on_game_done)
 	connect_minigame_pop_up()
@@ -79,7 +77,15 @@ func on_desktop_app_pressed(app_name: String) -> void:
 		"terminal", "t":
 			state = STATES.Terminal
 		"m":
-			on_terminal_switch_to_minigame("Maze")
+			on_switch_to_minigame("Maze")
+		"bs":
+			on_switch_to_minigame("ButtonShift")
+		"b":
+			on_switch_to_minigame("Buttons")
+		"be":
+			on_switch_to_minigame("ButtonsEscape")
+		"s":
+			on_switch_to_minigame("SlidePuzzle")
 		"scores.txt":
 			desktop.txt_app_pop_up_window.open()
 		"credits.mp4":
@@ -91,13 +97,13 @@ func on_desktop_app_pressed(app_name: String) -> void:
 		_:
 			push_error("'%s' not yet set up!" % [app_name])
 
-func connect_sticky_key_manager() -> void:
-	sticky_key_manager.activate.connect(on_sticky_key_manager_active)
-	sticky_key_manager.progress_changed.connect(func(progress: float): effect_camera_2d.camera_shake(progress * progress * 4.0, 0.05))
+func connect_hacking_game() -> void:
+	hacking_game.sticky_key_activate.connect(on_switch_to_minigame)
+	hacking_game.sticky_key_progress_changed.connect(func(progress: float): effect_camera_2d.camera_shake(progress * progress * 4.0, 0.05))
 
 func connect_terminal() -> void:
 	terminal.switch_to_game.connect(on_terminal_switch_to_game)
-	terminal.switch_to_minigame.connect(on_terminal_switch_to_minigame)
+	terminal.switch_to_minigame.connect(on_switch_to_minigame)
 
 func connect_minigame_pop_up() -> void:
 	minigame_pop_up.done.connect(on_minigame_done)
@@ -114,24 +120,20 @@ func deactivate_all() -> void:
 	deactivate_container(hacking_game)
 	deactivate_container(desktop)
 
-func on_sticky_key_manager_active() -> void:
-	minigame_pop_up_open = true
-	minigame_pop_up.open()
-
 func on_terminal_switch_to_game() -> void:
 	state = STATES.Game
 
-func on_terminal_switch_to_minigame(minigame_name: String) -> void:
+func on_switch_to_minigame(minigame_name: String = "") -> void:
 	minigame_pop_up_open = true
 	minigame_pop_up.open(minigame_name)
 
 func on_game_done(won: bool) -> void:
-	state = prev_state
 	match won:
 		true:
-			terminal.history_container.add_animated_history_line(WON_TEXT)
+			GlobalVariables.game_won = true
 		false:
-			terminal.history_container.add_animated_history_line(LOST_TEXT)
+			pass
+	state = prev_state
 
 func on_minigame_done(won: bool) -> void:
 	printerr(won)

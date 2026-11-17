@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bmkw38wkrsaxk" path="res://ui/menus/terminal.tscn" id="4_1qwq6"]
 [ext_resource type="PackedScene" uid="uid://befk2jt5e0ep7" path="res://ui/menus/desktop.tscn" id="4_ihwwh"]
 [ext_resource type="PackedScene" uid="uid://deisl02i8lkm1" path="res://ui/menus/hacking_game.tscn" id="6_ihwwh"]
-[ext_resource type="Script" uid="uid://db557jn5dhtk8" path="res://objects/sticky_key_manager/sticky_key_manager.gd" id="8_yafo7"]
 [ext_resource type="PackedScene" uid="uid://bcak5mp18dghp" path="res://ui/menus/minigame_pop_up.tscn" id="9_4crq8"]
 [ext_resource type="Script" uid="uid://cm163k627b2m3" path="res://objects/fake_cursor_spawn_marker/fake_cursor_spawn_marker.gd" id="9_pqmom"]
 [ext_resource type="PackedScene" uid="uid://ogt2434b57le" path="res://ui/menus/onboarding/startup.tscn" id="10_ihwwh"]
@@ -23,6 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_3jm7v")
 metadata/_custom_type_script = "uid://6lnbbm5ocaov"
 
@@ -68,11 +68,6 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[node name="StickyKeyManager" type="Node" parent="." unique_id=575469532]
-unique_name_in_owner = true
-script = ExtResource("8_yafo7")
-metadata/_custom_type_script = "uid://db557jn5dhtk8"
-
 [node name="FakeCursorSpawnMarker" type="Marker2D" parent="." unique_id=1852843480]
 unique_name_in_owner = true
 position = Vector2(736, 270)
@@ -108,3 +103,4 @@ scale = Vector2(1e-05, 1e-05)
 
 [node name="Startup" parent="." unique_id=99019049 instance=ExtResource("10_ihwwh")]
 layout_mode = 1
+mouse_filter = 2

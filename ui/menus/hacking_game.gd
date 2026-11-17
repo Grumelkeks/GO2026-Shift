@@ -1,4 +1,7 @@
-extends Control
+class_name HackingGame extends Control
+
+signal sticky_key_activate()
+signal sticky_key_progress_changed(progress: float)
 
 @onready var margin_container: MarginContainer = $MarginContainer
 @onready var game_loop_container: GameLoopContainer = %GameLoopContainer
@@ -6,9 +9,32 @@ extends Control
 @onready var tutorial_pop_up: PopUpWindow = $TutorialPopUp
 @onready var terminal_bg: TerminalBG = $TerminalBG
 
+@onready var sticky_key_manager: StickyKeyManager = %StickyKeyManager
+
 var first_time = true
 
 signal game_done(won : bool)
+
+func _ready() -> void:
+	connect_sticky_key_manager()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("win"):
+		game_loop_container._win()
+	elif event.is_action_pressed("lose"):
+		game_loop_container._fail()
+
+func connect_sticky_key_manager() -> void:
+		sticky_key_manager.activate.connect(on_sticky_key_manager_activate)
+		sticky_key_manager.progress_changed.connect(on_sticky_key_manager_progress_changed)
+
+func on_sticky_key_manager_activate() -> void:
+	if game_loop_container.game_active:
+		sticky_key_activate.emit()
+
+func on_sticky_key_manager_progress_changed(progress: float) -> void:
+	if game_loop_container.game_active:
+		sticky_key_progress_changed.emit(progress)
 
 func activate() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT

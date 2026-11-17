@@ -73,10 +73,12 @@ func _build_hacking_rows(wait_time : float = 0.0, _at_a_time : int = 1, increase
 	hacking_array[current_hack_pointer - 1].set_next()
 
 func _fail():
+	game_active = false
 	self.hide()
 	done.emit(false)
 
 func _win():
+	game_active = false
 	self.hide()
 	done.emit(true)
 
@@ -103,11 +105,12 @@ func _input(event: InputEvent) -> void:
 	if game_active == false:
 		return
 	if event.is_action_pressed("shift"):
-		match event.location:
-			SIDE_TOP: # No idea why top and not left???
-				_process_input(HackingRow.SIDE.Left)
-			SIDE_RIGHT:
-				_process_input(HackingRow.SIDE.Right)
+		_process_input(HackingRow.SIDE.Left)
+		#match event.location:
+			#SIDE_TOP: # No idea why top and not left???
+				#_process_input(HackingRow.SIDE.Left)
+			#SIDE_RIGHT:
+				#_process_input(HackingRow.SIDE.Right)
 	if event.is_action_pressed("y"):
 		_process_input(HackingRow.SIDE.Right)
 	# TODO: Implementation for alternative controls (e.g. A & D)

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bf066g1q5q50f" path="res://ui/menus/terminal_bg.tscn" id="1_yhe4a"]
 [ext_resource type="PackedScene" uid="uid://dcfiqsvnpbxcs" path="res://ui/game_loop_container.tscn" id="2_yhe4a"]
 [ext_resource type="PackedScene" uid="uid://dnmkmck8s7it3" path="res://ui/menus/onboarding/tutorial_pop_up.tscn" id="5_lpkai"]
+[ext_resource type="Script" uid="uid://db557jn5dhtk8" path="res://objects/sticky_key_manager/sticky_key_manager.gd" id="6_8tikd"]
 
 [node name="HackingGame" type="Control" unique_id=421851117]
 layout_mode = 3
@@ -16,6 +17,7 @@ grow_vertical = 2
 pivot_offset = Vector2(480, 270)
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 1
 script = ExtResource("1_kpsnd")
 metadata/_edit_use_anchors_ = true
 
@@ -48,5 +50,10 @@ size_flags_vertical = 10
 
 [node name="TutorialPopUp" parent="." unique_id=136482560 instance=ExtResource("5_lpkai")]
 layout_mode = 1
+
+[node name="StickyKeyManager" type="Node" parent="." unique_id=99365572]
+unique_name_in_owner = true
+script = ExtResource("6_8tikd")
+metadata/_custom_type_script = "uid://db557jn5dhtk8"
 
 [connection signal="done" from="MarginContainer/ScrollContainerGameLoop/GameLoopContainer" to="." method="_on_game_loop_container_done"]
