@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://y2ok3pr2b2vy"]
+
+[ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_514er"]
+[ext_resource type="Texture2D" uid="uid://dbokhmwatqccd" path="res://aseprite/popups/VideoPopUp.png" id="2_wmkpc"]
+[ext_resource type="Texture2D" uid="uid://ca81vjiyikwcl" path="res://aseprite/popups/ButtonClosePopUpDark.png" id="3_lu2l6"]
+
+[node name="CreditsAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_514er")]
+
+[node name="NinePatchRect" parent="MarginContainer" parent_id_path=PackedInt32Array(725174578) index="0" unique_id=1439256622]
+texture = ExtResource("2_wmkpc")
+
+[node name="Label" parent="MarginContainer/NinePatchRect" index="1" unique_id=47364533]
+text = " credits.mp4"
+
+[node name="FakeButton" parent="MarginContainer/NinePatchRect" index="2" unique_id=784361352]
+button_texture = ExtResource("3_lu2l6")

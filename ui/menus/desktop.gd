@@ -5,6 +5,9 @@ signal app_pressed(name: String)
 @onready var input_row: InputRow = %InputRow
 
 @onready var txt_app_pop_up_window: PopUpWindow = $PopUps/TxtAppPopUpWindow
+@onready var credits_app_pop_up_window: PopUpWindow = $PopUps/CreditsAppPopUpWindow
+@onready var browser_app_pop_up_window: PopUpWindow = $PopUps/BrowserAppPopUpWindow
+@onready var settings_app_pop_up_window: PopUpWindow = $PopUps/SettingsAppPopUpWindow
 
 
 func _ready() -> void:

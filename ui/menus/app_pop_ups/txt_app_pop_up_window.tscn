@@ -54,6 +54,3 @@ columns = 3
 
 [node name="Label" parent="MarginContainer/NinePatchRect" index="1" unique_id=47364533]
 text = " scores.txt"
-
-[node name="FakeButton" parent="MarginContainer/NinePatchRect" index="2" unique_id=784361352]
-position = Vector2(632.38, 7.41)

@@ -10,6 +10,9 @@
 [ext_resource type="Resource" uid="uid://fuypyyu8l1rn" path="res://aseprite/desktop/Apps/resources/BrowserResource.tres" id="6_b57ky"]
 [ext_resource type="PackedScene" uid="uid://cicjn1huf2vay" path="res://objects/sticky_note/sticky_note.tscn" id="7_68nvl"]
 [ext_resource type="PackedScene" uid="uid://cyhq6idxhi2n4" path="res://ui/menus/input_row/input_row.tscn" id="9_1yjlq"]
+[ext_resource type="PackedScene" uid="uid://y2ok3pr2b2vy" path="res://ui/menus/app_pop_ups/Credits/credits_app_pop_up_window.tscn" id="11_ou0wv"]
+[ext_resource type="PackedScene" uid="uid://cvgngrlpcfl3s" path="res://ui/menus/app_pop_ups/Browser/browser_app_pop_up_window.tscn" id="12_qx76k"]
+[ext_resource type="PackedScene" uid="uid://dldkbmxwfttbw" path="res://ui/menus/app_pop_ups/Settings/settings_app_pop_up_window.tscn" id="13_bys05"]
 
 [node name="Desktop" type="Control" unique_id=1561933315]
 layout_mode = 3
@@ -93,6 +96,15 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TxtAppPopUpWindow" parent="PopUps" unique_id=136482560 instance=ExtResource("4_fjjps")]
+layout_mode = 1
+
+[node name="CreditsAppPopUpWindow" parent="PopUps" unique_id=406073089 instance=ExtResource("11_ou0wv")]
+layout_mode = 1
+
+[node name="BrowserAppPopUpWindow" parent="PopUps" unique_id=1102287547 instance=ExtResource("12_qx76k")]
+layout_mode = 1
+
+[node name="SettingsAppPopUpWindow" parent="PopUps" unique_id=984909807 instance=ExtResource("13_bys05")]
 layout_mode = 1
 
 [editable path="MarginContainer/InputRow"]

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dldkbmxwfttbw"]
+
+[ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_00mlw"]
+[ext_resource type="Texture2D" uid="uid://3jrkf0ix5hny" path="res://aseprite/SettingsPopUp.png" id="2_ptfyy"]
+
+[node name="SettingsAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_00mlw")]
+
+[node name="NinePatchRect" parent="MarginContainer" parent_id_path=PackedInt32Array(725174578) index="0" unique_id=1439256622]
+texture = ExtResource("2_ptfyy")
+
+[node name="Label" parent="MarginContainer/NinePatchRect" index="1" unique_id=47364533]
+text = " Settings"

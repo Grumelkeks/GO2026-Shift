@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cvgngrlpcfl3s"]
+
+[ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_135c7"]
+[ext_resource type="Texture2D" uid="uid://c0oeygqh5al8m" path="res://aseprite/popups/BrowserPopUp.png" id="2_boslm"]
+
+[node name="BrowserAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_135c7")]
+
+[node name="NinePatchRect" parent="MarginContainer" parent_id_path=PackedInt32Array(725174578) index="0" unique_id=1439256622]
+texture = ExtResource("2_boslm")
+region_rect = Rect2(0, 0, 128, 128)
+patch_margin_left = 93
+patch_margin_top = 64
+patch_margin_right = 32
+patch_margin_bottom = 64
+
+[node name="Label" parent="MarginContainer/NinePatchRect" index="1" unique_id=47364533]
+visible = false
