@@ -8,16 +8,23 @@ signal done(won: bool)
 var bit_map : Array[bool] = []
 var hacking_array : Array[HackingRow] = []
 var current_hack_pointer : int = 0
+var game_active : bool = false
 
 # number of sideless trunk pieces appended to the array
 var warmup_count : int = 3
 
 const HACKING_ROW = preload("uid://djfgeewdao4as")
 
-func setup() -> void:
+func initialize() -> void:
+	game_active = false
 	clear()
 	_populate_bit_map(row_count)
-	_build_hacking_rows()
+
+func build_ui(wait_time : float = 0.0, at_a_time : int = 1, increase_over_time : int = 0, increase_cap : int = 5) -> void:
+	await _build_hacking_rows(wait_time, at_a_time, increase_over_time, increase_cap)
+
+func start_game():
+	game_active = true
 
 func clear() -> void:
 	for child in get_children():
@@ -32,8 +39,18 @@ func _populate_bit_map(length : int = 13) -> void:
 	for i in range(length):
 		bit_map.append(randi_range(0,1))
 
-func _build_hacking_rows():
+func _build_hacking_rows(wait_time : float = 0.0, _at_a_time : int = 1, increase_over_time : int = 0, increase_cap : int = 5):
+	var count = 0
+	var at_a_time = _at_a_time
 	for i in range(bit_map.size()):
+		# For animating, so not all appear at the same time
+		if count >= at_a_time:
+			at_a_time += increase_over_time
+			clamp(at_a_time, 1, increase_cap)
+			count = 0
+			await get_tree().create_timer(wait_time).timeout
+		count += 1
+		
 		var side = bit_map[i]
 		var row : HackingRow = HACKING_ROW.instantiate()
 		row.set_hacking_row(side, i)

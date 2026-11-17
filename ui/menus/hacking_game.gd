@@ -4,20 +4,31 @@ extends Control
 @onready var game_loop_container: GameLoopContainer = %GameLoopContainer
 @onready var scroll_container_game_loop: ScrollContainerGameLoop = %ScrollContainerGameLoop
 @onready var tutorial_pop_up: PopUpWindow = $TutorialPopUp
+@onready var terminal_bg: TerminalBG = $TerminalBG
 
 var first_time = true
 
 func activate() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	visible = true
-	game_loop_container.setup()
+	game_loop_container.initialize()
+	
+	await _startup_animation()
+	
+	game_loop_container.start_game()
+
+func _startup_animation():
+	terminal_bg.start_loading()
+	await get_tree().create_timer(1.0).timeout
+	terminal_bg.stop_loading()
+	
+	scroll_container_game_loop.process_mode = Node.PROCESS_MODE_INHERIT
+	await game_loop_container.build_ui(0.1, 1, 1, 5)
 	
 	if first_time:
 		tutorial_pop_up.open()
 		await tutorial_pop_up.tutorial_finished
 		first_time = false
-	
-	# TODO: Only start game after Pop Up closes
 
 func deactivate() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
