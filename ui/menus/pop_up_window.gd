@@ -28,7 +28,10 @@ func close(duration: float = 0.2) -> void:
 	status_changed.emit(STATUS.CLOSING)
 	_reset_tween()
 	tween.tween_property(self, "scale", Vector2(0.0, 0.0), duration)
-	tween.finished.connect(func(): status_changed.emit(STATUS.CLOSED))
+	tween.finished.connect(closed)
+
+func closed() -> void:
+	status_changed.emit(STATUS.CLOSED)
 
 func _reset_tween() -> void:
 	if tween:

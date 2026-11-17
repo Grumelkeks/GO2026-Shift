@@ -1,4 +1,4 @@
-extends "res://ui/menus/app_pop_ups/app_pop_up_window.gd"
+extends AppPopUpWindow
 
 @onready var highscore_label: Label = %HighscoreLabel
 @onready var last_score_label: Label = %LastScoreLabel
@@ -31,4 +31,3 @@ func _update():
 		
 		label.size_flags_horizontal = 2
 		grid_container.add_child(label)
-	

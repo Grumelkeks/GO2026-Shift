@@ -8,11 +8,11 @@
 [ext_resource type="Resource" uid="uid://cfteji4kssvv3" path="res://aseprite/desktop/Apps/resources/TextAppResource.tres" id="5_b57ky"]
 [ext_resource type="Resource" uid="uid://bylokl242bl05" path="res://aseprite/desktop/Apps/resources/VideoAppResource.tres" id="6_68nvl"]
 [ext_resource type="Resource" uid="uid://fuypyyu8l1rn" path="res://aseprite/desktop/Apps/resources/BrowserResource.tres" id="6_b57ky"]
-[ext_resource type="PackedScene" uid="uid://cicjn1huf2vay" path="res://objects/sticky_note/sticky_note.tscn" id="7_68nvl"]
 [ext_resource type="PackedScene" uid="uid://cyhq6idxhi2n4" path="res://ui/menus/input_row/input_row.tscn" id="9_1yjlq"]
 [ext_resource type="PackedScene" uid="uid://y2ok3pr2b2vy" path="res://ui/menus/app_pop_ups/Credits/credits_app_pop_up_window.tscn" id="11_ou0wv"]
 [ext_resource type="PackedScene" uid="uid://cvgngrlpcfl3s" path="res://ui/menus/app_pop_ups/Browser/browser_app_pop_up_window.tscn" id="12_qx76k"]
 [ext_resource type="PackedScene" uid="uid://dldkbmxwfttbw" path="res://ui/menus/app_pop_ups/Settings/settings_app_pop_up_window.tscn" id="13_bys05"]
+[ext_resource type="PackedScene" uid="uid://8boplpkhykvc" path="res://ui/menus/app_pop_ups/StickyNote/sticky_note_app_pop_up_window.tscn" id="15_8k7yh"]
 
 [node name="Desktop" type="Control" unique_id=1561933315]
 layout_mode = 3
@@ -23,6 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 1
 script = ExtResource("1_vedoo")
 metadata/_custom_type_script = "uid://cvfl0vbsiq58w"
 
@@ -54,16 +55,6 @@ app_resource = ExtResource("6_68nvl")
 position = Vector2(192, 96)
 app_resource = ExtResource("6_b57ky")
 
-[node name="StickyNote" parent="." unique_id=1008777256 instance=ExtResource("7_68nvl")]
-layout_mode = 0
-offset_left = 678.0
-offset_top = 198.0
-offset_right = 806.0
-offset_bottom = 326.0
-scale = Vector2(2, 2)
-size_flags_horizontal = 8
-size_flags_vertical = 0
-
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1732887486]
 layout_mode = 1
 anchors_preset = 15
@@ -87,24 +78,45 @@ text = ""
 [node name="CommandInput" parent="MarginContainer/InputRow" index="1" unique_id=61348042]
 theme_type_variation = &"LineEditSearch"
 
-[node name="PopUps" type="Control" parent="." unique_id=1580322392]
+[node name="AppPopUpContainer" type="Control" parent="." unique_id=2102490104]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="TxtAppPopUpWindow" parent="PopUps" unique_id=136482560 instance=ExtResource("4_fjjps")]
+[node name="TxtAppPopUpWindow" parent="AppPopUpContainer" unique_id=136482560 instance=ExtResource("4_fjjps")]
+unique_name_in_owner = true
 layout_mode = 1
+scale = Vector2(1e-05, 1e-05)
+mouse_filter = 0
 
-[node name="CreditsAppPopUpWindow" parent="PopUps" unique_id=406073089 instance=ExtResource("11_ou0wv")]
+[node name="CreditsAppPopUpWindow" parent="AppPopUpContainer" unique_id=406073089 instance=ExtResource("11_ou0wv")]
+unique_name_in_owner = true
 layout_mode = 1
+scale = Vector2(1e-05, 1e-05)
+mouse_filter = 0
 
-[node name="BrowserAppPopUpWindow" parent="PopUps" unique_id=1102287547 instance=ExtResource("12_qx76k")]
+[node name="BrowserAppPopUpWindow" parent="AppPopUpContainer" unique_id=1102287547 instance=ExtResource("12_qx76k")]
+unique_name_in_owner = true
 layout_mode = 1
+scale = Vector2(1e-05, 1e-05)
+mouse_filter = 0
 
-[node name="SettingsAppPopUpWindow" parent="PopUps" unique_id=984909807 instance=ExtResource("13_bys05")]
+[node name="SettingsAppPopUpWindow" parent="AppPopUpContainer" unique_id=984909807 instance=ExtResource("13_bys05")]
+unique_name_in_owner = true
 layout_mode = 1
+scale = Vector2(1e-05, 1e-05)
+mouse_filter = 0
+
+[node name="StickyNoteAppPopUpWindow" parent="AppPopUpContainer" unique_id=1329683107 instance=ExtResource("15_8k7yh")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 326.0
+offset_top = 41.0
+offset_right = 326.0
+offset_bottom = 41.0
 
 [editable path="MarginContainer/InputRow"]

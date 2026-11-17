@@ -10,6 +10,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 636.0
 offset_bottom = 344.0
+mouse_filter = 1
 script = ExtResource("1_k3n16")
 metadata/_custom_type_script = "uid://bsodcp7j6yfn5"
 
@@ -44,6 +45,7 @@ horizontal_alignment = 1
 [node name="Control" type="Control" parent="VBoxContainer" unique_id=1498289272]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 1
 
 [node name="FakeCursorSpawnMarker" type="Marker2D" parent="VBoxContainer/Control" unique_id=639812382]
 unique_name_in_owner = true

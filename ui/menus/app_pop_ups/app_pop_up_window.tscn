@@ -8,18 +8,23 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_l0bqs"]
 radius = 7.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(625, 15)
+
 [node name="AppPopUpWindow" unique_id=136482560 instance=ExtResource("1_cpoqd")]
 script = ExtResource("2_joyal")
 
-[node name="Label" type="Label" parent="MarginContainer/NinePatchRect" parent_id_path=PackedInt32Array(1439256622) index="1" unique_id=47364533]
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/NinePatchRect" parent_id_path=PackedInt32Array(1439256622) index="1" unique_id=1955579409]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -309.0
-offset_right = 309.0
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 13.0
 grow_horizontal = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" index="0" unique_id=47364533]
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 16
 text = "App"
@@ -31,5 +36,12 @@ button_texture = ExtResource("4_trpks")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MarginContainer/NinePatchRect/FakeButton" index="1" unique_id=183176228]
 position = Vector2(0.5, -0.5)
 shape = SubResource("CircleShape2D_l0bqs")
+
+[node name="TopBarButton" parent="MarginContainer/NinePatchRect" parent_id_path=PackedInt32Array(1439256622) index="3" unique_id=1205007798 instance=ExtResource("2_17pyk")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MarginContainer/NinePatchRect/TopBarButton" index="1" unique_id=2018679578]
+position = Vector2(312.5, 7.5)
+shape = SubResource("RectangleShape2D_1vivr")
 
 [connection signal="pressed" from="MarginContainer/NinePatchRect/FakeButton" to="." method="close"]

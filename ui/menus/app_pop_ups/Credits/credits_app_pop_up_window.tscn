@@ -9,7 +9,7 @@
 [node name="NinePatchRect" parent="MarginContainer" parent_id_path=PackedInt32Array(725174578) index="0" unique_id=1439256622]
 texture = ExtResource("2_wmkpc")
 
-[node name="Label" parent="MarginContainer/NinePatchRect" index="1" unique_id=47364533]
+[node name="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" parent_id_path=PackedInt32Array(1955579409) index="0" unique_id=47364533]
 text = " credits.mp4"
 
 [node name="FakeButton" parent="MarginContainer/NinePatchRect" index="2" unique_id=784361352]

@@ -12,6 +12,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_uv3p4")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=725174578]

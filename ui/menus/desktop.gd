@@ -4,10 +4,11 @@ signal app_pressed(name: String)
 
 @onready var input_row: InputRow = %InputRow
 
-@onready var txt_app_pop_up_window: PopUpWindow = $PopUps/TxtAppPopUpWindow
-@onready var credits_app_pop_up_window: PopUpWindow = $PopUps/CreditsAppPopUpWindow
-@onready var browser_app_pop_up_window: PopUpWindow = $PopUps/BrowserAppPopUpWindow
-@onready var settings_app_pop_up_window: PopUpWindow = $PopUps/SettingsAppPopUpWindow
+@onready var txt_app_pop_up_window: AppPopUpWindow = %TxtAppPopUpWindow
+@onready var credits_app_pop_up_window: AppPopUpWindow = %CreditsAppPopUpWindow
+@onready var browser_app_pop_up_window: AppPopUpWindow = %BrowserAppPopUpWindow
+@onready var settings_app_pop_up_window: AppPopUpWindow = %SettingsAppPopUpWindow
+@onready var sticky_note_app_pop_up_window: StickyKeyAppPopUpWindow = %StickyNoteAppPopUpWindow
 
 
 func _ready() -> void:
@@ -32,6 +33,7 @@ func on_input_row_command_submitted(_prompt: String, command: String) -> void:
 
 func activate() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
+	sticky_note_app_pop_up_window.update_todo()
 
 func deactivate() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED

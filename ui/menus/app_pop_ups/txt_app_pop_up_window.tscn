@@ -52,5 +52,5 @@ theme_override_constants/h_separation = 9
 theme_override_constants/v_separation = 4
 columns = 3
 
-[node name="Label" parent="MarginContainer/NinePatchRect" index="1" unique_id=47364533]
+[node name="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" parent_id_path=PackedInt32Array(1955579409) index="0" unique_id=47364533]
 text = " scores.txt"
