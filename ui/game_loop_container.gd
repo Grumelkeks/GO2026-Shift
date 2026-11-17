@@ -16,6 +16,7 @@ var warmup_count : int = 3
 const HACKING_ROW = preload("uid://djfgeewdao4as")
 
 func initialize() -> void:
+	self.show()
 	game_active = false
 	clear()
 	_populate_bit_map(row_count)
@@ -71,9 +72,11 @@ func _build_hacking_rows(wait_time : float = 0.0, _at_a_time : int = 1, increase
 	hacking_array[current_hack_pointer - 1].set_next()
 
 func _fail():
+	self.hide()
 	done.emit(false)
 
 func _win():
+	self.hide()
 	done.emit(true)
 
 func _next(side : HackingRow.SIDE):

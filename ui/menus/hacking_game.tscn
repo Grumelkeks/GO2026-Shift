@@ -48,3 +48,5 @@ size_flags_vertical = 10
 
 [node name="TutorialPopUp" parent="." unique_id=136482560 instance=ExtResource("5_lpkai")]
 layout_mode = 1
+
+[connection signal="done" from="MarginContainer/ScrollContainerGameLoop/GameLoopContainer" to="." method="_on_game_loop_container_done"]

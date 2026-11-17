@@ -24,11 +24,17 @@ layout_mode = 2
 [node name="Label" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="0" unique_id=1497285627]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "This is a Tutorial
+text = "Are you new to hacking? Here's how it works:
 
-It teaches you how to hack
-
-Don't let any Pop-Ups distract you!"
+                     > >>>> ||     <- always choose the
+                >>>> ||  @    side without
+                          obstacles!
+The controls are:
+- [shift] for left
+- [Y] for right
+The mouse might be needed...
+DON'T LET POP-UPS DISTRACT YOU!"
+horizontal_alignment = 1
 
 [node name="Label" parent="MarginContainer/NinePatchRect" index="1" unique_id=1862245929]
 text = "hack.info"

@@ -2,7 +2,7 @@ class_name AnimatedLabel extends Label
 
 signal animation_finished
 
-const CHARS_PER_SECOND : float = 60.0
+@export var CHARS_PER_SECOND : float = 60.0
 
 var tween : Tween
 

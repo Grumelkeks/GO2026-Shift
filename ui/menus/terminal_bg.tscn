@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dmrxgk24glffv" path="res://aseprite/hacking_game/HackTerminal.png" id="1_bydx3"]
 [ext_resource type="Texture2D" uid="uid://dpuj33vfupg7v" path="res://aseprite/hacking_game/LoadingCircle.png" id="2_2xiye"]
 [ext_resource type="Script" uid="uid://b8tn5kbr37ip2" path="res://ui/menus/terminal_bg.gd" id="2_rtjwf"]
+[ext_resource type="Script" uid="uid://lrs3yponsp07" path="res://objects/animated_label/animated_label.gd" id="3_muadg"]
 
 [sub_resource type="Animation" id="Animation_2xiye"]
 length = 0.001
@@ -33,7 +34,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("CenterContainer/WelcomeLabel:text")
+tracks/2/path = NodePath("CenterContainer/HackingLabel:text")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -75,7 +76,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("CenterContainer/WelcomeLabel:text")
+tracks/2/path = NodePath("CenterContainer/HackingLabel:text")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -117,9 +118,61 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="WelcomeLabel" type="Label" parent="CenterContainer" unique_id=35676128]
+[node name="HackingLabel" type="Label" parent="CenterContainer" unique_id=35676128]
 unique_name_in_owner = true
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 20.365)
 text = "hacking."
+
+[node name="GameEndLabel" type="MarginContainer" parent="." unique_id=1586862278]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 103
+
+[node name="WinLabel" type="Label" parent="GameEndLabel" unique_id=651074197]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+text = "C:\\\\User\\Admin> Tracing IP...
+C:\\\\User\\Admin> Extinguishing Firewall...
+C:\\\\User\\Admin> Breaching Mainframe...
+C:\\\\User\\Admin>
+
+.dP\"Y8     88   88      dP\"\"b8      dP\"\"b8     888888     .dP\"Y8     .dP\"Y8
+`Ybo.\"     88   88     dP   `\"     dP   `\"     88__       `Ybo.\"     `Ybo.\"
+o.`Y8b     Y8   8P     Yb          Yb          88\"\"       o.`Y8b     o.`Y8b
+8bodP'     `YbodP'      YboodP      YboodP     888888     8bodP'     8bodP'
+
+Mainframe Successfully hacked!
+Congratulations"
+script = ExtResource("3_muadg")
+CHARS_PER_SECOND = 120.0
+metadata/_custom_type_script = "uid://lrs3yponsp07"
+
+[node name="FailLabel" type="Label" parent="GameEndLabel" unique_id=105673882]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 0
+text = "C:\\\\User\\Admin> Tracing IP...
+C:\\\\User\\Admin> Extinguishing Firewall...
+C:\\\\User\\Admin> Avoiding Detection...
+
+888888        db        88     88    
+88__         dPYb       88     88    
+88\"\"        dP__Yb      88     88  .o
+88         dP\"\"\"\"Yb     88     88ood8
+
+Hack failed!
+Try again."
+script = ExtResource("3_muadg")
+CHARS_PER_SECOND = 120.0
+metadata/_custom_type_script = "uid://lrs3yponsp07"

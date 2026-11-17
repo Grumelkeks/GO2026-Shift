@@ -66,7 +66,7 @@ func _ready() -> void:
 	
 	connect_sticky_key_manager()
 	connect_terminal()
-	hacking_game.game_loop_container.done.connect(on_game_done)
+	hacking_game.game_done.connect(on_game_done)
 	connect_minigame_pop_up()
 	
 	fake_cursor_spawn_marker.update()
