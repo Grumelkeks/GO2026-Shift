@@ -6,6 +6,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 func _process(_delta: float) -> void:
+	if game_loop_container.hacking_array.is_empty():
+		return
 	ensure_control_visible(game_loop_container.hacking_array.back())
 #
 #func activate() -> void:

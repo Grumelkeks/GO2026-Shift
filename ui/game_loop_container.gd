@@ -95,6 +95,8 @@ func _process_input(side : HackingRow.SIDE):
 			_win()
 
 func _input(event: InputEvent) -> void:
+	if game_active == false:
+		return
 	if event.is_action_pressed("shift"):
 		match event.location:
 			SIDE_TOP: # No idea why top and not left???
