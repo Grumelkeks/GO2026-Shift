@@ -46,6 +46,7 @@ func _build_hacking_rows(wait_time : float = 0.0, _at_a_time : int = 1, increase
 	for i in range(bit_map.size()):
 		# For animating, so not all appear at the same time
 		if count >= at_a_time:
+			SoundManager.beep_player.play()
 			at_a_time += increase_over_time
 			clamp(at_a_time, 1, increase_cap)
 			count = 0
@@ -80,6 +81,7 @@ func _win():
 	done.emit(true)
 
 func _next(side : HackingRow.SIDE):
+	SoundManager.beep_player.play()
 	current_hack_pointer -= 1
 	# pop the last 
 	var current_row = hacking_array.pop_back()

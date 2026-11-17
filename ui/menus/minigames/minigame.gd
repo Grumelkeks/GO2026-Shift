@@ -21,11 +21,13 @@ func _ready() -> void:
 
 func _won() -> void:
 	#TODO: REMOVE
+	SoundManager.correct_player.play()
 	print("WON")
 	won.emit()
 
 func _lost() -> void:
 	#TODO: REMOVE
+	SoundManager.error_player.play()
 	print("LOST")
 	lost.emit()
 

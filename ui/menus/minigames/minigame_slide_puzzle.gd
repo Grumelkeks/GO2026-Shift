@@ -121,6 +121,7 @@ func _init_ui_grid() -> void:
 		tile.initialize_slide_button(tile_idx, tile_pos, grid_size)
 
 func _on_tile_pressed(idx: int, tile: SlidePuzzleFakeButton) -> void:
+	SoundManager.whoosh_player.play()
 	var worked: bool = swap_with_air(idx)
 	if not worked:
 		return #maybe play "doesn't work sound" here

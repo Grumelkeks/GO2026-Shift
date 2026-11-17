@@ -25,6 +25,8 @@ func _open(duration: float = 0.4) -> void:
 	tween.tween_property(self, "scale", Vector2(1.0, 1.0), duration)
 
 func _startup_animation():
+	SoundManager.info_player.play(0.05)
+	SoundManager.loading_player.play()
 	_open(0.2)
 	terminal_bg.toggle_visibility_endgame(false)
 	terminal_bg.start_loading()
@@ -38,6 +40,7 @@ func _startup_animation():
 		tutorial_pop_up.open()
 		await tutorial_pop_up.tutorial_finished
 		first_time = false
+	SoundManager.loading_player.stop()
 
 func deactivate() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED

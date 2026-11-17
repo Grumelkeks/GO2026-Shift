@@ -9,6 +9,19 @@
 [ext_resource type="AudioStream" uid="uid://bpcjjh3d5yp2h" path="res://sounds/key_strokes/stroke_06.ogg" id="7_0xjot"]
 [ext_resource type="AudioStream" uid="uid://d15xcien0tlop" path="res://sounds/key_strokes/stroke_07.ogg" id="8_x6p0s"]
 [ext_resource type="AudioStream" uid="uid://iqe7comfjx43" path="res://sounds/key_strokes/stroke_08.ogg" id="9_m0av4"]
+[ext_resource type="AudioStream" uid="uid://eafumqfysgua" path="res://sounds/mouse_click.mp3" id="10_2a5cl"]
+[ext_resource type="AudioStream" uid="uid://co77l0bu1y3m5" path="res://sounds/pop_up_2.mp3" id="11_hgqfu"]
+[ext_resource type="AudioStream" uid="uid://dwq3pdh17sfgm" path="res://sounds/error.mp3" id="12_dmdnw"]
+[ext_resource type="AudioStream" uid="uid://bfy68ay7dlsub" path="res://sounds/info_pop.mp3" id="13_gbcdf"]
+[ext_resource type="AudioStream" uid="uid://cl7mslcpcd0ho" path="res://sounds/correct.mp3" id="14_0xjot"]
+[ext_resource type="AudioStream" uid="uid://0euhc4ynec44" path="res://sounds/beeps/beep1.wav" id="15_55cqa"]
+[ext_resource type="AudioStream" uid="uid://dnhp0ak3bdfkw" path="res://sounds/loading.ogg" id="15_m0av4"]
+[ext_resource type="AudioStream" uid="uid://ci7wm7iawghxi" path="res://sounds/whoosh.mp3" id="15_y4ncj"]
+[ext_resource type="AudioStream" uid="uid://dwjk0wg2ll1ej" path="res://sounds/computer_hum.ogg" id="16_m0av4"]
+[ext_resource type="AudioStream" uid="uid://cywwebqsxkk6q" path="res://sounds/beeps/beep2.wav" id="16_y4ncj"]
+[ext_resource type="AudioStream" uid="uid://6nugusru4bv3" path="res://sounds/beeps/beep3.wav" id="17_nhl2j"]
+[ext_resource type="AudioStream" uid="uid://4onmlfsh38ew" path="res://sounds/beeps/beep4.wav" id="18_7it2u"]
+[ext_resource type="AudioStream" uid="uid://bihk1f2b4irba" path="res://sounds/beeps/beep5.wav" id="19_03lfp"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_servx"]
 random_pitch = 1.0594631
@@ -23,11 +36,78 @@ stream_5/stream = ExtResource("7_0xjot")
 stream_6/stream = ExtResource("8_x6p0s")
 stream_7/stream = ExtResource("9_m0av4")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_l0bqs"]
+random_pitch = 1.0594631
+random_volume_offset_db = 3.0
+streams_count = 5
+stream_0/stream = ExtResource("15_55cqa")
+stream_1/stream = ExtResource("16_y4ncj")
+stream_2/stream = ExtResource("17_nhl2j")
+stream_3/stream = ExtResource("18_7it2u")
+stream_4/stream = ExtResource("19_03lfp")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_55cqa"]
+random_pitch = 1.1892071
+random_volume_offset_db = 4.0
+streams_count = 1
+stream_0/stream = ExtResource("15_y4ncj")
+
 [node name="SoundManager" type="Node" unique_id=1300959645]
 process_mode = 3
 script = ExtResource("1_fyjx2")
 
-[node name="KeystrokeAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1559666156]
+[node name="MultiSFX" type="Node" parent="." unique_id=183135222]
+
+[node name="KeystrokeAudioStreamPlayer" type="AudioStreamPlayer" parent="MultiSFX" unique_id=1559666156]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_servx")
+max_polyphony = 3
 bus = &"SoundEffects"
+
+[node name="BeepPlayer" type="AudioStreamPlayer" parent="MultiSFX" unique_id=1726905385]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_l0bqs")
+volume_db = -5.0
+max_polyphony = 5
+
+[node name="WhooshPlayer" type="AudioStreamPlayer" parent="MultiSFX" unique_id=1409599261]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_55cqa")
+volume_db = -6.0
+max_polyphony = 2
+
+[node name="SingleSFX" type="Node" parent="." unique_id=648585279]
+
+[node name="MouseClickPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=1091220004]
+unique_name_in_owner = true
+stream = ExtResource("10_2a5cl")
+
+[node name="PopUpPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=642525298]
+unique_name_in_owner = true
+stream = ExtResource("11_hgqfu")
+
+[node name="ErrorPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=1156971136]
+unique_name_in_owner = true
+stream = ExtResource("12_dmdnw")
+volume_db = -10.0
+
+[node name="InfoPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=1908877226]
+unique_name_in_owner = true
+stream = ExtResource("13_gbcdf")
+
+[node name="CorrectPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=43873322]
+unique_name_in_owner = true
+stream = ExtResource("14_0xjot")
+volume_db = -5.0
+
+[node name="Ambient" type="Node" parent="." unique_id=1305496887]
+
+[node name="LoadingPlayer" type="AudioStreamPlayer" parent="Ambient" unique_id=1385495498]
+unique_name_in_owner = true
+stream = ExtResource("15_m0av4")
+
+[node name="ComputerHumPlayer" type="AudioStreamPlayer" parent="Ambient" unique_id=1586401714]
+unique_name_in_owner = true
+stream = ExtResource("16_m0av4")
+volume_db = -10.0
+autoplay = true
