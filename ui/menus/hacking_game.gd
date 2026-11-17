@@ -10,6 +10,7 @@ var first_time = true
 
 func activate() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
+	self.scale = Vector2(0.0, 0.0)
 	visible = true
 	game_loop_container.initialize()
 	
@@ -17,7 +18,12 @@ func activate() -> void:
 	
 	game_loop_container.start_game()
 
+func _open(duration: float = 0.4) -> void:
+	var tween = get_tree().create_tween()
+	tween.tween_property(self, "scale", Vector2(1.0, 1.0), duration)
+
 func _startup_animation():
+	_open(0.2)
 	terminal_bg.start_loading()
 	await get_tree().create_timer(1.0).timeout
 	terminal_bg.stop_loading()

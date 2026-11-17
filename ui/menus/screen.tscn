@@ -41,6 +41,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Desktop" parent="." unique_id=1782727315 instance=ExtResource("4_ihwwh")]
+unique_name_in_owner = true
+layout_mode = 1
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=76263635]
 layout_mode = 1
 anchors_preset = 15
@@ -55,10 +59,12 @@ theme_override_constants/margin_bottom = 104
 
 [node name="Terminal" parent="MarginContainer" unique_id=1571755649 instance=ExtResource("4_1qwq6")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="HackingGame" parent="." unique_id=1575567665 instance=ExtResource("6_ihwwh")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 
 [node name="StickyKeyManager" type="Node" parent="." unique_id=575469532]
@@ -71,10 +77,6 @@ unique_name_in_owner = true
 position = Vector2(736, 270)
 script = ExtResource("9_pqmom")
 metadata/_custom_type_script = "uid://cm163k627b2m3"
-
-[node name="Desktop" parent="." unique_id=1782727315 instance=ExtResource("4_ihwwh")]
-unique_name_in_owner = true
-layout_mode = 1
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=975341623]
 process_mode = 3
