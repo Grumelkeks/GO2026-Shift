@@ -80,6 +80,8 @@ func on_desktop_app_pressed(app_name: String) -> void:
 			state = STATES.Terminal
 		"m":
 			on_terminal_switch_to_minigame("Maze")
+		"scores.txt":
+			desktop.txt_app_pop_up_window.open()
 		_:
 			push_error("'%s' not yet set up!" % [app_name])
 

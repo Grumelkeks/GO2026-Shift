@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cvfl0vbsiq58w" path="res://ui/menus/desktop.gd" id="1_vedoo"]
 [ext_resource type="PackedScene" uid="uid://c25rybkhn075j" path="res://objects/fake_button/icon_fake_button.tscn" id="1_wtyei"]
 [ext_resource type="Texture2D" uid="uid://cflxihxqwfsgw" path="res://aseprite/desktop/DesktopBG.png" id="3_bxx8l"]
+[ext_resource type="PackedScene" uid="uid://k7kektvik2oi" path="res://ui/menus/app_pop_ups/txt_app_pop_up_window.tscn" id="4_fjjps"]
 [ext_resource type="Resource" uid="uid://coefpjg7rtujv" path="res://aseprite/desktop/Apps/resources/TerminalAppResource.tres" id="4_mcvdu"]
 [ext_resource type="Resource" uid="uid://cfteji4kssvv3" path="res://aseprite/desktop/Apps/resources/TextAppResource.tres" id="5_b57ky"]
 [ext_resource type="Resource" uid="uid://bylokl242bl05" path="res://aseprite/desktop/Apps/resources/VideoAppResource.tres" id="6_68nvl"]
@@ -82,5 +83,16 @@ text = ""
 
 [node name="CommandInput" parent="MarginContainer/InputRow" index="1" unique_id=61348042]
 theme_type_variation = &"LineEditSearch"
+
+[node name="PopUps" type="Control" parent="." unique_id=1580322392]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TxtAppPopUpWindow" parent="PopUps" unique_id=136482560 instance=ExtResource("4_fjjps")]
+layout_mode = 1
 
 [editable path="MarginContainer/InputRow"]

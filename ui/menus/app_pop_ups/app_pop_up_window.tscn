@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c4gx7f0v7fgjr"]
+
+[ext_resource type="PackedScene" uid="uid://vc54bbyc212a" path="res://ui/menus/pop_up_window.tscn" id="1_cpoqd"]
+[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="2_17pyk"]
+[ext_resource type="Script" uid="uid://bbccxuf5u3niv" path="res://ui/menus/app_pop_ups/app_pop_up_window.gd" id="2_joyal"]
+[ext_resource type="Texture2D" uid="uid://dcfg2eahf67y" path="res://aseprite/popups/ButtonClosePopUp.png" id="4_trpks"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l0bqs"]
+radius = 7.0
+
+[node name="AppPopUpWindow" unique_id=136482560 instance=ExtResource("1_cpoqd")]
+script = ExtResource("2_joyal")
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect" parent_id_path=PackedInt32Array(1439256622) index="1" unique_id=47364533]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -309.0
+offset_right = 309.0
+offset_bottom = 13.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "App"
+
+[node name="FakeButton" parent="MarginContainer/NinePatchRect" parent_id_path=PackedInt32Array(1439256622) index="2" unique_id=784361352 instance=ExtResource("2_17pyk")]
+position = Vector2(632, 8)
+button_texture = ExtResource("4_trpks")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MarginContainer/NinePatchRect/FakeButton" index="1" unique_id=183176228]
+position = Vector2(0.5, -0.5)
+shape = SubResource("CircleShape2D_l0bqs")
+
+[connection signal="pressed" from="MarginContainer/NinePatchRect/FakeButton" to="." method="close"]

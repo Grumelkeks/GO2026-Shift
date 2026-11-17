@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://k7kektvik2oi"]
+
+[ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_16hph"]
+[ext_resource type="Texture2D" uid="uid://dbqrrkd8xsgip" path="res://aseprite/popups/TxtPopUp.png" id="2_ibbyc"]
+
+[node name="TxtAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_16hph")]
+
+[node name="NinePatchRect" parent="MarginContainer" parent_id_path=PackedInt32Array(725174578) index="0" unique_id=1439256622]
+texture = ExtResource("2_ibbyc")
+
+[node name="DataContainer" parent="MarginContainer/NinePatchRect" index="0" unique_id=749297957]
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer" index="0" unique_id=714430298]
+layout_mode = 2
+
+[node name="ScoresLabels" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="0" unique_id=2079499799]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+text = "Highscore: 123
+Last Score: 23
+
+-----
+
+Minigames:
+"
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="1" unique_id=1247847712]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 9
+theme_override_constants/v_separation = 4
+columns = 3
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/GridContainer" index="0" unique_id=138696068]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.16078432, 0.16078432, 0.16078432, 1)
+text = "ButtonEscape"
+
+[node name="Label2" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/GridContainer" index="1" unique_id=658179183]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.16078432, 0.16078432, 0.16078432, 1)
+text = "CursorMaze"
+
+[node name="Label3" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/GridContainer" index="2" unique_id=222887597]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.53, 0.53, 0.53, 1)
+text = "Hidden"
+
+[node name="Label4" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/GridContainer" index="3" unique_id=113378013]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.53, 0.53, 0.53, 1)
+text = "Hidden"
+
+[node name="Label5" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/GridContainer" index="4" unique_id=506854141]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.53, 0.53, 0.53, 1)
+text = "Hidden"
+
+[node name="Label" parent="MarginContainer/NinePatchRect" index="1" unique_id=47364533]
+text = " scores.txt"
+
+[node name="FakeButton" parent="MarginContainer/NinePatchRect" index="2" unique_id=784361352]
+position = Vector2(632.38, 7.41)

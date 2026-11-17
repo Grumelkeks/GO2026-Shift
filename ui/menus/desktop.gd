@@ -4,6 +4,9 @@ signal app_pressed(name: String)
 
 @onready var input_row: InputRow = %InputRow
 
+@onready var txt_app_pop_up_window: PopUpWindow = $PopUps/TxtAppPopUpWindow
+
+
 func _ready() -> void:
 	_connect_apps()
 	_connect_input_row()
