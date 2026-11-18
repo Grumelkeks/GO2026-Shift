@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://bck56ctp3jfqf"]
+
+[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="1_x54n4"]
+[ext_resource type="Script" uid="uid://dcq7ib2q5x2g5" path="res://objects/shifting_cup/shifting_cup.gd" id="2_hphiq"]
+[ext_resource type="Texture2D" uid="uid://dfhssc3jwhc8e" path="res://aseprite/buttons/ButtonHighlighted.png" id="3_hphiq"]
+[ext_resource type="Texture2D" uid="uid://dvgb4cf1a5lmq" path="res://aseprite/buttons/Button.png" id="3_xhpul"]
+[ext_resource type="Texture2D" uid="uid://mluhg4bh7ppy" path="res://aseprite/Cup.png" id="5_16gg1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q62xx"]
+radius = 20.0
+
+[sub_resource type="Animation" id="Animation_16gg1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cup:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -80)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cup:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jmkk3"]
+resource_name = "lift_cup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cup:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -30), Vector2(0, -80)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cup:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nr0jg"]
+_data = {
+&"RESET": SubResource("Animation_16gg1"),
+&"lift_cup": SubResource("Animation_jmkk3")
+}
+
+[node name="ShiftingCup" unique_id=784361352 instance=ExtResource("1_x54n4")]
+script = ExtResource("2_hphiq")
+yes_texture = ExtResource("3_xhpul")
+no_texture = ExtResource("3_hphiq")
+
+[node name="ButtonSprite2D" parent="." index="0" unique_id=2035641931]
+texture = ExtResource("3_hphiq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1" unique_id=991307200]
+shape = SubResource("CircleShape2D_q62xx")
+
+[node name="Label" type="Label" parent="." index="2" unique_id=1047597651]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -18.0
+offset_top = -13.0
+offset_right = 18.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "No"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Cup" type="Sprite2D" parent="." index="3" unique_id=1471708226]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -80)
+scale = Vector2(1.205, 1.205)
+texture = ExtResource("5_16gg1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4" unique_id=1201962092]
+libraries/ = SubResource("AnimationLibrary_nr0jg")

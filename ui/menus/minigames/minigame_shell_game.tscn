@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cmq0rf60f1cmy"]
+
+[ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_743hy"]
+[ext_resource type="Script" uid="uid://btxc7w2p4qchj" path="res://ui/menus/minigames/minigame_shell_game.gd" id="2_voi8b"]
+
+[node name="MinigameShellGame" unique_id=988719515 instance=ExtResource("1_743hy")]
+script = ExtResource("2_voi8b")
+cup_number = 5
+shuffle_count = 5
+shuffle_time = 0.2
+max_cup_number = 5
+max_shuffle_count = 20
+min_shuffle_time = 0.1
+pause_time = 0.1
+start_pause_time = 1.0
+cup_spawn_center = Vector2(480, 270)
+cup_spawn_distance = 128.0
