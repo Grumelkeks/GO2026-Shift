@@ -5,7 +5,7 @@
 
 [node name="MinigameShellGame" unique_id=988719515 instance=ExtResource("1_743hy")]
 script = ExtResource("2_voi8b")
-cup_number = 5
+cup_number = 3
 shuffle_count = 5
 shuffle_time = 0.2
 max_cup_number = 5
@@ -13,5 +13,5 @@ max_shuffle_count = 20
 min_shuffle_time = 0.1
 pause_time = 0.1
 start_pause_time = 1.0
-cup_spawn_center = Vector2(480, 270)
-cup_spawn_distance = 128.0
+cup_spawn_center = Vector2(318, 180)
+cup_spawn_distance = 106.0

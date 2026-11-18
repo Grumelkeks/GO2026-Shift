@@ -10,8 +10,8 @@ extends Minigame
 @export var pause_time : float = 0.1
 @export var start_pause_time : float = 1.0
 
-@export var cup_spawn_center : Vector2 = Vector2(480, 270)
-@export var cup_spawn_distance : float = 128.0
+@export var cup_spawn_center : Vector2 = Vector2(318, 180)
+@export var cup_spawn_distance : float = 106
 
 @onready var control: Control = $VBoxContainer/Control
 
