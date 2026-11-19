@@ -109,3 +109,4 @@ mouse_filter = 2
 
 [node name="ShaderPreloader" parent="." unique_id=1789515925 instance=ExtResource("10_1m65g")]
 layout_mode = 1
+mouse_filter = 2
