@@ -1,16 +1,47 @@
 [gd_scene format=3 uid="uid://y2ok3pr2b2vy"]
 
 [ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_514er"]
+[ext_resource type="Script" uid="uid://db0volcekq5ds" path="res://ui/menus/app_pop_ups/Credits/credits_app_pop_up_window.gd" id="2_rqftt"]
 [ext_resource type="Texture2D" uid="uid://dbokhmwatqccd" path="res://aseprite/popups/VideoPopUp.png" id="2_wmkpc"]
+[ext_resource type="PackedScene" uid="uid://brpb6u77wh8dv" path="res://ui/menus/app_pop_ups/Credits/credits.tscn" id="3_i8du5"]
+[ext_resource type="Texture2D" uid="uid://bd3i42fm44fay" path="res://aseprite/buttons/credits/PauseButton.png" id="3_lceqy"]
 [ext_resource type="Texture2D" uid="uid://ca81vjiyikwcl" path="res://aseprite/popups/ButtonClosePopUpDark.png" id="3_lu2l6"]
+[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="6_bsuf1"]
+[ext_resource type="Texture2D" uid="uid://bfesn1hp5tssd" path="res://aseprite/buttons/credits/PlayButton.png" id="7_lceqy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l0bqs"]
+radius = 12.0
 
 [node name="CreditsAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_514er")]
+script = ExtResource("2_rqftt")
+pause_texture = ExtResource("3_lceqy")
+play_texture = ExtResource("7_lceqy")
 
 [node name="NinePatchRect" parent="MarginContainer" parent_id_path=PackedInt32Array(725174578) index="0" unique_id=1439256622]
 texture = ExtResource("2_wmkpc")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer/NinePatchRect/DataContainer" parent_id_path=PackedInt32Array(749297957) index="0" unique_id=2021191533]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/NinePatchRect/DataContainer/SubViewportContainer" index="0" unique_id=1790953511]
+handle_input_locally = false
+size = Vector2i(636, 286)
+render_target_update_mode = 4
+
+[node name="Credits" parent="MarginContainer/NinePatchRect/DataContainer/SubViewportContainer/SubViewport" index="0" unique_id=1948970561 instance=ExtResource("3_i8du5")]
 
 [node name="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" parent_id_path=PackedInt32Array(1955579409) index="0" unique_id=47364533]
 text = " credits.mp4"
 
 [node name="FakeButton" parent="MarginContainer/NinePatchRect" index="2" unique_id=784361352]
 button_texture = ExtResource("3_lu2l6")
+
+[node name="PlayButton" parent="MarginContainer/NinePatchRect" index="4" unique_id=1561876686 instance=ExtResource("6_bsuf1")]
+position = Vector2(320, 330)
+scale = Vector2(1.5, 1.5)
+button_texture = ExtResource("3_lceqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MarginContainer/NinePatchRect/PlayButton" index="1" unique_id=917066100]
+shape = SubResource("CircleShape2D_l0bqs")
+
+[connection signal="pressed" from="MarginContainer/NinePatchRect/PlayButton" to="." method="_on_fake_button_2_pressed"]
