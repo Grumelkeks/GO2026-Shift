@@ -139,6 +139,7 @@ func on_game_done(won: bool) -> void:
 	match won:
 		true:
 			GlobalVariables.game_won = true
+			desktop.sticky_note_app_pop_up_window.complete_task(StickyKeyAppPopUpWindow.TASKS.Hack)
 		false:
 			pass
 	state = prev_state

@@ -33,7 +33,7 @@ func on_input_row_command_submitted(_prompt: String, command: String) -> void:
 
 func activate() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
-	sticky_note_app_pop_up_window.update_todo()
+	sticky_note_app_pop_up_window.update_tasks()
 
 func deactivate() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED

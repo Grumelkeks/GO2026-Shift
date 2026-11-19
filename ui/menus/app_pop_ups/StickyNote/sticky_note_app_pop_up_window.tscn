@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_susw6"]
 [ext_resource type="Texture2D" uid="uid://dbelniugw6agk" path="res://aseprite/popups/StickyNote.png" id="2_surw3"]
 [ext_resource type="Script" uid="uid://bxeju35kl0gmv" path="res://ui/menus/app_pop_ups/StickyNote/sticky_note_app_pop_up_window.gd" id="2_yun0u"]
+[ext_resource type="Script" uid="uid://bmhd66ww2a07b" path="res://ui/menus/app_pop_ups/StickyNote/todo_label.gd" id="4_yun0u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_susw6"]
 size = Vector2(260, 12)
@@ -24,20 +25,41 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer/MarginContainer" index="0" unique_id=1273291116]
-layout_mode = 2
-
-[node name="TodoLabel" type="RichTextLabel" parent="MarginContainer/NinePatchRect/DataContainer/MarginContainer/VBoxContainer" index="0" unique_id=1776730887]
+[node name="TaskContainer" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer/MarginContainer" index="0" unique_id=1273291116]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="TodoLabel" type="RichTextLabel" parent="MarginContainer/NinePatchRect/DataContainer/MarginContainer/TaskContainer" index="0" unique_id=264905091]
+unique_name_in_owner = true
+layout_mode = 2
 bbcode_enabled = true
-text = "TODO:
--[s] Buy Groceries [/s]
-- Hack into server
-Hint: hack.exe"
+text = "TODO:"
+fit_content = true
 autowrap_mode = 2
+script = ExtResource("4_yun0u")
+metadata/_custom_type_script = "uid://bmhd66ww2a07b"
+
+[node name="TodoLabel3" type="RichTextLabel" parent="MarginContainer/NinePatchRect/DataContainer/MarginContainer/TaskContainer" index="1" unique_id=708038660]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "-[s] Buy Groceries [/s]"
+fit_content = true
+autowrap_mode = 2
+script = ExtResource("4_yun0u")
+metadata/_custom_type_script = "uid://bmhd66ww2a07b"
+
+[node name="TodoLabel2" type="RichTextLabel" parent="MarginContainer/NinePatchRect/DataContainer/MarginContainer/TaskContainer" index="2" unique_id=1907662966]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "- Hack into server
+	Hint: hack.exe"
+fit_content = true
+autowrap_mode = 2
+script = ExtResource("4_yun0u")
+metadata/_custom_type_script = "uid://bmhd66ww2a07b"
 
 [node name="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" parent_id_path=PackedInt32Array(1955579409) index="0" unique_id=47364533]
 offset_transform_enabled = true
