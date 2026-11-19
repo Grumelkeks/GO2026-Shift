@@ -1,0 +1,373 @@
+[gd_scene format=3 uid="uid://brpb6u77wh8dv"]
+
+[ext_resource type="Script" uid="uid://cl032fy5ywbq6" path="res://ui/menus/app_pop_ups/Credits/credits.gd" id="1_8i6g2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8i6g2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jsig5"]
+
+[sub_resource type="Animation" id="Animation_8i6g2"]
+resource_name = "roll_credits"
+length = 20.0
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CreditRoll:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 540), Vector2(0, -700)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vevdi"]
+_data = {
+&"roll_credits": SubResource("Animation_8i6g2")
+}
+
+[node name="Credits" type="Control" unique_id=1948970561]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8i6g2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1637438176]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CreditRoll" type="Control" parent="." unique_id=2503334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 540)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditRoll" unique_id=1861509291]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -266.0
+offset_top = -411.5
+offset_right = 266.0
+offset_bottom = 411.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="CreditRoll/VBoxContainer" unique_id=1097491696]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Placeholder Name"
+horizontal_alignment = 1
+
+[node name="Text2" type="Label" parent="CreditRoll/VBoxContainer" unique_id=1439784271]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "This is a placeholder for the game name"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CreditRoll/VBoxContainer" unique_id=685027362]
+layout_mode = 2
+theme_override_constants/separation = 32
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8i6g2")
+
+[node name="Programming" type="VBoxContainer" parent="CreditRoll/VBoxContainer" unique_id=64205693]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="CreditRoll/VBoxContainer/Programming" unique_id=334892435]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Programming"
+horizontal_alignment = 1
+
+[node name="HSep" type="HSeparator" parent="CreditRoll/VBoxContainer/Programming" unique_id=575761858]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jsig5")
+
+[node name="Credit Row" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Programming" unique_id=430011599]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Programming/Credit Row" unique_id=1138396084]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Programmers"
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Programming/Credit Row" unique_id=2034008741]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Grumelkeks"
+
+[node name="Credit Row2" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Programming" unique_id=168203506]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Programming/Credit Row2" unique_id=2141337327]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Programming/Credit Row2" unique_id=1097075334]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Tobinotron"
+
+[node name="HSep2" type="HSeparator" parent="CreditRoll/VBoxContainer/Programming" unique_id=559728294]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jsig5")
+
+[node name="Credit Row3" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Programming" unique_id=152924437]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Programming/Credit Row3" unique_id=1527803807]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Tool"
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Programming/Credit Row3" unique_id=369509487]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Godot 4.7"
+
+[node name="HSeparator2" type="HSeparator" parent="CreditRoll/VBoxContainer" unique_id=1443623555]
+layout_mode = 2
+theme_override_constants/separation = 24
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8i6g2")
+
+[node name="Art" type="VBoxContainer" parent="CreditRoll/VBoxContainer" unique_id=1664717710]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="CreditRoll/VBoxContainer/Art" unique_id=1843852385]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Art Direction"
+horizontal_alignment = 1
+
+[node name="HSep" type="HSeparator" parent="CreditRoll/VBoxContainer/Art" unique_id=1458227932]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jsig5")
+
+[node name="Credit Row" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Art" unique_id=1507875200]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Art/Credit Row" unique_id=2031393037]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Artist"
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Art/Credit Row" unique_id=951899483]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Tobinotron"
+
+[node name="HSep2" type="HSeparator" parent="CreditRoll/VBoxContainer/Art" unique_id=64707451]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jsig5")
+
+[node name="Credit Row2" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Art" unique_id=932478293]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Art/Credit Row2" unique_id=1162384941]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Tool"
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Art/Credit Row2" unique_id=2080033913]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Aseprite"
+
+[node name="HSeparator3" type="HSeparator" parent="CreditRoll/VBoxContainer" unique_id=321351605]
+layout_mode = 2
+theme_override_constants/separation = 24
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8i6g2")
+
+[node name="Music" type="VBoxContainer" parent="CreditRoll/VBoxContainer" unique_id=356730020]
+layout_mode = 2
+
+[node name="Header" type="Label" parent="CreditRoll/VBoxContainer/Music" unique_id=1465628091]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Music & SFX"
+horizontal_alignment = 1
+
+[node name="HSep" type="HSeparator" parent="CreditRoll/VBoxContainer/Music" unique_id=736100310]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jsig5")
+
+[node name="Credit Row" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Music" unique_id=2062210043]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row" unique_id=1901557172]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Composer"
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row" unique_id=746954868]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Grumelkeks"
+
+[node name="HSep2" type="HSeparator" parent="CreditRoll/VBoxContainer/Music" unique_id=1047770432]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jsig5")
+
+[node name="Credit Row2" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Music" unique_id=332201413]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row2" unique_id=312834193]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "SFX Artists"
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row2" unique_id=652095553]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Tobinotron"
+
+[node name="Credit Row4" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Music" unique_id=551714918]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row4" unique_id=1242669595]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row4" unique_id=137715484]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Grumelkeks"
+
+[node name="HSep3" type="HSeparator" parent="CreditRoll/VBoxContainer/Music" unique_id=1130211698]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxEmpty_jsig5")
+
+[node name="Credit Row3" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Music" unique_id=2123417547]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row3" unique_id=32912346]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Tools"
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row3" unique_id=984373772]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Mixcraft"
+
+[node name="Credit Row5" type="HBoxContainer" parent="CreditRoll/VBoxContainer/Music" unique_id=625078591]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row5" unique_id=106448181]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+horizontal_alignment = 2
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Music/Credit Row5" unique_id=1613009414]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Pixabay"
+
+[node name="HSeparator4" type="HSeparator" parent="CreditRoll/VBoxContainer/Music" unique_id=925190682]
+layout_mode = 2
+theme_override_constants/separation = 32
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8i6g2")
+
+[node name="Credit Row6" type="HBoxContainer" parent="CreditRoll/VBoxContainer" unique_id=337913708]
+layout_mode = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="LabelLeft" type="Label" parent="CreditRoll/VBoxContainer/Credit Row6" unique_id=1971162645]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "No AI was used in
+any part of creating
+this project"
+horizontal_alignment = 1
+
+[node name="LabelRight" type="Label" parent="CreditRoll/VBoxContainer/Credit Row6" unique_id=1299340553]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "All Code, Assets &
+Music have been made
+for this Jam"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1897373336]
+libraries/ = SubResource("AnimationLibrary_vevdi")
