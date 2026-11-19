@@ -46,3 +46,4 @@ script = ExtResource("1_ae4ak")
 [node name="MusicStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1410374909]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamInteractive_ae4ak")
+bus = &"Music"

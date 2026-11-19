@@ -61,52 +61,62 @@ script = ExtResource("1_fyjx2")
 [node name="KeystrokeAudioStreamPlayer" type="AudioStreamPlayer" parent="MultiSFX" unique_id=1559666156]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_servx")
+volume_db = -16.0
 max_polyphony = 3
 bus = &"SoundEffects"
 
 [node name="BeepPlayer" type="AudioStreamPlayer" parent="MultiSFX" unique_id=1726905385]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_l0bqs")
-volume_db = -5.0
+volume_db = -12.0
 max_polyphony = 5
+bus = &"SoundEffects"
 
 [node name="WhooshPlayer" type="AudioStreamPlayer" parent="MultiSFX" unique_id=1409599261]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_55cqa")
 volume_db = -6.0
 max_polyphony = 2
+bus = &"SoundEffects"
 
 [node name="SingleSFX" type="Node" parent="." unique_id=648585279]
 
 [node name="MouseClickPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=1091220004]
 unique_name_in_owner = true
 stream = ExtResource("10_2a5cl")
+bus = &"SoundEffects"
 
 [node name="PopUpPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=642525298]
 unique_name_in_owner = true
 stream = ExtResource("11_hgqfu")
+bus = &"SoundEffects"
 
 [node name="ErrorPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=1156971136]
 unique_name_in_owner = true
 stream = ExtResource("12_dmdnw")
 volume_db = -10.0
+bus = &"SoundEffects"
 
 [node name="InfoPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=1908877226]
 unique_name_in_owner = true
 stream = ExtResource("13_gbcdf")
+bus = &"SoundEffects"
 
 [node name="CorrectPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=43873322]
 unique_name_in_owner = true
 stream = ExtResource("14_0xjot")
 volume_db = -5.0
+bus = &"SoundEffects"
 
 [node name="Ambient" type="Node" parent="." unique_id=1305496887]
 
 [node name="LoadingPlayer" type="AudioStreamPlayer" parent="Ambient" unique_id=1385495498]
 unique_name_in_owner = true
 stream = ExtResource("15_m0av4")
+bus = &"SoundEffects"
 
 [node name="ComputerHumPlayer" type="AudioStreamPlayer" parent="Ambient" unique_id=1586401714]
 unique_name_in_owner = true
 stream = ExtResource("16_m0av4")
 volume_db = -16.0
+bus = &"SoundEffects"
