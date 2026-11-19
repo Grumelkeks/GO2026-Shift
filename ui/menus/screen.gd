@@ -86,6 +86,8 @@ func on_desktop_app_pressed(app_name: String) -> void:
 			on_switch_to_minigame("ButtonsEscape")
 		"s":
 			on_switch_to_minigame("SlidePuzzle")
+		"sc":
+			on_switch_to_minigame("ShiftingCups")
 		"scores.txt":
 			desktop.txt_app_pop_up_window.open()
 		"credits.mp4":
