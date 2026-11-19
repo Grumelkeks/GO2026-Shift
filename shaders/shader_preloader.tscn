@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://db316ap04ttw8"]
+
+[ext_resource type="Shader" uid="uid://dnd5k3028icac" path="res://shaders/shift_fake_button.gdshader" id="1_tmlfv"]
+[ext_resource type="Shader" uid="uid://dpfe6mmu68yps" path="res://shaders/crt.gdshader" id="2_spc33"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1vivr"]
+shader = ExtResource("1_tmlfv")
+shader_parameter/tiles_x = 10.0
+shader_parameter/phase_x = 0.0
+shader_parameter/tiles_y = 4.0
+shader_parameter/phase_y = 0.0
+shader_parameter/back_color = Color(0.3, 0.3, 0.3, 1)
+
+[sub_resource type="Gradient" id="Gradient_s53vk"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8vrlf"]
+gradient = SubResource("Gradient_s53vk")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v5gy4"]
+shader = ExtResource("2_spc33")
+
+[node name="ShaderPreloader" type="Control" unique_id=1789515925]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1120003110]
+visible = false
+material = SubResource("ShaderMaterial_1vivr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_8vrlf")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=150718632]
+visible = false
+material = SubResource("ShaderMaterial_v5gy4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_8vrlf")
