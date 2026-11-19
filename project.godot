@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 SoundManager="*uid://dp34vw18spk8"
 MouseManager="*uid://bd7kb78whgg11"
 GlobalVariables="*uid://c8iqvbvbv65dn"
+MusicManager="*uid://cdljwc06gb73t"
 
 [display]
 

@@ -31,12 +31,14 @@ var state : STATES = STATES.Desktop:
 			STATES.Desktop:
 				deactivate_all()
 				activate_container(desktop)
+				MusicManager.switch_music(MusicManager.CLIPS.Desktop)
 			STATES.Terminal:
 				deactivate_all()
 				activate_container(terminal)
 			STATES.Game:
 				deactivate_all()
 				activate_container(hacking_game)
+				MusicManager.switch_music(MusicManager.CLIPS.Game)
 
 var minigame_pop_up_open: bool = false:
 	set(new_value):
@@ -50,14 +52,18 @@ var minigame_pop_up_open: bool = false:
 				STATES.Game:
 					hacking_game.process_mode = Node.PROCESS_MODE_DISABLED
 			activate_container(minigame_pop_up)
+			MusicManager.switch_music(MusicManager.CLIPS.Minigame)
 		else:
 			match state:
 				STATES.Desktop:
 					desktop.process_mode = Node.PROCESS_MODE_INHERIT
+					MusicManager.switch_music(MusicManager.CLIPS.Desktop)
 				STATES.Terminal:
 					terminal.process_mode = Node.PROCESS_MODE_INHERIT
 				STATES.Game:
 					hacking_game.process_mode = Node.PROCESS_MODE_INHERIT
+					MusicManager.switch_music(MusicManager.CLIPS.Game)
+			
 
 func _ready() -> void:
 	desktop.app_pressed.connect(on_desktop_app_pressed)

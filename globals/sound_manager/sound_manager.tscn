@@ -109,4 +109,4 @@ stream = ExtResource("15_m0av4")
 [node name="ComputerHumPlayer" type="AudioStreamPlayer" parent="Ambient" unique_id=1586401714]
 unique_name_in_owner = true
 stream = ExtResource("16_m0av4")
-volume_db = -10.0
+volume_db = -16.0
