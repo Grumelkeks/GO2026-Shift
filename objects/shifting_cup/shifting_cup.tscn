@@ -6,8 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://dvgb4cf1a5lmq" path="res://aseprite/buttons/Button.png" id="3_xhpul"]
 [ext_resource type="Texture2D" uid="uid://mluhg4bh7ppy" path="res://aseprite/Cup.png" id="5_16gg1"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_q62xx"]
-radius = 20.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ou1b0"]
+radius = 39.0
+height = 104.0
 
 [sub_resource type="Animation" id="Animation_16gg1"]
 length = 0.001
@@ -74,13 +75,7 @@ script = ExtResource("2_hphiq")
 yes_texture = ExtResource("3_xhpul")
 no_texture = ExtResource("3_hphiq")
 
-[node name="ButtonSprite2D" parent="." index="0" unique_id=2035641931]
-texture = ExtResource("3_hphiq")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1" unique_id=991307200]
-shape = SubResource("CircleShape2D_q62xx")
-
-[node name="Label" type="Label" parent="." index="2" unique_id=1047597651]
+[node name="Label" type="Label" parent="." index="1" unique_id=1047597651]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -98,11 +93,15 @@ text = "No"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Cup" type="Sprite2D" parent="." index="3" unique_id=1471708226]
+[node name="Cup" type="Sprite2D" parent="." index="2" unique_id=1471708226]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(0, -80)
 scale = Vector2(1.205, 1.205)
 texture = ExtResource("5_16gg1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="3" unique_id=991307200]
+position = Vector2(0, -21)
+shape = SubResource("CapsuleShape2D_ou1b0")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4" unique_id=1201962092]
 libraries/ = SubResource("AnimationLibrary_nr0jg")
