@@ -4,7 +4,7 @@ signal grid_changed
 
 @export_category("Internal")
 @export var grid_size: Vector2i = Vector2i(4, 4)
-@export var scramble_count: int = 20
+@export var scramble_count: int = 15
 
 @export_category("UI")
 @export var tile_distance: float = 2.0
@@ -14,6 +14,8 @@ const DIRS : Array[Vector2i] = [Vector2i.UP, Vector2i.LEFT, Vector2i.DOWN, Vecto
 
 @onready var nine_patch_rect: NinePatchRect = %NinePatchRect
 @onready var yes_button: FakeButton = %YesButton
+@onready var big_no_button: FakeButton = %BigNoButton
+
 
 var idx_air : int = (grid_size.x * grid_size.y) - 1
 var grid: Dictionary[Vector2i, int] = {}
@@ -23,12 +25,17 @@ var tween: Tween
 func _ready() -> void:
 	super()
 	yes_button.pressed.connect(func(): _lost())
+	big_no_button.pressed.connect(func(): _won())
 	grid_changed.connect(_on_grid_changed)
 	
 	_init_grid()
 	while _check_grid_correct():
 		scramble(scramble_count)
 	_init_ui_grid()
+	_hide_big_button()
+
+func _set_difficulty(number : int) -> void:
+	scramble_count += clamp(ceil(float(number) / 2), 0, 40)
 
 #region internal logic
 func _init_grid() -> void:
@@ -97,10 +104,31 @@ func _on_grid_changed() -> void:
 		return #grid not solved
 	
 	#grid correctly solved
-	_won()
+	show_big_button()
 #endregion
 
 #region ui
+func _move_button_to_rect():
+	var top_left_pos = nine_patch_rect.global_position
+	var rect_size = nine_patch_rect.size
+	var middle_pos = (2 * top_left_pos + rect_size) / 2
+
+	var width : float = grid_size.x * 32 + 4
+	var button_scale : float = width / 64.0
+	
+	big_no_button.global_position = middle_pos
+	big_no_button.scale = Vector2(button_scale, button_scale)
+
+func _hide_big_button():
+	big_no_button.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	big_no_button.monitoring = false
+
+func show_big_button():
+	_move_button_to_rect()
+	tween = get_tree().create_tween()
+	tween.tween_property(big_no_button, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.5)
+	big_no_button.monitoring = true
+
 func grid_pos_to_ui_pos(tile_pos: Vector2i) -> Vector2:
 	return (tile_pos * (SlidePuzzleFakeButton.size + tile_distance)) + Vector2(SlidePuzzleFakeButton.size/2, SlidePuzzleFakeButton.size/2) + Vector2(tile_distance * 2, tile_distance * 2)
 
