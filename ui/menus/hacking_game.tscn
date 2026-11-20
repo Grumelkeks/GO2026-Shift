@@ -4,8 +4,20 @@
 [ext_resource type="Script" uid="uid://cy1axfmefk0ga" path="res://ui/menus/scroll_container_game_loop.gd" id="1_x6fi6"]
 [ext_resource type="PackedScene" uid="uid://bf066g1q5q50f" path="res://ui/menus/terminal_bg.tscn" id="1_yhe4a"]
 [ext_resource type="PackedScene" uid="uid://dcfiqsvnpbxcs" path="res://ui/game_loop_container.tscn" id="2_yhe4a"]
+[ext_resource type="Texture2D" uid="uid://bja3j4jiynqro" path="res://aseprite/timing_progress_bar/timing_over.png" id="3_fhvjq"]
+[ext_resource type="Texture2D" uid="uid://7sfkcjodk3jj" path="res://aseprite/timing_progress_bar/timing_progress.png" id="4_u433f"]
 [ext_resource type="PackedScene" uid="uid://dnmkmck8s7it3" path="res://ui/menus/onboarding/tutorial_pop_up.tscn" id="5_lpkai"]
+[ext_resource type="Script" uid="uid://cuur7kuwqwwlh" path="res://objects/timing_bar/timing_bar.gd" id="5_u433f"]
 [ext_resource type="Script" uid="uid://db557jn5dhtk8" path="res://objects/sticky_key_manager/sticky_key_manager.gd" id="6_8tikd"]
+[ext_resource type="Shader" uid="uid://dcdauu44w4kx3" path="res://shaders/glitch.gdshader" id="7_jv31s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1vivr"]
+shader = ExtResource("7_jv31s")
+shader_parameter/active = false
+shader_parameter/shake_fps = 12.00000056674012
+shader_parameter/shake_power = 0.03
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.01
 
 [node name="HackingGame" type="Control" unique_id=421851117]
 layout_mode = 3
@@ -23,6 +35,36 @@ metadata/_edit_use_anchors_ = true
 
 [node name="TerminalBG" parent="." unique_id=118472679 instance=ExtResource("1_yhe4a")]
 layout_mode = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=2102998853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 80
+
+[node name="TimingBar" type="TextureProgressBar" parent="MarginContainer2" unique_id=109082805]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(400, 16)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+step = 4.0
+value = 100.0
+nine_patch_stretch = true
+stretch_margin_left = 8
+stretch_margin_top = 8
+stretch_margin_right = 8
+stretch_margin_bottom = 8
+texture_over = ExtResource("3_fhvjq")
+texture_progress = ExtResource("4_u433f")
+script = ExtResource("5_u433f")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1905132300]
 layout_mode = 1
@@ -55,5 +97,17 @@ layout_mode = 1
 unique_name_in_owner = true
 script = ExtResource("6_8tikd")
 metadata/_custom_type_script = "uid://db557jn5dhtk8"
+
+[node name="ErrorRect" type="ColorRect" parent="." unique_id=962141290]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_1vivr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+mouse_filter = 2
 
 [connection signal="done" from="MarginContainer/ScrollContainerGameLoop/GameLoopContainer" to="." method="_on_game_loop_container_done"]

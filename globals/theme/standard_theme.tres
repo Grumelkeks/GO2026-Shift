@@ -4,6 +4,18 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7j45k"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jv31s"]
+
+[sub_resource type="Gradient" id="Gradient_ou1b0"]
+colors = PackedColorArray(0.85463405, 0.8546339, 0.8546339, 1, 0.8891468, 0.8891468, 0.88914675, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fhvjq"]
+gradient = SubResource("Gradient_ou1b0")
+width = 25
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1fxgr"]
+texture = SubResource("GradientTexture1D_fhvjq")
+
 [sub_resource type="FontVariation" id="FontVariation_cdan5"]
 base_font = ExtResource("1_ou1b0")
 baseline_offset = -0.12
@@ -25,6 +37,8 @@ LineEdit/styles/focus = SubResource("StyleBoxEmpty_7j45k")
 LineEditSearch/base_type = &"LineEdit"
 LineEditSearch/colors/caret_color = Color(0.7411765, 0.7411765, 0.7411765, 1)
 LineEditSearch/constants/caret_width = 2
+ProgressBar/styles/background = SubResource("StyleBoxEmpty_jv31s")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_1fxgr")
 RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
 RichTextLabel/constants/strikethrough_alpha = 100
 RichTextLabel/fonts/normal_font = SubResource("FontVariation_cdan5")

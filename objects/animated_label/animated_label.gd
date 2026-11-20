@@ -9,10 +9,15 @@ var tween : Tween
 func _ready() -> void:
 	visible_ratio = 0
 
-func animate(duration: float = (len(text)/CHARS_PER_SECOND)) -> void:
+func set_visibility(value: float) -> void:
+	if tween:
+		tween.kill()
+	visible_ratio = value
+
+func animate(from: float = 0.0, to:float = 1.0, duration: float = (len(text)/CHARS_PER_SECOND)) -> void:
 	_reset_tween()
-	self.visible_ratio = 0.0
-	tween.tween_property(self, "visible_ratio", 1.0, duration)
+	visible_ratio = from
+	tween.tween_property(self, "visible_ratio", to, duration)
 
 func _reset_tween() -> void:
 	if tween:

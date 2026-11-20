@@ -1,6 +1,8 @@
 extends HBoxContainer
 class_name HackingRow
 
+signal pointer_done()
+
 enum SIDE {
 	Left = 0,
 	Right = 1,
@@ -12,11 +14,11 @@ enum SIDE {
 @export var right_branch := "<<<<"
 @export var character := "@"
 
-@onready var pointer_l: Label = %PointerL
+@onready var pointer_l: AnimatedLabel = %PointerL
 @onready var label_l: Label = %LabelL
 @onready var label_m: Label = %LabelM
 @onready var label_r: Label = %LabelR
-@onready var pointer_r: Label = %PointerR
+@onready var pointer_r: AnimatedLabel = %PointerR
 
 @onready var row_num_l: Label = %RowNumL
 @onready var row_num_r: Label = %RowNumR
@@ -46,6 +48,8 @@ func _build_row() -> void:
 	row_num_l.text = str(number)
 	row_num_r.text = str(number)
 	label_m.text = tree_trunk
+	pointer_l.text = "--->"
+	pointer_r.text = "<---"
 	
 	match side:
 		SIDE.Right: 
@@ -66,16 +70,24 @@ func set_current(_side : SIDE = SIDE.Left):
 		SIDE.Left:
 			label_l.text = character
 	# reset pointers
-	pointer_l.text = ""
-	pointer_r.text = ""
+	pointer_l.set_visibility(0.0)
+	pointer_r.set_visibility(0.0)
 
 func set_next():
-	pointer_l.text = ">   "
-	pointer_r.text = "   <"
+	pointer_l.animate(1.0, 0.0, 2.0)
+	pointer_r.animate(1.0, 0.0, 2.0)
+	pointer_l.animation_finished.connect(func(): pointer_done.emit())
 
 func complete_row():
 	GlobalVariables.hacking_rows_completed += 1
 	queue_free()
+
+func opposite_side() -> SIDE:
+	match side:
+		SIDE.Left:
+			return SIDE.Right
+		_:
+			return SIDE.Left
 
 func check_for_collision(_side : SIDE) -> bool:
 	if _side == side:

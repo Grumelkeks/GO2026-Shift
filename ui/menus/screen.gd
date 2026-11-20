@@ -146,7 +146,8 @@ func on_game_done(won: bool) -> void:
 	state = prev_state
 
 func on_minigame_done(won: bool) -> void:
-	printerr(won)
+	if not won:
+		hacking_game.minigame_failed()
 	minigame_pop_up.close()
 
 func on_minigame_pop_up_status_changed(status: MinigamePopUp.STATUS) -> void:

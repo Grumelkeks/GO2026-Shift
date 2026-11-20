@@ -4,6 +4,9 @@ class_name GameLoopContainer
 signal done(won: bool)
 
 @export var row_count: int = 49
+@export var lock_duration: float = 1.0
+
+@onready var error_rect: ColorRect = %ErrorRect
 
 var bit_map : Array[bool] = []
 var hacking_array : Array[HackingRow] = []
@@ -26,6 +29,14 @@ func build_ui(wait_time : float = 0.0, at_a_time : int = 1, increase_over_time :
 
 func start_game():
 	game_active = true
+	process_mode = Node.PROCESS_MODE_INHERIT
+
+func disable() -> void:
+	game_active = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+
+func hide_visuals() -> void:
+	self.hide()
 
 func clear() -> void:
 	for child in get_children():
@@ -58,6 +69,7 @@ func _build_hacking_rows(wait_time : float = 0.0, _at_a_time : int = 1, increase
 		row.set_hacking_row(side, i)
 		hacking_array.append(row)
 		self.add_child(row)
+		row.pointer_done.connect(on_pointer_done)
 	
 	# Add n sideless trunk pieces as warmup
 	for i in range(warmup_count):
@@ -72,30 +84,48 @@ func _build_hacking_rows(wait_time : float = 0.0, _at_a_time : int = 1, increase
 	hacking_array[current_hack_pointer].set_current()
 	hacking_array[current_hack_pointer - 1].set_next()
 
+func on_pointer_done() -> void:
+	_process_input(HackingRow.SIDE.None)
+
+func _wrong_side() -> void:
+	SoundManager.error_player.play()
+	lock_game(lock_duration)
+
+func lock_game(duration: float) -> void:
+	game_active = false
+	process_mode = PROCESS_MODE_DISABLED
+	error_rect.material.set_shader_parameter("active", true)
+	await get_tree().create_timer(duration).timeout
+	error_rect.material.set_shader_parameter("active", false)
+	process_mode = PROCESS_MODE_INHERIT
+	game_active = true
+
 func _fail():
 	game_active = false
-	self.hide()
 	done.emit(false)
 
 func _win():
 	game_active = false
-	self.hide()
 	done.emit(true)
 
-func _next(side : HackingRow.SIDE):
+func _next(_side : HackingRow.SIDE):
 	SoundManager.beep_player.play()
 	current_hack_pointer -= 1
 	# pop the last 
 	var current_row = hacking_array.pop_back()
 	current_row.complete_row()
-	hacking_array[current_hack_pointer].set_current(side)
-	hacking_array[current_hack_pointer - 1].set_next()
+	if current_hack_pointer >= 1:
+		hacking_array[current_hack_pointer].set_current(hacking_array[current_hack_pointer].opposite_side())
+		hacking_array[current_hack_pointer - 1].set_next()
 
 func _process_input(side : HackingRow.SIDE):
+	if side == HackingRow.SIDE.None:
+		_wrong_side()
 	# Assert: 1 -> right, 0 -> left
 	# We never get to -1 because of the winning condition check later
 	if hacking_array[current_hack_pointer - 1].check_for_collision(side):
-		_fail()
+		_wrong_side()
+		#_fail()
 	else:
 		_next(side)
 		if current_hack_pointer == 0:

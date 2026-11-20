@@ -2,20 +2,26 @@ class_name HackingGame extends Control
 
 signal sticky_key_activate()
 signal sticky_key_progress_changed(progress: float)
+signal game_done(won : bool)
 
 @onready var margin_container: MarginContainer = $MarginContainer
 @onready var game_loop_container: GameLoopContainer = %GameLoopContainer
 @onready var scroll_container_game_loop: ScrollContainerGameLoop = %ScrollContainerGameLoop
 @onready var tutorial_pop_up: PopUpWindow = $TutorialPopUp
 @onready var terminal_bg: TerminalBG = $TerminalBG
+@onready var timing_bar: TimingBar = %TimingBar
+@onready var error_rect: ColorRect = %ErrorRect
 
 @onready var sticky_key_manager: StickyKeyManager = %StickyKeyManager
 
+
 var first_time = true
 
-signal game_done(won : bool)
+var timer: Timer = Timer.new()
+var tween: Tween
 
 func _ready() -> void:
+	add_child(timer)
 	connect_sticky_key_manager()
 
 func _input(event: InputEvent) -> void:
@@ -46,12 +52,14 @@ func activate() -> void:
 	
 	MusicManager.switch_music(MusicManager.CLIPS.Game)
 	game_loop_container.start_game()
+	start_game_timer()
 
 func _open(duration: float = 0.4) -> void:
-	var tween = get_tree().create_tween()
+	_reset_tween()
 	tween.tween_property(self, "scale", Vector2(1.0, 1.0), duration)
 
 func _startup_animation():
+	timing_bar.deactivate(0.0)
 	SoundManager.info_player.play(0.05)
 	SoundManager.loading_player.play()
 	_open(0.2)
@@ -67,13 +75,51 @@ func _startup_animation():
 		tutorial_pop_up.open()
 		await tutorial_pop_up.tutorial_finished
 		first_time = false
+	timing_bar.activate()
 	SoundManager.loading_player.stop()
 
 func deactivate() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
 	visible = false
 
+func start_game_timer() -> void:
+	timing_bar.value = 100.0
+	_reset_tween()
+	tween.tween_property(timing_bar, "value", 0.0, 20)
+	await  tween.finished
+	game_lost()
+
+func _reset_tween() -> void:
+	if tween:
+		tween.kill()
+	tween = create_tween()
+
+func game_lost() -> void:
+	_on_game_loop_container_done(false)
+
+func minigame_failed() -> void:
+	game_loop_container.lock_game(1.0)
+
 func _on_game_loop_container_done(won: bool) -> void:
+	tween.stop()
+	game_loop_container.disable()
+	
+	error_rect.material.set_shader_parameter("active", true)
+	await get_tree().create_timer(0.3).timeout
+	error_rect.material.set_shader_parameter("active", false)
+	await get_tree().create_timer(0.1).timeout
+	error_rect.material.set_shader_parameter("active", true)
+	await get_tree().create_timer(0.4).timeout
+	error_rect.material.set_shader_parameter("active", false)
+	await get_tree().create_timer(0.2).timeout
+	error_rect.material.set_shader_parameter("active", true)
+	await get_tree().create_timer(0.4).timeout
+	error_rect.material.set_shader_parameter("active", false)
+	await get_tree().create_timer(0.1).timeout
+	
+	timing_bar.deactivate()
+	game_loop_container.hide_visuals()
+	
 	match won:
 		true:
 			terminal_bg.show_win()
