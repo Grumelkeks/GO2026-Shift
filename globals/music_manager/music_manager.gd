@@ -4,7 +4,7 @@ enum CLIPS {
 	Desktop,
 	Game,
 	Minigame,
-	
+	Silence,
 }
 
 @onready var music_stream_player: AudioStreamPlayer = %MusicStreamPlayer
@@ -13,6 +13,7 @@ var clips_dict: Dictionary[CLIPS, String] = {
 	CLIPS.Desktop: "Desktop",
 	CLIPS.Game: "Game",
 	CLIPS.Minigame: "Minigame",
+	CLIPS.Silence: "Silence",
 	
 }
 

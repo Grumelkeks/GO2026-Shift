@@ -38,7 +38,8 @@ var state : STATES = STATES.Desktop:
 			STATES.Game:
 				deactivate_all()
 				activate_container(hacking_game)
-				MusicManager.switch_music(MusicManager.CLIPS.Game)
+				# Silent as buildup
+				MusicManager.switch_music(MusicManager.CLIPS.Silence)
 
 var minigame_pop_up_open: bool = false:
 	set(new_value):

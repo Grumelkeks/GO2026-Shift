@@ -44,6 +44,7 @@ func activate() -> void:
 	
 	await _startup_animation()
 	
+	MusicManager.switch_music(MusicManager.CLIPS.Game)
 	game_loop_container.start_game()
 
 func _open(duration: float = 0.4) -> void:
