@@ -24,9 +24,11 @@ func _ready() -> void:
 	_set_app_config()
 
 func _set_app_config() -> void:
-	app_texture.texture = app_resource.texture
-	app_texture.hframes = app_resource.frames + 1 # plus one for the idle texture
-	label.text = app_resource.app_name
+	if app_texture:
+		app_texture.texture = app_resource.texture
+		app_texture.hframes = app_resource.frames + 1 # plus one for the idle texture
+	if label:
+		label.text = app_resource.app_name
 
 func _process(delta: float) -> void:
 	match state:
