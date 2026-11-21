@@ -91,10 +91,12 @@ func on_desktop_app_pressed(app_name: String) -> void:
 			on_switch_to_minigame("Buttons")
 		"be":
 			on_switch_to_minigame("ButtonsEscape")
-		"s":
+		"sp":
 			on_switch_to_minigame("SlidePuzzle")
 		"sc":
 			on_switch_to_minigame("ShiftingCups")
+		"cs":
+			on_switch_to_minigame("CaesarShift")
 		"scores.txt":
 			desktop.txt_app_pop_up_window.open()
 		"credits.mp4":
@@ -154,4 +156,3 @@ func on_minigame_pop_up_status_changed(status: MinigamePopUp.STATUS) -> void:
 	match status:
 		MinigamePopUp.STATUS.CLOSED:
 			minigame_pop_up_open = false
-			print(state)
