@@ -11,3 +11,8 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		elif Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event.is_action_pressed("left_mouse"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func change_sensitivity(new_sens: float) -> void:
+	fake_cursor.sensitivity = remap(new_sens, 0.0, 1.0, 0.1, 8.0)

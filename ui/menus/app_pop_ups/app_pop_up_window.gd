@@ -1,6 +1,7 @@
 class_name AppPopUpWindow extends PopUpWindow
 
 @onready var top_bar_button: FakeButton = %TopBarButton
+
 var pressed_pos: Vector2 = Vector2.ZERO
 
 func _ready() -> void:	

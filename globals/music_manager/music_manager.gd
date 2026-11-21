@@ -29,3 +29,6 @@ func stop_music() -> void:
 
 func start_music() -> void:
 	music_stream_player.play()
+
+func change_volume(new_volume: float) -> void:
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Music"), remap(new_volume, 0.0, 1.0, -20.0, 20.0))

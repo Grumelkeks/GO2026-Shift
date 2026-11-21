@@ -22,3 +22,6 @@ func _input(event: InputEvent) -> void:
 		pass
 	if event.is_action_pressed("left_mouse"):
 		mouse_click_player.play(0.15)
+
+func change_volume(new_volume: float) -> void:
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SoundEffects"), remap(new_volume, 0.0, 1.0, -20.0, 20.0))

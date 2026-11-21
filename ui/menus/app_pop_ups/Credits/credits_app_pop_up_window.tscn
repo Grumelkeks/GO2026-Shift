@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ca81vjiyikwcl" path="res://aseprite/popups/ButtonClosePopUpDark.png" id="3_lu2l6"]
 [ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="6_bsuf1"]
 [ext_resource type="Texture2D" uid="uid://bfesn1hp5tssd" path="res://aseprite/buttons/credits/PlayButton.png" id="7_lceqy"]
+[ext_resource type="PackedScene" uid="uid://bl27hrpu4ujrg" path="res://objects/fake_slider/fake_slider.tscn" id="9_jv7kf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_l0bqs"]
 radius = 12.0
@@ -43,5 +44,10 @@ button_texture = ExtResource("3_lceqy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MarginContainer/NinePatchRect/PlayButton" index="1" unique_id=917066100]
 shape = SubResource("CircleShape2D_l0bqs")
+
+[node name="FakeSlider" parent="MarginContainer/NinePatchRect" index="5" unique_id=509076146 instance=ExtResource("9_jv7kf")]
+unique_name_in_owner = true
+position = Vector2(320, 287)
+length = 512
 
 [connection signal="pressed" from="MarginContainer/NinePatchRect/PlayButton" to="." method="_on_fake_button_2_pressed"]

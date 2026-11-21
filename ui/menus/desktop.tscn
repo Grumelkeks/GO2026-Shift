@@ -28,13 +28,13 @@ script = ExtResource("1_vedoo")
 metadata/_custom_type_script = "uid://cvfl0vbsiq58w"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1036972017]
+custom_minimum_size = Vector2(1024, 604)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.1, 1)
 texture = ExtResource("3_bxx8l")
 
 [node name="SettingsButton" parent="." unique_id=784361352 instance=ExtResource("1_wtyei")]
