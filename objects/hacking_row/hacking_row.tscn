@@ -38,13 +38,13 @@ alignment = 1
 
 [node name="PointerL" type="Label" parent="TreeContainer" unique_id=525099198]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_enabled = true
 offset_transform_position = Vector2(-16, 0)
 text = "--->"
-horizontal_alignment = 1
-visible_characters_behavior = 4
+horizontal_alignment = 2
 script = ExtResource("2_n1574")
 metadata/_custom_type_script = "uid://lrs3yponsp07"
 
@@ -73,13 +73,12 @@ horizontal_alignment = 1
 
 [node name="PointerR" type="Label" parent="TreeContainer" unique_id=984336651]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(54, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 offset_transform_enabled = true
 offset_transform_position = Vector2(16, 0)
 text = "<---"
-horizontal_alignment = 1
-visible_characters_behavior = 3
 script = ExtResource("2_n1574")
 metadata/_custom_type_script = "uid://lrs3yponsp07"
 

@@ -34,6 +34,9 @@ func _ready() -> void:
 	labels = [label_l, label_m, label_r, pointer_l, pointer_r, row_num_l, row_num_r]
 	_reset_row()
 	_build_row()
+	
+	pointer_l.set_visibility(0.0)
+	pointer_r.set_visibility(0.0)
 
 func set_hacking_row(_side : SIDE, _number : int):
 	side = _side
@@ -74,8 +77,8 @@ func set_current(_side : SIDE = SIDE.Left):
 	pointer_r.set_visibility(0.0)
 
 func set_next():
-	pointer_l.animate(1.0, 0.0, 2.0)
-	pointer_r.animate(1.0, 0.0, 2.0)
+	pointer_l.delete_char_animated(AnimatedLabel.DIRS.Left, 1.2)
+	pointer_r.delete_char_animated(AnimatedLabel.DIRS.Right, 1.2)
 	pointer_l.animation_finished.connect(func(): pointer_done.emit())
 
 func complete_row():
