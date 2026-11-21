@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://sfng3j00ckxh"]
 
-[ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_n1av4"]
-[ext_resource type="Script" uid="uid://84oy8pbpv7xh" path="res://ui/menus/minigames/caesar_shift_minigame.gd" id="2_jmtdg"]
-[ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="3_dllwf"]
+[ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_fuvmk"]
+[ext_resource type="Script" uid="uid://84oy8pbpv7xh" path="res://ui/menus/minigames/minigame_caesar_shift.gd" id="2_fuvmk"]
+[ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="3_r8exu"]
 
-[node name="CaesarShiftMinigame" unique_id=988719515 instance=ExtResource("1_n1av4")]
-script = ExtResource("2_jmtdg")
+[node name="MinigameCaesarShift" unique_id=988719515 instance=ExtResource("1_fuvmk")]
+script = ExtResource("2_fuvmk")
 shift_key = 5
 alphabet_length = 26
 bounds = Rect2(64, 64, 508, 164)
@@ -46,7 +46,7 @@ theme_type_variation = &"TodoLabel"
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 
-[node name="NoFakeButton" parent="VBoxContainer/Control/MarginContainer/VBoxContainer" index="2" unique_id=784361352 instance=ExtResource("3_dllwf")]
+[node name="NoFakeButton" parent="VBoxContainer/Control/MarginContainer/VBoxContainer" index="2" unique_id=784361352 instance=ExtResource("3_r8exu")]
 unique_name_in_owner = true
 position = Vector2(167, 102)
 metadata/_edit_group_ = true
@@ -58,9 +58,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_type_variation = &"TodoLabel"
 text = "Nope"
 
-[node name="YesFakeButton" parent="VBoxContainer/Control/MarginContainer/VBoxContainer" index="3" unique_id=2842007 instance=ExtResource("3_dllwf")]
+[node name="YesFakeButton" parent="VBoxContainer/Control/MarginContainer/VBoxContainer" index="3" unique_id=2842007 instance=ExtResource("3_r8exu")]
 unique_name_in_owner = true
 position = Vector2(433, 107)
 metadata/_edit_group_ = true
@@ -72,4 +73,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_type_variation = &"TodoLabel"
 text = "Yeah"
