@@ -1,5 +1,10 @@
 [gd_scene format=3 uid="uid://wdjl811hik6j"]
 
 [ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_ctxhx"]
+[ext_resource type="Script" uid="uid://c6m2ckhfb2vbl" path="res://ui/menus/app_pop_ups/Files/files_app_pop_up_window.gd" id="2_rrgv4"]
 
 [node name="FilesAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_ctxhx")]
+script = ExtResource("2_rrgv4")
+
+[node name="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" parent_id_path=PackedInt32Array(1955579409) index="0" unique_id=47364533]
+text = "Einstein Files"

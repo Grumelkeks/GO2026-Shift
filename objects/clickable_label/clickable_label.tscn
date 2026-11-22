@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dpi1qeiys1xdp"]
+
+[ext_resource type="Script" uid="uid://b0g1dacnptke" path="res://objects/clickable_label/clickable_label.gd" id="1_vxlp5"]
+[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="2_qc2h4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qc2h4"]
+resource_local_to_scene = true
+
+[node name="ClickableLabel" type="Label" unique_id=1954034080]
+offset_right = 40.0
+offset_bottom = 26.0
+script = ExtResource("1_vxlp5")
+
+[node name="FakeButton" parent="." unique_id=784361352 instance=ExtResource("2_qc2h4")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FakeButton" unique_id=1588591601]
+unique_name_in_owner = true
+shape = SubResource("RectangleShape2D_qc2h4")

@@ -4,12 +4,12 @@ signal app_pressed(name: String)
 
 @onready var input_row: InputRow = %InputRow
 
-@onready var txt_app_pop_up_window: AppPopUpWindow = %TxtAppPopUpWindow
+@onready var txt_app_pop_up_window: TxtAppPopUpWindow = %TxtAppPopUpWindow
 @onready var credits_app_pop_up_window: AppPopUpWindow = %CreditsAppPopUpWindow
 @onready var browser_app_pop_up_window: AppPopUpWindow = %BrowserAppPopUpWindow
 @onready var settings_app_pop_up_window: AppPopUpWindow = %SettingsAppPopUpWindow
 @onready var sticky_note_app_pop_up_window: StickyKeyAppPopUpWindow = %StickyNoteAppPopUpWindow
-@onready var files_app_pop_up_window: AppPopUpWindow = %FilesAppPopUpWindow
+@onready var files_app_pop_up_window: FilesAppPopUpWindow = %FilesAppPopUpWindow
 
 @onready var inf_hack_button: IconFakeButton = %InfHackButton
 @onready var files_button: IconFakeButton = $FilesButton
@@ -19,6 +19,8 @@ var tween: Tween
 func _ready() -> void:
 	_connect_apps()
 	_connect_input_row()
+	
+	txt_app_pop_up_window.start_game.connect(on_app_pressed)
 	
 	sticky_note_app_pop_up_window.activate.connect(on_sticky_note_activate)
 	inf_hack_button.deactivate()

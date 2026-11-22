@@ -1,0 +1,1 @@
+class_name FilesAppPopUpWindow extends AppPopUpWindow

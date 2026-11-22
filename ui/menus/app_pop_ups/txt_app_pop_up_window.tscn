@@ -42,8 +42,7 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
 text = "
------ Minigames:
-"
+----- Minigames:"
 
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="2" unique_id=1247847712]
 layout_mode = 2
@@ -51,6 +50,14 @@ size_flags_vertical = 3
 theme_override_constants/h_separation = 9
 theme_override_constants/v_separation = 4
 columns = 3
+
+[node name="Separator2" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="3" unique_id=1642221791]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.16, 0.16, 0.16, 1)
+theme_override_font_sizes/font_size = 24
+text = "Press on any unlocked minigame to replay!
+"
 
 [node name="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" parent_id_path=PackedInt32Array(1955579409) index="0" unique_id=47364533]
 text = " scores.txt"

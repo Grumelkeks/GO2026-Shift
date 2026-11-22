@@ -87,19 +87,19 @@ func on_desktop_app_pressed(app_name: String) -> void:
 			state = STATES.Game
 		"terminal", "t":
 			state = STATES.Terminal
-		"m":
+		"Maze", "m":
 			on_switch_to_minigame("Maze")
-		"bs":
+		"ButtonShift", "bs":
 			on_switch_to_minigame("ButtonShift")
-		"b":
+		"Buttons", "b":
 			on_switch_to_minigame("Buttons")
-		"be":
+		"ButtonsEscape", "be":
 			on_switch_to_minigame("ButtonsEscape")
-		"sp":
+		"SlidePuzzle", "sp":
 			on_switch_to_minigame("SlidePuzzle")
-		"sc":
+		"ShiftingCups", "sc":
 			on_switch_to_minigame("ShiftingCups")
-		"cs":
+		"CaesarShift", "cs":
 			on_switch_to_minigame("CaesarShift")
 		"scores.txt":
 			desktop.txt_app_pop_up_window.open()
