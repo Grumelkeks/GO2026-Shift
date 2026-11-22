@@ -5,7 +5,7 @@ signal front_pressed
 signal back_pressed
 
 @export var min_phase: float = 0.2
-@export var max_phase: float = 0.8
+@export var max_phase: float = 0.75
 
 @onready var sprite_2d_2: Sprite2D = %Sprite2D2
 
@@ -18,12 +18,16 @@ enum SIDE {
 var active_side: SIDE = SIDE.None
 var phase_x: float = 0.0:
 	set(new_phase):
+		if new_phase == phase_x:
+			return
 		phase_x = new_phase
 		check_active()
 		if button_sprite_2d and sprite_2d_2:
 			sprite_2d_2.material.set_shader_parameter("phase_x", phase_x)
 var phase_y: float = 0.0:
 	set(new_phase):
+		if new_phase == phase_y:
+			return
 		phase_y = new_phase
 		check_active()
 		if button_sprite_2d and sprite_2d_2:

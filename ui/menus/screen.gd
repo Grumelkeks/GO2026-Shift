@@ -80,6 +80,10 @@ func _ready() -> void:
 func on_desktop_app_pressed(app_name: String) -> void:
 	match app_name:
 		"hack.exe", "g":
+			hacking_game.set_mode(HackingGame.MODES.Normal)
+			state = STATES.Game
+		"admin.exe", "a":
+			hacking_game.set_mode(HackingGame.MODES.Admin)
 			state = STATES.Game
 		"terminal", "t":
 			state = STATES.Terminal
@@ -105,6 +109,8 @@ func on_desktop_app_pressed(app_name: String) -> void:
 			desktop.browser_app_pop_up_window.open()
 		"Settings":
 			desktop.settings_app_pop_up_window.open()
+		"Einstein Files":
+			desktop.files_app_pop_up_window.open()
 		_:
 			push_error("'%s' not yet set up!" % [app_name])
 
@@ -141,10 +147,18 @@ func on_switch_to_minigame(minigame_name: String = "") -> void:
 func on_game_done(won: bool) -> void:
 	match won:
 		true:
-			GlobalVariables.game_won = true
-			desktop.sticky_note_app_pop_up_window.complete_task(StickyKeyAppPopUpWindow.TASKS.Hack)
+			match hacking_game.current_mode:
+				HackingGame.MODES.Normal:
+					GlobalVariables.game_won = true
+					desktop.sticky_note_app_pop_up_window.complete_task(StickyKeyAppPopUpWindow.TASKS.Hack)
+				HackingGame.MODES.Admin:
+					desktop.sticky_note_app_pop_up_window.show_task(StickyKeyAppPopUpWindow.TASKS.Files)
+					GlobalVariables.admin_game_won = true
+					desktop.sticky_note_app_pop_up_window.complete_task(StickyKeyAppPopUpWindow.TASKS.InfHack)
 		false:
-			pass
+			match hacking_game.current_mode:
+				HackingGame.MODES.Admin:
+					desktop.sticky_note_app_pop_up_window.show_task(StickyKeyAppPopUpWindow.TASKS.Files)
 	state = prev_state
 
 func on_minigame_done(won: bool) -> void:

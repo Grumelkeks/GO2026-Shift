@@ -3,7 +3,7 @@ class_name StickyKeyManager extends Node
 signal progress_changed(progress: float)
 signal activate
 
-@export var max_time : float = 1.8
+@export var max_time : float = 2.5
 @export var min_count : int = 5
 
 

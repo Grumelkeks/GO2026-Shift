@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bf066g1q5q50f"]
 
-[ext_resource type="Texture2D" uid="uid://dmrxgk24glffv" path="res://aseprite/hacking_game/HackTerminal.png" id="1_bydx3"]
 [ext_resource type="Texture2D" uid="uid://dpuj33vfupg7v" path="res://aseprite/hacking_game/LoadingCircle.png" id="2_2xiye"]
 [ext_resource type="Script" uid="uid://b8tn5kbr37ip2" path="res://ui/menus/terminal_bg.gd" id="2_rtjwf"]
 [ext_resource type="Script" uid="uid://lrs3yponsp07" path="res://objects/animated_label/animated_label.gd" id="3_muadg"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_muadg"]
+load_path = "res://.godot/imported/HackTerminal.png-4836ce2270c46078a9128c081ae54d0d.ctex"
 
 [sub_resource type="Animation" id="Animation_2xiye"]
 length = 0.001
@@ -93,12 +95,15 @@ _data = {
 }
 
 [node name="TerminalBG" type="TextureRect" unique_id=118472679]
+custom_minimum_size = Vector2(1024, 604)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 64.0
+offset_bottom = 64.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_bydx3")
+texture = SubResource("CompressedTexture2D_muadg")
 script = ExtResource("2_rtjwf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1853205075]

@@ -16,8 +16,11 @@ uniform float shake_block_size = 30.5;
 // 色の分離率
 uniform float shake_color_rate : hint_range( 0.0, 1.0 ) = 0.01;
 
-global uniform float curvature;
-global uniform float vignette_multiplier;
+uniform float curvature : hint_range(0.1, 8.0, 0.1) = 2.5;
+
+uniform float vignette_start : hint_range(0.0, 1.0, 0.01) = 0.8;
+uniform float vignette_strength : hint_range(0.0, 4.0, 0.05) = 1.0;
+uniform float corner_radius : hint_range(0.0, 0.5, 0.01) = 0.2;
 
 uniform sampler2D SCREEN_TEXTURE: hint_screen_texture, filter_nearest, repeat_disable;
 
@@ -27,14 +30,23 @@ float random( float seed )
 }
 
 void fragment() {
-vec2 centered_uv = SCREEN_UV * 2.0 - 1.0;
+	vec2 centered_uv = SCREEN_UV * 2.0 - 1.0;
 	vec2 uv_offset = centered_uv.yx / curvature;
 	vec2 warped_uv = centered_uv + (centered_uv * uv_offset * uv_offset);
 	vec2 sample_uv = (warped_uv + 1.0) / 2.0;
-
-	vec3 cutoff = vec3(step(abs(warped_uv.x), 1.0) * step(abs(warped_uv.y), 1.0));
-	vec3 scanlines = vec3(sin(2.0 * warped_uv.y * 135.0 - (TIME * 10.0)) * 0.05 + 1.0);
-	vec3 vignette = vec3(length(pow(abs(centered_uv), vec2(4.0)) / 3.0));
+	
+	float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+	vec2 half_size = vec2(aspect, 1.0);
+	vec2 q = abs(warped_uv) * vec2(aspect, 1.0) - half_size + corner_radius;
+	float sdf = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - corner_radius;
+	
+	float cutoff = step(sdf, 0.0);
+	
+	float width = max(1.0 - vignette_start, 0.001);
+	float t = clamp(1.0 + sdf / width, 0.0, 1.0);
+	float vignette = smoothstep(0.0, 1.0, clamp(t * vignette_strength, 0.0, 1.0));
+	
+	float scanlines = sin(2.0 * warped_uv.y * 135.0 - (TIME * 10.0)) * 0.05 + 1.0;
 
 	vec3 screen_color;
 
@@ -53,8 +65,7 @@ vec2 centered_uv = SCREEN_UV * 2.0 - 1.0;
 		screen_color = texture(SCREEN_TEXTURE, sample_uv).rgb;
 	}
 
-	screen_color *= cutoff * scanlines;
-	screen_color -= vignette * vignette_multiplier;
+	screen_color *= cutoff * scanlines * (1.0 - vignette);
 
 	COLOR = vec4(screen_color, 1.0);
 }

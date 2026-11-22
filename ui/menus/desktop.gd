@@ -9,12 +9,29 @@ signal app_pressed(name: String)
 @onready var browser_app_pop_up_window: AppPopUpWindow = %BrowserAppPopUpWindow
 @onready var settings_app_pop_up_window: AppPopUpWindow = %SettingsAppPopUpWindow
 @onready var sticky_note_app_pop_up_window: StickyKeyAppPopUpWindow = %StickyNoteAppPopUpWindow
+@onready var files_app_pop_up_window: AppPopUpWindow = %FilesAppPopUpWindow
+
+@onready var inf_hack_button: IconFakeButton = %InfHackButton
+@onready var files_button: IconFakeButton = $FilesButton
 
 var tween: Tween
 
 func _ready() -> void:
 	_connect_apps()
 	_connect_input_row()
+	
+	sticky_note_app_pop_up_window.activate.connect(on_sticky_note_activate)
+	inf_hack_button.deactivate()
+	files_button.deactivate()
+	files_button.lock()
+
+func on_sticky_note_activate(task: StickyKeyAppPopUpWindow.TASKS) -> void:
+	match task:
+		StickyKeyAppPopUpWindow.TASKS.InfHack:
+			inf_hack_button.activate(2.5)
+			files_button.activate(3.5)
+		StickyKeyAppPopUpWindow.TASKS.Files:
+			files_button.unlock()
 
 func _connect_apps() -> void:
 	for child in get_children():

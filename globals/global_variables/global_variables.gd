@@ -20,6 +20,7 @@ var minigames_played : int = 0
 var hacking_rows_completed : int = 0
 
 var game_won: bool = false
+var admin_game_won: bool = false
 
 func _ready() -> void:
 	minigames = minigames_dict.keys()

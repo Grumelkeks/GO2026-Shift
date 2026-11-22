@@ -6,13 +6,22 @@
 [ext_resource type="PackedScene" uid="uid://k7kektvik2oi" path="res://ui/menus/app_pop_ups/txt_app_pop_up_window.tscn" id="4_fjjps"]
 [ext_resource type="Resource" uid="uid://coefpjg7rtujv" path="res://aseprite/desktop/Apps/resources/TerminalAppResource.tres" id="4_mcvdu"]
 [ext_resource type="Resource" uid="uid://cfteji4kssvv3" path="res://aseprite/desktop/Apps/resources/TextAppResource.tres" id="5_b57ky"]
+[ext_resource type="Resource" uid="uid://cs7lfg6ect83p" path="res://aseprite/desktop/Apps/resources/InfHackAppResource.tres" id="5_s0oqh"]
 [ext_resource type="Resource" uid="uid://bylokl242bl05" path="res://aseprite/desktop/Apps/resources/VideoAppResource.tres" id="6_68nvl"]
 [ext_resource type="Resource" uid="uid://fuypyyu8l1rn" path="res://aseprite/desktop/Apps/resources/BrowserResource.tres" id="6_b57ky"]
 [ext_resource type="PackedScene" uid="uid://cyhq6idxhi2n4" path="res://ui/menus/input_row/input_row.tscn" id="9_1yjlq"]
+[ext_resource type="Resource" uid="uid://b6ovhene2fe4g" path="res://aseprite/desktop/Apps/resources/FilesAppResource.tres" id="9_yop7b"]
+[ext_resource type="Shader" uid="uid://c550kwf4bakcm" path="res://shaders/lock.gdshader" id="10_riu5i"]
+[ext_resource type="Texture2D" uid="uid://u4iumwyl5o3k" path="res://aseprite/desktop/Apps/Folder.png" id="11_1v8jq"]
 [ext_resource type="PackedScene" uid="uid://y2ok3pr2b2vy" path="res://ui/menus/app_pop_ups/Credits/credits_app_pop_up_window.tscn" id="11_ou0wv"]
 [ext_resource type="PackedScene" uid="uid://cvgngrlpcfl3s" path="res://ui/menus/app_pop_ups/Browser/browser_app_pop_up_window.tscn" id="12_qx76k"]
 [ext_resource type="PackedScene" uid="uid://dldkbmxwfttbw" path="res://ui/menus/app_pop_ups/Settings/settings_app_pop_up_window.tscn" id="13_bys05"]
 [ext_resource type="PackedScene" uid="uid://8boplpkhykvc" path="res://ui/menus/app_pop_ups/StickyNote/sticky_note_app_pop_up_window.tscn" id="15_8k7yh"]
+[ext_resource type="PackedScene" uid="uid://wdjl811hik6j" path="res://ui/menus/app_pop_ups/Files/files_app_pop_up_window.tscn" id="18_1v8jq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yop7b"]
+shader = ExtResource("10_riu5i")
+shader_parameter/amount = 0.0
 
 [node name="Desktop" type="Control" unique_id=1561933315]
 layout_mode = 3
@@ -32,28 +41,48 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -48.0
+offset_right = 32.0
+offset_bottom = 48.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_bxx8l")
 
 [node name="SettingsButton" parent="." unique_id=784361352 instance=ExtResource("1_wtyei")]
-position = Vector2(96, 96)
+position = Vector2(128, 96)
 
 [node name="TerminalButton" parent="." unique_id=1486817964 instance=ExtResource("1_wtyei")]
-position = Vector2(96, 192)
+position = Vector2(128, 192)
 app_resource = ExtResource("4_mcvdu")
 
+[node name="InfHackButton" parent="." unique_id=2035111005 instance=ExtResource("1_wtyei")]
+unique_name_in_owner = true
+position = Vector2(224, 192)
+app_resource = ExtResource("5_s0oqh")
+
 [node name="TextButton" parent="." unique_id=186336228 instance=ExtResource("1_wtyei")]
-position = Vector2(96, 288)
+position = Vector2(128, 288)
 app_resource = ExtResource("5_b57ky")
 
 [node name="VideoButton" parent="." unique_id=1196907233 instance=ExtResource("1_wtyei")]
-position = Vector2(96, 384)
+position = Vector2(128, 384)
 app_resource = ExtResource("6_68nvl")
 
 [node name="Browser" parent="." unique_id=1260860824 instance=ExtResource("1_wtyei")]
-position = Vector2(192, 96)
+position = Vector2(224, 96)
 app_resource = ExtResource("6_b57ky")
+
+[node name="FilesButton" parent="." unique_id=953151814 instance=ExtResource("1_wtyei")]
+position = Vector2(512, 96)
+app_resource = ExtResource("9_yop7b")
+
+[node name="AppTexture" parent="FilesButton" index="2" unique_id=215574995]
+material = SubResource("ShaderMaterial_yop7b")
+texture = ExtResource("11_1v8jq")
+
+[node name="Label" parent="FilesButton" index="4" unique_id=1085626017]
+text = "Einstein Files"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1732887486]
 layout_mode = 1
@@ -62,9 +91,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 96
+theme_override_constants/margin_left = 128
 theme_override_constants/margin_right = 588
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_bottom = 32
 
 [node name="InputRow" parent="MarginContainer" unique_id=1699342620 instance=ExtResource("9_1yjlq")]
 unique_name_in_owner = true
@@ -114,9 +143,15 @@ mouse_filter = 0
 [node name="StickyNoteAppPopUpWindow" parent="AppPopUpContainer" unique_id=1329683107 instance=ExtResource("15_8k7yh")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 326.0
-offset_top = 41.0
-offset_right = 326.0
-offset_bottom = 41.0
+offset_left = 315.0
+offset_top = -57.0
+offset_right = 315.0
+offset_bottom = -57.0
 
+[node name="FilesAppPopUpWindow" parent="AppPopUpContainer" unique_id=383067348 instance=ExtResource("18_1v8jq")]
+unique_name_in_owner = true
+layout_mode = 1
+scale = Vector2(1e-05, 1)
+
+[editable path="FilesButton"]
 [editable path="MarginContainer/InputRow"]

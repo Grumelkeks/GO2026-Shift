@@ -16,3 +16,9 @@ func _input(event: InputEvent) -> void:
 
 func change_sensitivity(new_sens: float) -> void:
 	fake_cursor.sensitivity = remap(new_sens, 0.0, 1.0, 0.1, 8.0)
+
+func enable_cursor_big_shape() -> void:
+	fake_cursor.enable_big_shape()
+
+func disable_cursor_big_shape() -> void:
+	fake_cursor.disable_big_shape()

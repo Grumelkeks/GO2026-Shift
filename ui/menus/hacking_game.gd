@@ -1,8 +1,15 @@
 class_name HackingGame extends Control
 
+enum MODES{
+	Normal,
+	Admin,
+}
+
 signal sticky_key_activate()
 signal sticky_key_progress_changed(progress: float)
 signal game_done(won : bool)
+
+const TIME_PER_ROW: float = 0.4
 
 @onready var margin_container: MarginContainer = $MarginContainer
 @onready var game_loop_container: GameLoopContainer = %GameLoopContainer
@@ -13,8 +20,18 @@ signal game_done(won : bool)
 
 @onready var sticky_key_manager: StickyKeyManager = %StickyKeyManager
 
-
 var first_time = true
+
+var mode_rows: Dictionary[MODES, int] = {
+	MODES.Normal: 50,
+	MODES.Admin: 999,
+}
+
+var current_mode: MODES = MODES.Normal:
+	set(new_mode):
+		current_mode = new_mode
+		game_loop_container.row_count = mode_rows[current_mode]
+		
 
 var timer: Timer = Timer.new()
 var tween: Tween
@@ -41,6 +58,9 @@ func on_sticky_key_manager_progress_changed(progress: float) -> void:
 	if game_loop_container.game_active:
 		sticky_key_progress_changed.emit(progress)
 
+func set_mode(mode: MODES = MODES.Normal) -> void:
+	current_mode = mode
+
 func activate() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	self.scale = Vector2(0.0, 0.0)
@@ -61,7 +81,7 @@ func _startup_animation():
 	timing_bar.deactivate(0.0)
 	SoundManager.play_info(0.05)
 	SoundManager.play_loading()
-	_open(0.2)
+	_open(0.4)
 	terminal_bg.toggle_visibility_endgame(false)
 	terminal_bg.start_loading()
 	await get_tree().create_timer(1.0).timeout
@@ -82,9 +102,11 @@ func deactivate() -> void:
 	visible = false
 
 func start_game_timer() -> void:
+	var time = mode_rows[current_mode] * TIME_PER_ROW
+	
 	timing_bar.value = 100.0
 	_reset_tween()
-	tween.tween_property(timing_bar, "value", 0.0, 20)
+	tween.tween_property(timing_bar, "value", 0.0, time)
 	await  tween.finished
 	game_lost()
 

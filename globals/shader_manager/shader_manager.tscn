@@ -10,6 +10,10 @@ shader_parameter/shake_fps = 15.0
 shader_parameter/shake_power = 0.03
 shader_parameter/shake_block_size = 30.5
 shader_parameter/shake_color_rate = 0.01
+shader_parameter/curvature = 2.5
+shader_parameter/vignette_start = 0.7999999821184
+shader_parameter/vignette_strength = 1.0000000149012
+shader_parameter/corner_radius = 0.1999999955296
 
 [node name="ShaderManager" type="CanvasLayer" unique_id=1046883842]
 script = ExtResource("1_3yl5s")

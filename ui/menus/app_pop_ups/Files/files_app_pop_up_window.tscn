@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://wdjl811hik6j"]
+
+[ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_ctxhx"]
+
+[node name="FilesAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_ctxhx")]

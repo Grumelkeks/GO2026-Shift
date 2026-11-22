@@ -5,6 +5,7 @@ extends Minigame
 
 func _ready() -> void:
 	super()
+	MouseManager.enable_cursor_big_shape()
 	no_button.pressed.connect(func(): _won())
 	init_maze()
 
@@ -42,3 +43,11 @@ func _input(event: InputEvent) -> void:
 func _set_difficulty(number : int) -> void:
 	printerr("Maze PopUp not yet resizing with maze size!")
 	maze_tile_map_layer.set_difficulty(number)
+
+func _won() -> void:
+	MouseManager.disable_cursor_big_shape()
+	super()
+
+func _lost() -> void:
+	MouseManager.disable_cursor_big_shape()
+	super()

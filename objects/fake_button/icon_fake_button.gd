@@ -19,6 +19,8 @@ enum STATE {
 var state = STATE.Idle
 var time_hovered = 0
 
+var locked: bool = false
+
 func _ready() -> void:
 	super()
 	_set_app_config()
@@ -36,6 +38,43 @@ func _process(delta: float) -> void:
 			_stop_animation(delta)
 		STATE.Hovered:
 			_animate(delta)
+
+func activate(delay: float = 2.5) -> void:
+	var tween: Tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self, "scale", Vector2(2.0, 2.0), 0.5).set_delay(delay)
+	await tween.finished
+	if not locked:
+		monitoring = true
+
+func deactivate() -> void:
+	monitoring = false
+	var tween: Tween = create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_CUBIC)
+	tween.tween_property(self, "scale", Vector2(0.0, 0.0), 0.5)
+	await tween.finished
+
+func lock() -> void:
+	locked = true
+	monitoring = false
+	if app_texture.material:
+		var tween := create_tween()
+		tween.tween_method(
+			func(value: float): app_texture.material.set_shader_parameter("amount", value),
+			0.0,
+			1.0,
+			0.5
+		)
+
+func unlock() -> void:
+	locked = false
+	if app_texture.material:
+		var tween := create_tween()
+		tween.tween_method(
+			func(value: float): app_texture.material.set_shader_parameter("amount", value),
+			1.0,
+			0.0,
+			0.5
+		).set_delay(2.5)
+	monitoring = true
 
 func _stop_animation(_delta) -> void:
 	_toggle_color_rect(false)

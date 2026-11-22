@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AppResource" format=3 uid="uid://b6ovhene2fe4g"]
+
+[ext_resource type="Script" uid="uid://dt1ygri6qcnat" path="res://aseprite/desktop/Apps/resources/app_resource.gd" id="1_8c02h"]
+[ext_resource type="Texture2D" uid="uid://u4iumwyl5o3k" path="res://aseprite/desktop/Apps/Folder.png" id="2_k3qr4"]
+
+[resource]
+script = ExtResource("1_8c02h")
+app_name = "Einstein Files"
+texture = ExtResource("2_k3qr4")
+animation_time = 0.3
+metadata/_custom_type_script = "uid://dt1ygri6qcnat"
