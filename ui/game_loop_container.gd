@@ -6,8 +6,6 @@ signal done(won: bool)
 @export var row_count: int = 49
 @export var lock_duration: float = 1.0
 
-@onready var error_rect: ColorRect = %ErrorRect
-
 var bit_map : Array[bool] = []
 var hacking_array : Array[HackingRow] = []
 var current_hack_pointer : int = 0
@@ -57,7 +55,7 @@ func _build_hacking_rows(wait_time : float = 0.0, _at_a_time : int = 1, increase
 	for i in range(bit_map.size()):
 		# For animating, so not all appear at the same time
 		if count >= at_a_time:
-			SoundManager.beep_player.play()
+			SoundManager.play_beep()
 			at_a_time += increase_over_time
 			clamp(at_a_time, 1, increase_cap)
 			count = 0
@@ -88,15 +86,15 @@ func on_pointer_done() -> void:
 	_process_input(HackingRow.SIDE.None)
 
 func _wrong_side() -> void:
-	SoundManager.error_player.play()
+	SoundManager.play_error()
 	lock_game(lock_duration)
 
 func lock_game(duration: float) -> void:
 	game_active = false
 	process_mode = PROCESS_MODE_DISABLED
-	error_rect.material.set_shader_parameter("active", true)
+	ShaderManager.activate_error()
 	await get_tree().create_timer(duration).timeout
-	error_rect.material.set_shader_parameter("active", false)
+	ShaderManager.deactivate_error()
 	process_mode = PROCESS_MODE_INHERIT
 	game_active = true
 
@@ -109,7 +107,7 @@ func _win():
 	done.emit(true)
 
 func _next(_side : HackingRow.SIDE):
-	SoundManager.beep_player.play()
+	SoundManager.play_beep()
 	current_hack_pointer -= 1
 	# pop the last 
 	var current_row = hacking_array.pop_back()

@@ -22,6 +22,8 @@
 [ext_resource type="AudioStream" uid="uid://6nugusru4bv3" path="res://sounds/beeps/beep3.wav" id="17_nhl2j"]
 [ext_resource type="AudioStream" uid="uid://4onmlfsh38ew" path="res://sounds/beeps/beep4.wav" id="18_7it2u"]
 [ext_resource type="AudioStream" uid="uid://bihk1f2b4irba" path="res://sounds/beeps/beep5.wav" id="19_03lfp"]
+[ext_resource type="AudioStream" uid="uid://bc72he4f85wmn" path="res://sounds/computer_startup.mp3" id="23_7it2u"]
+[ext_resource type="AudioStream" uid="uid://csy8d04dpb665" path="res://sounds/turn_on.mp3" id="24_03lfp"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_servx"]
 random_pitch = 1.0594631
@@ -120,3 +122,11 @@ unique_name_in_owner = true
 stream = ExtResource("16_m0av4")
 volume_db = -16.0
 bus = &"SoundEffects"
+
+[node name="StartupPlayer" type="AudioStreamPlayer" parent="Ambient" unique_id=862663530]
+unique_name_in_owner = true
+stream = ExtResource("23_7it2u")
+
+[node name="TurnOnPlayer" type="AudioStreamPlayer" parent="Ambient" unique_id=76965369]
+unique_name_in_owner = true
+stream = ExtResource("24_03lfp")

@@ -4,7 +4,7 @@ render_mode unshaded, skip_vertex_transform;
 global uniform float curvature;
 global uniform float vignette_multiplier;
 
-uniform sampler2D screen_texture: hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D screen_texture: hint_screen_texture, filter_nearest, repeat_disable;
 
 void fragment() {
 	vec2 centered_uv = SCREEN_UV * 2.0 - 1.0;
@@ -17,7 +17,7 @@ void fragment() {
 	
 	vec3 vignette = vec3(length(pow(abs(centered_uv), vec2(4.0)) / 3.0));
 	
-	vec3 screen_color = textureLod(screen_texture,(warped_uv + 1.0) / 2.0, 0.2).rgb * cutoff * scanlines;
+	vec3 screen_color = texture(screen_texture,(warped_uv + 1.0) / 2.0).rgb * cutoff * scanlines;
 	screen_color -= vignette * vignette_multiplier;
 	
 	COLOR = vec4(screen_color, 1.0);

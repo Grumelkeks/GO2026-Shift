@@ -56,7 +56,7 @@ func _shuffle():
 		await _switch_cups(cups.front(), cups.back())
 
 func _switch_cups(cup_1 : FakeButton, cup_2 : FakeButton):
-	SoundManager.whoosh_player.play()
+	SoundManager.play_whoosh()
 	var average_position = (cup_1.position + cup_2.position) / 2
 	var target_1 = cup_2.position
 	var sub_target_1 = average_position + Vector2(0, 32)

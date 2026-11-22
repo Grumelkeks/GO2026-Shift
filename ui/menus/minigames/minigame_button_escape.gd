@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func on_fake_mouse_detection_area_entered() -> void:
 	if current_button_escapes < button_escapes:
-		SoundManager.whoosh_player.play()
+		SoundManager.play_whoosh()
 		current_button_escapes += 1
 		var target_pos : Vector2 = Vector2.ZERO
 		while not bounds.has_point(target_pos):

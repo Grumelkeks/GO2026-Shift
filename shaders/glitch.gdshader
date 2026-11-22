@@ -15,7 +15,7 @@ uniform float shake_block_size = 30.5;
 // 色の分離率
 uniform float shake_color_rate : hint_range( 0.0, 1.0 ) = 0.01;
 
-uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_nearest, repeat_disable;
 
 float random( float seed )
 {

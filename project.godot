@@ -21,12 +21,14 @@ SoundManager="*uid://dp34vw18spk8"
 MouseManager="*uid://bd7kb78whgg11"
 GlobalVariables="*uid://c8iqvbvbv65dn"
 MusicManager="*uid://cdljwc06gb73t"
+ShaderManager="*uid://bbqhq5l5qlptr"
 
 [display]
 
 window/size/viewport_width=960
 window/size/viewport_height=540
 window/stretch/mode="canvas_items"
+window/vsync/vsync_mode=0
 
 [file_customization]
 

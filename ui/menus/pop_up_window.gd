@@ -18,7 +18,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 func open(_data: String = "", duration: float = 0.4) -> void:
-	SoundManager.pop_up_player.play()
+	SoundManager.play_pop_up()
 	status_changed.emit(STATUS.OPENING)
 	_reset_tween()
 	tween.tween_property(self, "scale", Vector2(1.0, 1.0), duration)

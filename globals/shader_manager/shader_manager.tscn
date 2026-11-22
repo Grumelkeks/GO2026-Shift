@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bbqhq5l5qlptr"]
+
+[ext_resource type="Script" uid="uid://co66krn553qum" path="res://globals/shader_manager/shader_manager.gd" id="1_3yl5s"]
+[ext_resource type="Shader" uid="uid://6ulfy3mic1aw" path="res://shaders/crt_error.gdshader" id="2_3yl5s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3yl5s"]
+shader = ExtResource("2_3yl5s")
+shader_parameter/active = false
+shader_parameter/shake_fps = 15.0
+shader_parameter/shake_power = 0.03
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.01
+
+[node name="ShaderManager" type="CanvasLayer" unique_id=1046883842]
+script = ExtResource("1_3yl5s")
+
+[node name="CRTErrorShader" type="ColorRect" parent="." unique_id=612579395]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_3yl5s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

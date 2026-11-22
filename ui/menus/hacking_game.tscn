@@ -9,15 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://dnmkmck8s7it3" path="res://ui/menus/onboarding/tutorial_pop_up.tscn" id="5_lpkai"]
 [ext_resource type="Script" uid="uid://cuur7kuwqwwlh" path="res://objects/timing_bar/timing_bar.gd" id="5_u433f"]
 [ext_resource type="Script" uid="uid://db557jn5dhtk8" path="res://objects/sticky_key_manager/sticky_key_manager.gd" id="6_8tikd"]
-[ext_resource type="Shader" uid="uid://dcdauu44w4kx3" path="res://shaders/glitch.gdshader" id="7_jv31s"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1vivr"]
-shader = ExtResource("7_jv31s")
-shader_parameter/active = false
-shader_parameter/shake_fps = 12.00000056674012
-shader_parameter/shake_power = 0.03
-shader_parameter/shake_block_size = 30.5
-shader_parameter/shake_color_rate = 0.01
 
 [node name="HackingGame" type="Control" unique_id=421851117]
 layout_mode = 3
@@ -97,17 +88,5 @@ layout_mode = 1
 unique_name_in_owner = true
 script = ExtResource("6_8tikd")
 metadata/_custom_type_script = "uid://db557jn5dhtk8"
-
-[node name="ErrorRect" type="ColorRect" parent="." unique_id=962141290]
-unique_name_in_owner = true
-material = SubResource("ShaderMaterial_1vivr")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 3
-mouse_filter = 2
 
 [connection signal="done" from="MarginContainer/ScrollContainerGameLoop/GameLoopContainer" to="." method="_on_game_loop_container_done"]

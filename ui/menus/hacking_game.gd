@@ -10,7 +10,6 @@ signal game_done(won : bool)
 @onready var tutorial_pop_up: PopUpWindow = $TutorialPopUp
 @onready var terminal_bg: TerminalBG = $TerminalBG
 @onready var timing_bar: TimingBar = %TimingBar
-@onready var error_rect: ColorRect = %ErrorRect
 
 @onready var sticky_key_manager: StickyKeyManager = %StickyKeyManager
 
@@ -60,8 +59,8 @@ func _open(duration: float = 0.4) -> void:
 
 func _startup_animation():
 	timing_bar.deactivate(0.0)
-	SoundManager.info_player.play(0.05)
-	SoundManager.loading_player.play()
+	SoundManager.play_info(0.05)
+	SoundManager.play_loading()
 	_open(0.2)
 	terminal_bg.toggle_visibility_endgame(false)
 	terminal_bg.start_loading()
@@ -76,7 +75,7 @@ func _startup_animation():
 		await tutorial_pop_up.tutorial_finished
 		first_time = false
 	timing_bar.activate()
-	SoundManager.loading_player.stop()
+	SoundManager.stop_loading()
 
 func deactivate() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -104,17 +103,17 @@ func _on_game_loop_container_done(won: bool) -> void:
 	tween.stop()
 	game_loop_container.disable()
 	
-	error_rect.material.set_shader_parameter("active", true)
+	ShaderManager.activate_error()
 	await get_tree().create_timer(0.3).timeout
-	error_rect.material.set_shader_parameter("active", false)
+	ShaderManager.deactivate_error()
 	await get_tree().create_timer(0.1).timeout
-	error_rect.material.set_shader_parameter("active", true)
+	ShaderManager.activate_error()
 	await get_tree().create_timer(0.4).timeout
-	error_rect.material.set_shader_parameter("active", false)
+	ShaderManager.deactivate_error()
 	await get_tree().create_timer(0.2).timeout
-	error_rect.material.set_shader_parameter("active", true)
+	ShaderManager.activate_error()
 	await get_tree().create_timer(0.4).timeout
-	error_rect.material.set_shader_parameter("active", false)
+	ShaderManager.deactivate_error()
 	await get_tree().create_timer(0.1).timeout
 	
 	timing_bar.deactivate()
