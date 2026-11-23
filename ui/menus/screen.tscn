@@ -2,13 +2,11 @@
 
 [ext_resource type="Script" uid="uid://6lnbbm5ocaov" path="res://ui/menus/screen.gd" id="1_3jm7v"]
 [ext_resource type="Script" uid="uid://dlqvctuly3cnt" path="res://objects/effect_camera_2d/effect_camera_2d.gd" id="2_ihwwh"]
-[ext_resource type="PackedScene" uid="uid://bmkw38wkrsaxk" path="res://ui/menus/terminal.tscn" id="4_1qwq6"]
 [ext_resource type="PackedScene" uid="uid://befk2jt5e0ep7" path="res://ui/menus/desktop.tscn" id="4_ihwwh"]
 [ext_resource type="PackedScene" uid="uid://deisl02i8lkm1" path="res://ui/menus/hacking_game.tscn" id="6_ihwwh"]
 [ext_resource type="PackedScene" uid="uid://bcak5mp18dghp" path="res://ui/menus/minigame_pop_up.tscn" id="9_4crq8"]
 [ext_resource type="Script" uid="uid://cm163k627b2m3" path="res://objects/fake_cursor_spawn_marker/fake_cursor_spawn_marker.gd" id="9_pqmom"]
 [ext_resource type="PackedScene" uid="uid://ogt2434b57le" path="res://ui/menus/onboarding/startup.tscn" id="10_ihwwh"]
-[ext_resource type="Script" uid="uid://bq11urg5pef3b" path="res://debug/label.gd" id="11_1m65g"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l0bqs"]
 
@@ -33,23 +31,6 @@ unique_name_in_owner = true
 layout_mode = 1
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=76263635]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 80
-theme_override_constants/margin_top = 80
-theme_override_constants/margin_right = 80
-theme_override_constants/margin_bottom = 104
-
-[node name="Terminal" parent="MarginContainer" unique_id=1571755649 instance=ExtResource("4_1qwq6")]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-
 [node name="HackingGame" parent="." unique_id=1575567665 instance=ExtResource("6_ihwwh")]
 unique_name_in_owner = true
 visible = false
@@ -57,7 +38,7 @@ layout_mode = 1
 
 [node name="FakeCursorSpawnMarker" type="Marker2D" parent="." unique_id=1852843480]
 unique_name_in_owner = true
-position = Vector2(736, 270)
+position = Vector2(480, 270)
 script = ExtResource("9_pqmom")
 metadata/_custom_type_script = "uid://cm163k627b2m3"
 
@@ -91,18 +72,3 @@ scale = Vector2(1e-05, 1e-05)
 [node name="Startup" parent="." unique_id=99019049 instance=ExtResource("10_ihwwh")]
 layout_mode = 1
 mouse_filter = 2
-
-[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=150948802]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 32
-
-[node name="Label" type="Label" parent="MarginContainer2" unique_id=860048490]
-layout_mode = 2
-size_flags_vertical = 1
-script = ExtResource("11_1m65g")

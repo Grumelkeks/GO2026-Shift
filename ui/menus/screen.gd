@@ -2,8 +2,7 @@ class_name Screen extends Control
 
 enum STATES { #State? This? State? Hit the road dude that ain't no state property, this is priiiivate propertyyyy.
 	Desktop = 0,
-	Terminal = 1,
-	Game = 2,
+	Game = 1,
 }
 
 @export var LOST_TEXT = "
@@ -14,7 +13,6 @@ STATE! THIS! STATE! Hit the road dude.
 STATE! THIS! STATE! Yes this is state property.
 "
 
-@onready var terminal: Terminal = %Terminal
 @onready var hacking_game: HackingGame = %HackingGame
 @onready var minigame_pop_up: MinigamePopUp = %MinigamePopUp
 @onready var effect_camera_2d: EffectCamera2D = %EffectCamera2D
@@ -32,9 +30,6 @@ var state : STATES = STATES.Desktop:
 				deactivate_all()
 				activate_container(desktop)
 				MusicManager.switch_music(MusicManager.CLIPS.Desktop)
-			STATES.Terminal:
-				deactivate_all()
-				activate_container(terminal)
 			STATES.Game:
 				deactivate_all()
 				activate_container(hacking_game)
@@ -48,8 +43,6 @@ var minigame_pop_up_open: bool = false:
 			match state:
 				STATES.Desktop:
 					desktop.process_mode = Node.PROCESS_MODE_DISABLED
-				STATES.Terminal:
-					terminal.process_mode = Node.PROCESS_MODE_DISABLED
 				STATES.Game:
 					hacking_game.process_mode = Node.PROCESS_MODE_DISABLED
 			activate_container(minigame_pop_up)
@@ -59,8 +52,6 @@ var minigame_pop_up_open: bool = false:
 				STATES.Desktop:
 					desktop.process_mode = Node.PROCESS_MODE_INHERIT
 					MusicManager.switch_music(MusicManager.CLIPS.Desktop)
-				STATES.Terminal:
-					terminal.process_mode = Node.PROCESS_MODE_INHERIT
 				STATES.Game:
 					hacking_game.process_mode = Node.PROCESS_MODE_INHERIT
 					MusicManager.switch_music(MusicManager.CLIPS.Game)
@@ -70,7 +61,6 @@ func _ready() -> void:
 	desktop.app_pressed.connect(on_desktop_app_pressed)
 	
 	connect_hacking_game()
-	connect_terminal()
 	hacking_game.game_done.connect(on_game_done)
 	connect_minigame_pop_up()
 	
@@ -120,10 +110,6 @@ func connect_hacking_game() -> void:
 	hacking_game.sticky_key_activate.connect(on_switch_to_minigame)
 	hacking_game.sticky_key_progress_changed.connect(func(progress: float): effect_camera_2d.camera_shake(progress * progress * 4.0, 0.05))
 
-func connect_terminal() -> void:
-	terminal.switch_to_game.connect(on_terminal_switch_to_game)
-	terminal.switch_to_minigame.connect(on_switch_to_minigame)
-
 func connect_minigame_pop_up() -> void:
 	minigame_pop_up.done.connect(on_minigame_done)
 	minigame_pop_up.status_changed.connect(on_minigame_pop_up_status_changed)
@@ -135,7 +121,6 @@ func deactivate_container(container: Node) -> void:
 	container.deactivate()
 
 func deactivate_all() -> void:
-	deactivate_container(terminal)
 	deactivate_container(hacking_game)
 	deactivate_container(desktop)
 

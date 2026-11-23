@@ -34,5 +34,6 @@ metadata/_custom_type_script = "uid://lrs3yponsp07"
 
 [node name="InputRow" parent="HistoryOutputContainer" unique_id=1699342620 instance=ExtResource("4_l1067")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 start_prompt = "C:\\\\User\\\\Admin> "
