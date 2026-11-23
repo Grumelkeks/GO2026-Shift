@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dpkfoh2ri3iv5"]
+
+[ext_resource type="Script" uid="uid://b5rmpsi7l30yv" path="res://objects/live_h_box_container/lives/live.gd" id="1_iklgc"]
+[ext_resource type="Shader" uid="uid://c550kwf4bakcm" path="res://shaders/lock.gdshader" id="1_pyeu6"]
+[ext_resource type="Texture2D" uid="uid://b6687c2frg41a" path="res://aseprite/Lives.png" id="2_pyeu6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u433f"]
+resource_local_to_scene = true
+shader = ExtResource("1_pyeu6")
+shader_parameter/amount = 1.0
+
+[node name="Live" type="TextureRect" unique_id=1239432581]
+material = SubResource("ShaderMaterial_u433f")
+custom_minimum_size = Vector2(64, 64)
+scale = Vector2(2, 2)
+texture = ExtResource("2_pyeu6")
+script = ExtResource("1_iklgc")
+metadata/_custom_type_script = "uid://b5rmpsi7l30yv"

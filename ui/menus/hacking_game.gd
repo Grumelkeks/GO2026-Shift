@@ -16,7 +16,9 @@ const TIME_PER_ROW: float = 0.4
 @onready var scroll_container_game_loop: ScrollContainerGameLoop = %ScrollContainerGameLoop
 @onready var tutorial_pop_up: PopUpWindow = $TutorialPopUp
 @onready var terminal_bg: TerminalBG = $TerminalBG
+
 @onready var timing_bar: TimingBar = %TimingBar
+@onready var live_v_box_container: LiveVBoxContainer = %LiveVBoxContainer
 
 @onready var sticky_key_manager: StickyKeyManager = %StickyKeyManager
 
@@ -39,6 +41,7 @@ var tween: Tween
 func _ready() -> void:
 	add_child(timer)
 	connect_sticky_key_manager()
+	live_v_box_container.healthy_lives_changed.connect(on_healthy_lives_changed)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("win"):
@@ -71,7 +74,12 @@ func activate() -> void:
 	
 	MusicManager.switch_music(MusicManager.CLIPS.Game)
 	game_loop_container.start_game()
-	start_game_timer()
+	match current_mode:
+		MODES.Normal:
+			start_game_timer()
+		MODES.Admin:
+			start_game_timer()
+			start_game_lives()
 
 func _open(duration: float = 0.4) -> void:
 	_reset_tween()
@@ -79,6 +87,7 @@ func _open(duration: float = 0.4) -> void:
 
 func _startup_animation():
 	timing_bar.deactivate(0.0)
+	live_v_box_container.deactivate(0.0)
 	SoundManager.play_info(0.05)
 	SoundManager.play_loading()
 	_open(0.4)
@@ -94,7 +103,6 @@ func _startup_animation():
 		tutorial_pop_up.open()
 		await tutorial_pop_up.tutorial_finished
 		first_time = false
-	timing_bar.activate()
 	SoundManager.stop_loading()
 
 func deactivate() -> void:
@@ -102,6 +110,7 @@ func deactivate() -> void:
 	visible = false
 
 func start_game_timer() -> void:
+	timing_bar.activate()
 	var time = mode_rows[current_mode] * TIME_PER_ROW
 	
 	timing_bar.value = 100.0
@@ -109,6 +118,15 @@ func start_game_timer() -> void:
 	tween.tween_property(timing_bar, "value", 0.0, time)
 	await  tween.finished
 	game_lost()
+
+func start_game_lives() -> void:
+	live_v_box_container.init()
+	live_v_box_container.activate()
+
+func on_healthy_lives_changed(healthy_lives: int) -> void:
+	if healthy_lives <= 0:
+		live_v_box_container.deactivate(2.0)
+		game_lost()
 
 func _reset_tween() -> void:
 	if tween:
@@ -119,6 +137,7 @@ func game_lost() -> void:
 	_on_game_loop_container_done(false)
 
 func minigame_failed() -> void:
+	live_v_box_container.damage_live()
 	game_loop_container.lock_game(1.0)
 
 func _on_game_loop_container_done(won: bool) -> void:

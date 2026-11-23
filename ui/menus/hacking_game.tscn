@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dnmkmck8s7it3" path="res://ui/menus/onboarding/tutorial_pop_up.tscn" id="5_lpkai"]
 [ext_resource type="Script" uid="uid://cuur7kuwqwwlh" path="res://objects/timing_bar/timing_bar.gd" id="5_u433f"]
 [ext_resource type="Script" uid="uid://db557jn5dhtk8" path="res://objects/sticky_key_manager/sticky_key_manager.gd" id="6_8tikd"]
+[ext_resource type="PackedScene" uid="uid://b8h6hqkhyu0lr" path="res://objects/live_h_box_container/live_h_box_container.tscn" id="6_u433f"]
 
 [node name="HackingGame" type="Control" unique_id=421851117]
 layout_mode = 3
@@ -56,6 +57,21 @@ stretch_margin_bottom = 8
 texture_over = ExtResource("3_fhvjq")
 texture_progress = ExtResource("4_u433f")
 script = ExtResource("5_u433f")
+
+[node name="MarginContainer3" type="MarginContainer" parent="." unique_id=1681112873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 96
+
+[node name="LiveVBoxContainer" parent="MarginContainer3" unique_id=407125755 instance=ExtResource("6_u433f")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1905132300]
 layout_mode = 1
