@@ -1,17 +1,25 @@
 extends Node2D
 
+signal active_changed(active: bool)
+
 @onready var fake_cursor: FakeCursor = %FakeCursor
 
-func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+var active: bool = false:
+	set(new_value):
+		active = new_value
+		active_changed.emit(active)
+		if active:
+			fake_cursor.enable()
+		else:
+			fake_cursor.disable()
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("esc"):
-		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		elif Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	if event.is_action_pressed("left_mouse"):
+	if event.is_action_pressed("esc") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		active = false
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event.is_action_pressed("left_mouse") and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+		print("Here")
+		active = true
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func change_sensitivity(new_sens: float) -> void:
