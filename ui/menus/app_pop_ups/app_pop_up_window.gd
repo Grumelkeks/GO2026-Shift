@@ -4,9 +4,9 @@ class_name AppPopUpWindow extends PopUpWindow
 
 var pressed_pos: Vector2 = Vector2.ZERO
 
-func _ready() -> void:	
+func _ready() -> void:
 	scale = Vector2(0.0, 0.0)
-	
+
 	top_bar_button.pressed.connect(_top_bar_pressed)
 	top_bar_button.released.connect(_top_bar_released)
 

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://du4wk85spjrdd"]
+
+[ext_resource type="PackedScene" uid="uid://dpi1qeiys1xdp" path="res://objects/clickable_label/clickable_label.tscn" id="1_cs4ro"]
+[ext_resource type="Script" uid="uid://ctdnuhf27g1o7" path="res://objects/clickable_label/clickable_link_label.gd" id="2_034uu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs4ro"]
+resource_local_to_scene = true
+
+[node name="ClickableLinkLabel" unique_id=1954034080 instance=ExtResource("1_cs4ro")]
+offset_right = 1.29
+theme_override_font_sizes/font_size = 24
+text = "Test"
+script = ExtResource("2_034uu")
+uri = ""
+
+[node name="CollisionShape2D" parent="FakeButton" parent_id_path=PackedInt32Array(784361352) index="1" unique_id=1588591601]
+shape = SubResource("RectangleShape2D_cs4ro")
+
+[node name="ColorRect" type="ColorRect" parent="." index="1" unique_id=1561387510]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 2.0
+color = Color(0, 0, 0, 1)

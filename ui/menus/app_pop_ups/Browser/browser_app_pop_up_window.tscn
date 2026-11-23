@@ -2,8 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_135c7"]
 [ext_resource type="Texture2D" uid="uid://c0oeygqh5al8m" path="res://aseprite/popups/BrowserPopUp.png" id="2_boslm"]
+[ext_resource type="Script" uid="uid://jle0gxuuliko" path="res://ui/menus/app_pop_ups/Browser/browser_app_pop_up_window.gd" id="2_g0xdd"]
+[ext_resource type="Texture2D" uid="uid://b5nupfsw8vp8n" path="res://aseprite/ItchPbGrumelkeks.png" id="3_vl1t2"]
+[ext_resource type="PackedScene" uid="uid://du4wk85spjrdd" path="res://objects/clickable_label/clickable_link_label.tscn" id="4_jmp2q"]
+[ext_resource type="Texture2D" uid="uid://bwfcgdlintur2" path="res://aseprite/ItchPbTobinotron.png" id="4_m55u4"]
+[ext_resource type="Texture2D" uid="uid://dowjiibpllgsc" path="res://aseprite/ToF.png" id="7_yrg6v"]
+[ext_resource type="Texture2D" uid="uid://dbqyfc64phqaf" path="res://aseprite/TidalTown.png" id="8_1s7nw"]
+[ext_resource type="Texture2D" uid="uid://x3snait6i4r8" path="res://aseprite/CopterCap.png" id="9_ujuuq"]
 
 [node name="BrowserAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_135c7")]
+script = ExtResource("2_g0xdd")
 
 [node name="NinePatchRect" parent="MarginContainer" parent_id_path=PackedInt32Array(725174578) index="0" unique_id=1439256622]
 texture = ExtResource("2_boslm")
@@ -12,6 +20,144 @@ patch_margin_left = 93
 patch_margin_top = 64
 patch_margin_right = 32
 patch_margin_bottom = 64
+
+[node name="DataContainer" parent="MarginContainer/NinePatchRect" index="0" unique_id=749297957]
+theme_override_constants/margin_top = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer" index="0" unique_id=853965975]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label2" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="0" unique_id=1693001687]
+layout_mode = 2
+theme_type_variation = &"TodoLabel"
+theme_override_font_sizes/font_size = 40
+text = "Game made by:"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="1" unique_id=453458995]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="VBoxContainerGrumelkeks" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer" index="0" unique_id=255889460]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer/VBoxContainerGrumelkeks" index="0" unique_id=1547004995]
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_vl1t2")
+
+[node name="ClickableLinkLabel" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer/VBoxContainerGrumelkeks" index="1" unique_id=1954034080 instance=ExtResource("4_jmp2q")]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_visual_only = true
+theme_type_variation = &"TodoLabel"
+text = "Itch: Grumelkeks"
+horizontal_alignment = 1
+uri = "https://grumelkeks.itch.io"
+
+[node name="VBoxContainerTobinotron" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer" index="1" unique_id=894063546]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer/VBoxContainerTobinotron" index="0" unique_id=1688884414]
+custom_maximum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("4_m55u4")
+
+[node name="ClickableLinkLabel2" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer/VBoxContainerTobinotron" index="1" unique_id=162518031 instance=ExtResource("4_jmp2q")]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_visual_only = true
+theme_type_variation = &"TodoLabel"
+text = "Itch: Tobinotron"
+horizontal_alignment = 1
+uri = "https://tobinotron.itch.io"
+
+[node name="Label" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="2" unique_id=934468986]
+layout_mode = 2
+theme_type_variation = &"TodoLabel"
+theme_override_font_sizes/font_size = 40
+text = "Check out some more of our games:"
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="3" unique_id=1702629448]
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="VBoxContainerGrumelkeks" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer2" index="0" unique_id=1448586547]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer2/VBoxContainerGrumelkeks" index="0" unique_id=1490674987]
+custom_maximum_size = Vector2(100, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("7_yrg6v")
+
+[node name="ClickableLinkLabel" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer2/VBoxContainerGrumelkeks" index="1" unique_id=1148809628 instance=ExtResource("4_jmp2q")]
+layout_mode = 2
+offset_transform_visual_only = true
+theme_type_variation = &"TodoLabel"
+text = "Trail Of Secrets"
+horizontal_alignment = 1
+uri = "https://grumelkeks.itch.io/trail-of-secrets"
+
+[node name="VBoxContainerTobinotron" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer2" index="1" unique_id=1471392029]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer2/VBoxContainerTobinotron" index="0" unique_id=1726558530]
+custom_maximum_size = Vector2(100, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("8_1s7nw")
+
+[node name="ClickableLinkLabel2" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer2/VBoxContainerTobinotron" index="1" unique_id=1288199588 instance=ExtResource("4_jmp2q")]
+layout_mode = 2
+offset_transform_visual_only = true
+theme_type_variation = &"TodoLabel"
+text = "Tidal Town"
+horizontal_alignment = 1
+uri = "https://grumelkeks.itch.io/tidaltown"
+
+[node name="VBoxContainerTobinotron2" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer2" index="2" unique_id=810063033]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer2/VBoxContainerTobinotron2" index="0" unique_id=1678628913]
+custom_maximum_size = Vector2(100, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("9_ujuuq")
+
+[node name="ClickableLinkLabel2" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer/HBoxContainer2/VBoxContainerTobinotron2" index="1" unique_id=1167106945 instance=ExtResource("4_jmp2q")]
+layout_mode = 2
+offset_transform_visual_only = true
+theme_type_variation = &"TodoLabel"
+text = "Copter Cap"
+horizontal_alignment = 1
+uri = "https://grumelkeks.itch.io/coptercap"
 
 [node name="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" parent_id_path=PackedInt32Array(1955579409) index="0" unique_id=47364533]
 visible = false
