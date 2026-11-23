@@ -37,5 +37,5 @@ func _update():
 			label.activate()
 			label.add_theme_color_override("font_color", Color("292929"))
 
-func on_label_start_game(name: String) -> void:
-	start_game.emit(name)
+func on_label_start_game(game_name: String) -> void:
+	start_game.emit(game_name)

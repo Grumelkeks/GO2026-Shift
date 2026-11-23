@@ -2,8 +2,6 @@ class_name Live extends TextureRect
 
 var healthy: bool = true
 
-var tween: Tween
-
 func _ready() -> void:
 	material.set_shader_parameter("amount", 0.0)
 
