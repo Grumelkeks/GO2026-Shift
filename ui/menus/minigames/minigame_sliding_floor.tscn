@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://unq8hsjw4dsq"]
+
+[ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_d8cyr"]
+[ext_resource type="Script" uid="uid://7uo0ewlcav65" path="res://ui/menus/minigames/minigame_sliding_floor.gd" id="2_cb8i3"]
+[ext_resource type="PackedScene" uid="uid://gecqceh57qmp" path="res://objects/sliding_floor_tile_map_layer/sliding_floor_tile_map_layer.tscn" id="3_4o88h"]
+[ext_resource type="Texture2D" uid="uid://8yd4e68hhwkb" path="res://aseprite/SlidingFloorTileMap.png" id="4_egy8k"]
+[ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="5_af31l"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_af31l"]
+texture = ExtResource("4_egy8k")
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4o88h"]
+sources/0 = SubResource("TileSetAtlasSource_af31l")
+
+[node name="MinigameSlidingFloor" unique_id=988719515 instance=ExtResource("1_d8cyr")]
+script = ExtResource("2_cb8i3")
+
+[node name="SlidingFloorTileMapLayer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=1656009898 instance=ExtResource("3_4o88h")]
+unique_name_in_owner = true
+tile_set = SubResource("TileSet_4o88h")
+
+[node name="MazeFakeButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=784361352 instance=ExtResource("5_af31l")]
+unique_name_in_owner = true
+position = Vector2(510, 154)
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/MazeFakeButton" index="2" unique_id=2027534684]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+theme_type_variation = &"TodoLabel"
+text = "Yes"

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://gecqceh57qmp"]
+
+[ext_resource type="TileSet" uid="uid://dif4irrxke63q" path="res://objects/maze_tile_map_layer/maze_tile_set.tres" id="1_ga7js"]
+[ext_resource type="Script" uid="uid://c2m25k64oothm" path="res://objects/sliding_floor_tile_map_layer/sliding_floor_tile_map_layer.gd" id="2_2cxbj"]
+
+[node name="SlidingFloorTileMapLayer" type="TileMapLayer" unique_id=1215251699]
+tile_set = ExtResource("1_ga7js")
+script = ExtResource("2_2cxbj")
+metadata/_custom_type_script = "uid://c2m25k64oothm"

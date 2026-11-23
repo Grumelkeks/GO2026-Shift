@@ -99,6 +99,8 @@ func on_desktop_app_pressed(app_name: String) -> void:
 			on_switch_to_minigame("ShiftingCups")
 		"CaesarShift", "cs":
 			on_switch_to_minigame("CaesarShift")
+		"SlidingFloor", "sf":
+			on_switch_to_minigame("SlidingFloor")
 		"Tower", "t":
 			on_switch_to_minigame("Tower")
 		"scores.txt":

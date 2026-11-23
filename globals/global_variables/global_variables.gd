@@ -9,6 +9,7 @@ extends Node
 	"ShiftingCups": "uid://cmq0rf60f1cmy",
 	"CaesarShift": "uid://sfng3j00ckxh",
 	"Tower": "uid://c0ngqffxvccgr",
+	"SlidingFloor": "uid://unq8hsjw4dsq",
 }
 
 var minigames : Array[String] = []
