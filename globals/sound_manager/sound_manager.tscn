@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://6nugusru4bv3" path="res://sounds/beeps/beep3.wav" id="17_nhl2j"]
 [ext_resource type="AudioStream" uid="uid://4onmlfsh38ew" path="res://sounds/beeps/beep4.wav" id="18_7it2u"]
 [ext_resource type="AudioStream" uid="uid://bihk1f2b4irba" path="res://sounds/beeps/beep5.wav" id="19_03lfp"]
+[ext_resource type="AudioStream" uid="uid://4oer8swsqkpp" path="res://globals/sound_manager/clickable_label_hover.ogg" id="21_03lfp"]
 [ext_resource type="AudioStream" uid="uid://bc72he4f85wmn" path="res://sounds/computer_startup.mp3" id="23_7it2u"]
 [ext_resource type="AudioStream" uid="uid://csy8d04dpb665" path="res://sounds/turn_on.mp3" id="24_03lfp"]
 
@@ -108,6 +109,13 @@ bus = &"SoundEffects"
 unique_name_in_owner = true
 stream = ExtResource("14_0xjot")
 volume_db = -5.0
+bus = &"SoundEffects"
+
+[node name="ClickableLabelHoverPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=192137711]
+unique_name_in_owner = true
+stream = ExtResource("21_03lfp")
+volume_db = -16.0
+max_polyphony = 8
 bus = &"SoundEffects"
 
 [node name="Ambient" type="Node" parent="." unique_id=1305496887]

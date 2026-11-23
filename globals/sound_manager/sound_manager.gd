@@ -10,6 +10,7 @@ extends Node
 @onready var error_player: AudioStreamPlayer = %ErrorPlayer
 @onready var info_player: AudioStreamPlayer = %InfoPlayer
 @onready var correct_player: AudioStreamPlayer = %CorrectPlayer
+@onready var clickable_label_hover_player: AudioStreamPlayer = %ClickableLabelHoverPlayer
 # Ambient
 @onready var loading_player: AudioStreamPlayer = %LoadingPlayer
 @onready var computer_hum_player: AudioStreamPlayer = %ComputerHumPlayer
@@ -51,6 +52,9 @@ func play_info(time: float = 0.0) -> void:
 
 func play_correct() -> void:
 	play_sound(correct_player)
+
+func play_clickable_label_hover_player() -> void:
+	play_sound(clickable_label_hover_player)
 
 func play_loading() -> void:
 	play_sound(loading_player)

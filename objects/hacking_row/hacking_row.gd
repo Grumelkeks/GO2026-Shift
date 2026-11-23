@@ -76,9 +76,9 @@ func set_current(_side : SIDE = SIDE.Left):
 	pointer_l.set_visibility(0.0)
 	pointer_r.set_visibility(0.0)
 
-func set_next():
-	pointer_l.delete_char_animated(AnimatedLabel.DIRS.Left, 1.2)
-	pointer_r.delete_char_animated(AnimatedLabel.DIRS.Right, 1.2)
+func set_next(duration: float = 1.2):
+	pointer_l.delete_char_animated(AnimatedLabel.DIRS.Left, duration)
+	pointer_r.delete_char_animated(AnimatedLabel.DIRS.Right, duration)
 	pointer_l.animation_finished.connect(func(): pointer_done.emit())
 
 func complete_row():
