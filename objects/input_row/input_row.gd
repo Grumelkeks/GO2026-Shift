@@ -17,6 +17,14 @@ func _ready() -> void:
 	prompt_label.text = current_prompt
 	
 	command_input.text_submitted.connect(on_command_input_text_submitted)
+	
+	MouseManager.active_changed.connect(
+		func(active: bool):
+			if active:
+				focus()
+			else:
+				unfocus()
+				)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("up_arrow"):
@@ -47,7 +55,8 @@ func clear() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_UNPAUSED:
-		command_input.grab_focus()
+		if MouseManager.active:
+			command_input.grab_focus()
 
 func on_command_input_text_submitted(new_text: String) -> void:
 	reset_count()
@@ -63,3 +72,4 @@ func focus() -> void:
 
 func unfocus() -> void:
 	visible = false
+	command_input.release_focus()

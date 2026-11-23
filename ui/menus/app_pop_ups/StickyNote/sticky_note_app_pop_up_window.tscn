@@ -9,7 +9,6 @@
 size = Vector2(260, 12)
 
 [node name="StickyNoteAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_susw6")]
-mouse_filter = 0
 script = ExtResource("2_yun0u")
 
 [node name="MarginContainer" parent="." index="0" unique_id=725174578]

@@ -48,7 +48,8 @@ func _generate_button_area() -> void:
 	var rand_button_pos: Vector2i = Vector2i(randi_range(-button_field_position_variation.x, button_field_position_variation.x), randi_range(-button_field_position_variation.y, button_field_position_variation.y))
 	@warning_ignore("integer_division")
 	rand_button_pos += (field_size/2) - (button_field_size/2)
-	rand_button_pos.x += rand_button_pos.x % 2 - 1 # makes sure the maze walls are placed \
+	push_warning("Setting to - 2 gets rid of 1 block walls right adds 1 left but it seems like that's much better")
+	rand_button_pos.x += rand_button_pos.x % 2 - 2 # makes sure the maze walls are placed \
 	rand_button_pos.y += rand_button_pos.y % 2 - 1 # where walls usually are (odd columns/rows)
 	button_pos_int = rand_button_pos
 	for y in button_field_size.y:

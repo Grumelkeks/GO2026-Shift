@@ -42,7 +42,6 @@ func _connect_apps() -> void:
 			app.pressed.connect(on_app_pressed.bind(app.app_resource.app_name))
 
 func _connect_input_row() -> void:
-	input_row.focus()
 	input_row.command_submitted.connect(on_input_row_command_submitted)
 
 func on_app_pressed(app_name: String) -> void:

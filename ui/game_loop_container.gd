@@ -5,6 +5,7 @@ signal done(won: bool)
 
 @export var row_count: int = 49
 @export var lock_duration: float = 1.0
+@export var row_pointer_time: float = 1.2
 
 var bit_map : Array[bool] = []
 var hacking_array : Array[HackingRow] = []
@@ -80,7 +81,7 @@ func _build_hacking_rows(wait_time : float = 0.0, _at_a_time : int = 1, increase
 	current_hack_pointer = hacking_array.size() - 1
 	
 	hacking_array[current_hack_pointer].set_current()
-	hacking_array[current_hack_pointer - 1].set_next()
+	hacking_array[current_hack_pointer - 1].set_next(row_pointer_time)
 
 func on_pointer_done() -> void:
 	_process_input(HackingRow.SIDE.None)
@@ -114,7 +115,7 @@ func _next(_side : HackingRow.SIDE):
 	current_row.complete_row()
 	if current_hack_pointer >= 1:
 		hacking_array[current_hack_pointer].set_current(hacking_array[current_hack_pointer].opposite_side())
-		hacking_array[current_hack_pointer - 1].set_next()
+		hacking_array[current_hack_pointer - 1].set_next(row_pointer_time)
 
 func _process_input(side : HackingRow.SIDE):
 	if not game_active:

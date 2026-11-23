@@ -14,7 +14,8 @@ const TIME_PER_ROW: float = 0.4
 @onready var margin_container: MarginContainer = $MarginContainer
 @onready var game_loop_container: GameLoopContainer = %GameLoopContainer
 @onready var scroll_container_game_loop: ScrollContainerGameLoop = %ScrollContainerGameLoop
-@onready var tutorial_pop_up: PopUpWindow = $TutorialPopUp
+@onready var tutorial_pop_up: TutorialPopUp = %TutorialPopUp
+@onready var tutorial_pop_up_admin: TutorialPopUpAdmin = %TutorialPopUpAdmin
 @onready var terminal_bg: TerminalBG = $TerminalBG
 
 @onready var timing_bar: TimingBar = %TimingBar
@@ -23,15 +24,22 @@ const TIME_PER_ROW: float = 0.4
 @onready var sticky_key_manager: StickyKeyManager = %StickyKeyManager
 
 var first_time = true
+var first_time_admin = true
 
 var mode_rows: Dictionary[MODES, int] = {
 	MODES.Normal: 50,
-	MODES.Admin: 999,
+	MODES.Admin: 200,
+}
+
+var row_pointer_times: Dictionary[MODES, float] = {
+	MODES.Normal: 1.2,
+	MODES.Admin: 2.0,
 }
 
 var current_mode: MODES = MODES.Normal:
 	set(new_mode):
 		current_mode = new_mode
+		game_loop_container.row_pointer_time = row_pointer_times[current_mode]
 		game_loop_container.row_count = mode_rows[current_mode]
 		
 
@@ -99,10 +107,17 @@ func _startup_animation():
 	scroll_container_game_loop.process_mode = Node.PROCESS_MODE_INHERIT
 	await game_loop_container.build_ui(0.1, 1, 1, 5)
 	
-	if first_time:
-		tutorial_pop_up.open()
-		await tutorial_pop_up.tutorial_finished
-		first_time = false
+	match current_mode:
+		MODES.Normal:
+			if first_time:
+				tutorial_pop_up.open()
+				await tutorial_pop_up.tutorial_finished
+				first_time = false
+		MODES.Admin:
+			if first_time_admin:
+				tutorial_pop_up_admin.open()
+				await tutorial_pop_up_admin.tutorial_finished
+				first_time_admin = false
 	SoundManager.stop_loading()
 
 func deactivate() -> void:

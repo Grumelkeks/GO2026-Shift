@@ -114,31 +114,27 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+mouse_filter = 1
 
 [node name="TxtAppPopUpWindow" parent="AppPopUpContainer" unique_id=136482560 instance=ExtResource("4_fjjps")]
 unique_name_in_owner = true
 layout_mode = 1
 scale = Vector2(1e-05, 1e-05)
-mouse_filter = 0
 
 [node name="CreditsAppPopUpWindow" parent="AppPopUpContainer" unique_id=406073089 instance=ExtResource("11_ou0wv")]
 unique_name_in_owner = true
 layout_mode = 1
 scale = Vector2(1e-05, 1e-05)
-mouse_filter = 0
 
 [node name="BrowserAppPopUpWindow" parent="AppPopUpContainer" unique_id=1102287547 instance=ExtResource("12_qx76k")]
 unique_name_in_owner = true
 layout_mode = 1
 scale = Vector2(1e-05, 1e-05)
-mouse_filter = 0
 
 [node name="SettingsAppPopUpWindow" parent="AppPopUpContainer" unique_id=984909807 instance=ExtResource("13_bys05")]
 unique_name_in_owner = true
 layout_mode = 1
 scale = Vector2(1e-05, 1e-05)
-mouse_filter = 0
 
 [node name="StickyNoteAppPopUpWindow" parent="AppPopUpContainer" unique_id=1329683107 instance=ExtResource("15_8k7yh")]
 unique_name_in_owner = true

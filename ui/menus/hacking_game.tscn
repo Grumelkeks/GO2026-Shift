@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cuur7kuwqwwlh" path="res://objects/timing_bar/timing_bar.gd" id="5_u433f"]
 [ext_resource type="Script" uid="uid://db557jn5dhtk8" path="res://objects/sticky_key_manager/sticky_key_manager.gd" id="6_8tikd"]
 [ext_resource type="PackedScene" uid="uid://b8h6hqkhyu0lr" path="res://objects/live_h_box_container/live_h_box_container.tscn" id="6_u433f"]
+[ext_resource type="PackedScene" uid="uid://cjkmogxu5da2p" path="res://ui/menus/onboarding/tutorial_pop_up_admin.tscn" id="10_6a8qx"]
 
 [node name="HackingGame" type="Control" unique_id=421851117]
 layout_mode = 3
@@ -98,6 +99,11 @@ size_flags_horizontal = 3
 size_flags_vertical = 10
 
 [node name="TutorialPopUp" parent="." unique_id=136482560 instance=ExtResource("5_lpkai")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="TutorialPopUpAdmin" parent="." unique_id=1806473392 instance=ExtResource("10_6a8qx")]
+unique_name_in_owner = true
 layout_mode = 1
 
 [node name="StickyKeyManager" type="Node" parent="." unique_id=99365572]
