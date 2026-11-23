@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://c0ngqffxvccgr"]
+
+[ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_ominm"]
+[ext_resource type="Script" uid="uid://f85sqiyuvmhl" path="res://ui/menus/minigames/minigame_tower.gd" id="2_eevyj"]
+[ext_resource type="PackedScene" uid="uid://jbqsw1wdcx52" path="res://objects/tower_tile/tower_tile.tscn" id="3_epmef"]
+[ext_resource type="PackedScene" uid="uid://b78lxjak2csq7" path="res://objects/tower_tile/clickable_tower_tile.tscn" id="3_wv7ac"]
+
+[node name="MinigameTower" unique_id=988719515 instance=ExtResource("1_ominm")]
+script = ExtResource("2_eevyj")
+stack_count_to_finish = 3
+start_size = 256.0
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=577882459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/CenterContainer" index="0" unique_id=2075246655]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="StartTowerTile" parent="VBoxContainer/Control/CenterContainer/VBoxContainer" index="0" unique_id=457256802 instance=ExtResource("3_wv7ac")]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_position = Vector2(0, 0)
+
+[node name="TowerTile2" parent="VBoxContainer/Control/CenterContainer/VBoxContainer" index="1" unique_id=252434285 instance=ExtResource("3_epmef")]
+layout_mode = 2
+
+[node name="FakeCursorSpawnMarker" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="1" unique_id=639812382]
+position = Vector2(574, 154)

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://b78lxjak2csq7"]
+
+[ext_resource type="PackedScene" uid="uid://jbqsw1wdcx52" path="res://objects/tower_tile/tower_tile.tscn" id="1_4vatx"]
+[ext_resource type="Script" uid="uid://ct8o081sc4le8" path="res://objects/tower_tile/clickable_tower_tile.gd" id="2_hae7c"]
+[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="2_pginq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(256, 16)
+
+[node name="ClickableTowerTile" unique_id=457256802 instance=ExtResource("1_4vatx")]
+offset_transform_visual_only = false
+script = ExtResource("2_hae7c")
+
+[node name="Label" type="Label" parent="." index="0" unique_id=1876626129]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -0.5)
+theme_type_variation = &"TodoLabel"
+theme_override_font_sizes/font_size = 24
+text = "Yes Yes Yes Yes Yes Yes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FakeButton" parent="." index="1" unique_id=784361352 instance=ExtResource("2_pginq")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FakeButton" index="1" unique_id=203299171]
+unique_name_in_owner = true
+position = Vector2(128, 8)
+shape = SubResource("RectangleShape2D_1vivr")

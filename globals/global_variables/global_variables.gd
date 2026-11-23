@@ -8,6 +8,7 @@ extends Node
 	"Maze": "uid://cl2361e62ld3f",
 	"ShiftingCups": "uid://cmq0rf60f1cmy",
 	"CaesarShift": "uid://sfng3j00ckxh",
+	"Tower": "uid://c0ngqffxvccgr",
 }
 
 var minigames : Array[String] = []

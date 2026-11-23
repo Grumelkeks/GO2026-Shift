@@ -85,8 +85,6 @@ func on_desktop_app_pressed(app_name: String) -> void:
 		"admin.exe", "a":
 			hacking_game.set_mode(HackingGame.MODES.Admin)
 			state = STATES.Game
-		"terminal", "t":
-			state = STATES.Terminal
 		"Maze", "m":
 			on_switch_to_minigame("Maze")
 		"ButtonShift", "bs":
@@ -101,6 +99,8 @@ func on_desktop_app_pressed(app_name: String) -> void:
 			on_switch_to_minigame("ShiftingCups")
 		"CaesarShift", "cs":
 			on_switch_to_minigame("CaesarShift")
+		"Tower", "t":
+			on_switch_to_minigame("Tower")
 		"scores.txt":
 			desktop.txt_app_pop_up_window.open()
 		"credits.mp4":

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://jbqsw1wdcx52"]
+
+[ext_resource type="Texture2D" uid="uid://dexk668ln31x5" path="res://aseprite/TowerTile.png" id="1_8hvb3"]
+
+[node name="TowerTile" type="NinePatchRect" unique_id=457256802]
+custom_minimum_size = Vector2(256, 16)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -8.0
+offset_right = 128.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-256, 0)
+texture = ExtResource("1_8hvb3")
+region_rect = Rect2(0, 0, 16, 16)
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
