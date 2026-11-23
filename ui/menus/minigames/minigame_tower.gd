@@ -37,7 +37,7 @@ func _input(event: InputEvent) -> void:
 		place_tower_tile()
 
 func _set_difficulty(number : int) -> void:
-	stack_count_to_finish = number * 2
+	stack_count_to_finish = clamp(number * 2, 4, 20)
 
 func clear_tower_tiles() -> void:
 	for child in v_box_container.get_children():
@@ -56,6 +56,7 @@ func spawn_tower_tile() -> void:
 	current_count += 1
 	current_tile.custom_minimum_size.x = current_size
 	v_box_container.add_child(current_tile)
+	v_box_container.move_child(current_tile, 0)
 	if done:
 		current_tile.set_text("No")
 	animate_tower()

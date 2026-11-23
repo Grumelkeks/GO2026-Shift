@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="3_ewdqt"]
 [ext_resource type="PackedScene" uid="uid://dq32um13db1ml" path="res://ui/menus/minigames/maze_algorithms/maze_tile_map_layer.tscn" id="3_vwfr5"]
 [ext_resource type="Script" uid="uid://flchihgcegdv" path="res://ui/menus/minigames/maze_algorithms/maze_algo_even_odd.gd" id="4_ewdqt"]
+[ext_resource type="Texture2D" uid="uid://dvgb4cf1a5lmq" path="res://aseprite/buttons/Button.png" id="6_fpugy"]
 
 [node name="MinigameMaze" unique_id=1209737737 instance=ExtResource("1_4snms")]
 custom_maximum_size = Vector2(1272, 688)
@@ -36,3 +37,19 @@ offset_transform_position = Vector2(0, -2)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "No"
 horizontal_alignment = 1
+
+[node name="YesButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="3" unique_id=945469463 instance=ExtResource("3_ewdqt")]
+unique_name_in_owner = true
+position = Vector2(542, 0)
+button_texture = ExtResource("6_fpugy")
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/YesButton" index="2" unique_id=1828139200]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+theme_type_variation = &"TodoLabel"
+text = "Yes"

@@ -117,6 +117,8 @@ func _next(_side : HackingRow.SIDE):
 		hacking_array[current_hack_pointer - 1].set_next()
 
 func _process_input(side : HackingRow.SIDE):
+	if not game_active:
+		return
 	if side == HackingRow.SIDE.None:
 		_wrong_side()
 	# Assert: 1 -> right, 0 -> left

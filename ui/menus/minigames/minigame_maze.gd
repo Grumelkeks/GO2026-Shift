@@ -1,12 +1,14 @@
 extends Minigame
 
 @onready var no_button: FakeButton = %NoButton
+@onready var yes_button: FakeButton = %YesButton
 @onready var maze_tile_map_layer: MazeTileMapLayer = %MazeTileMapLayer
 
 func _ready() -> void:
 	super()
 	MouseManager.enable_cursor_big_shape()
 	no_button.pressed.connect(func(): _won())
+	yes_button.pressed.connect(func(): _lost())
 	init_maze()
 
 func init_maze() -> void:
