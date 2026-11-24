@@ -39,7 +39,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
-text = "Press No if not | Press Yes if yes!"
+text = "Press No if not! | Press Yes if yes!"
 horizontal_alignment = 1
 
 [node name="Control" type="Control" parent="VBoxContainer" unique_id=1498289272]

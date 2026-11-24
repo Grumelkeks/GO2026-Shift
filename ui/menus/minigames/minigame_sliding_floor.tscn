@@ -15,8 +15,15 @@ texture = ExtResource("4_egy8k")
 [sub_resource type="TileSet" id="TileSet_4o88h"]
 sources/0 = SubResource("TileSetAtlasSource_af31l")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vivr"]
+atlas = ExtResource("4_egy8k")
+region = Rect2(0, 16, 16, 16)
+
 [node name="MinigameSlidingFloor" unique_id=988719515 instance=ExtResource("1_d8cyr")]
 script = ExtResource("2_cb8i3")
+
+[node name="CapslockLabel" parent="VBoxContainer" parent_id_path=PackedInt32Array(1260058554) index="1" unique_id=2008907479]
+text = "Touch green grass if not! | Press Yes if yes!"
 
 [node name="SlidingFloorTileMapLayer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=1656009898 instance=ExtResource("3_4o88h")]
 unique_name_in_owner = true
@@ -36,3 +43,45 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -2)
 theme_type_variation = &"TodoLabel"
 text = "Yes"
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="3" unique_id=995739148]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/MarginContainer" index="0" unique_id=1951116078]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Control/MarginContainer/VBoxContainer" index="0" unique_id=713023133]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/MarginContainer/VBoxContainer/HBoxContainer" index="0" unique_id=1682805012]
+layout_mode = 2
+theme_type_variation = &"TodoLabel"
+text = "@ "
+
+[node name="Label2" type="Label" parent="VBoxContainer/Control/MarginContainer/VBoxContainer/HBoxContainer" index="1" unique_id=118399187]
+layout_mode = 2
+theme_type_variation = &"TodoLabel"
+text = "<- you"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Control/MarginContainer/VBoxContainer" index="1" unique_id=838193093]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Control/MarginContainer/VBoxContainer/HBoxContainer2" index="0" unique_id=756779942]
+layout_mode = 2
+texture = SubResource("AtlasTexture_1vivr")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/MarginContainer/VBoxContainer/HBoxContainer2" index="1" unique_id=405920229]
+layout_mode = 2
+theme_type_variation = &"TodoLabel"
+text = " <- goal"

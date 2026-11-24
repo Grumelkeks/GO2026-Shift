@@ -9,6 +9,9 @@
 [node name="MinigameButtons" unique_id=1209737737 instance=ExtResource("1_rxeyc")]
 script = ExtResource("2_inhgh")
 
+[node name="CapslockLabel" parent="VBoxContainer" parent_id_path=PackedInt32Array(1260058554) index="1" unique_id=2008907479]
+text = "Press No if not! | Press Yes if yes!"
+
 [node name="YesButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=784361352 instance=ExtResource("3_xvuxd")]
 unique_name_in_owner = true
 position = Vector2(572, 264)
