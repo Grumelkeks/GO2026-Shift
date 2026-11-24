@@ -10,6 +10,7 @@ extends Node
 	"CaesarShift": "uid://sfng3j00ckxh",
 	"Tower": "uid://c0ngqffxvccgr",
 	"SlidingFloor": "uid://unq8hsjw4dsq",
+	"JigsawPuzzle": "uid://un6cm6po6v2u",
 }
 
 var minigames : Array[String] = []

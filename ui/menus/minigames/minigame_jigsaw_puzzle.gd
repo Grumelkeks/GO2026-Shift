@@ -1,34 +1,73 @@
 class_name MinigameJigsawPuzzle extends Minigame
 
 @export_category("Internal")
-@export var grid_size: Vector2i = Vector2i(3, 3)
-@export var tile_size: Vector2 = Vector2(32.0, 32.0)
+@export var grid_size: Vector2i = Vector2i(2, 2)
+@export var tile_size: Vector2 = Vector2(64.0, 64.0)
+@export var allowed_error: float = 16.0
 
 @export_category("UI")
-@export var tile_distance: float = 2.0
+@export var texture: Texture
+@export var texture_size: Vector2 = Vector2(240.0, 240.0)
+@export var nine_patch_edge_width: Vector2 = Vector2(2.0, 2.0)
+@export var free_space: Rect2 = Rect2(64, 32, 508, 244)
 
 @onready var nine_patch_rect: NinePatchRect = %NinePatchRect
 
 const JIGSAW_PUZZLE_FAKE_BUTTON = preload("uid://df55dndwpy1n2")
 
+var correct_tile_pos: Dictionary[JigsawPuzzleFakeButton, Vector2i]
+
 func _ready() -> void:
 	super()
-	_init_jigsaw_puzzle()
+	init_jigsaw_puzzle()
 
 func _set_difficulty(number : int) -> void:
 	@warning_ignore("integer_division")
-	var new_size: int = clamp(number/2, 3, 5)
+	var new_size: int = clamp(number/2, 2, 5)
 	grid_size = Vector2i(new_size, new_size)
 
-func _init_jigsaw_puzzle() -> void:
+func clear() -> void:
+	for child in nine_patch_rect.get_children():
+		child.queue_free()
+
+func init_jigsaw_puzzle() -> void:
+	clear()
+	init_nine_patch_rect()
 	for y in grid_size.x:
 		for x in grid_size.y:
 			var pos: Vector2i = Vector2i(x, y)
 			var tile: JigsawPuzzleFakeButton = JIGSAW_PUZZLE_FAKE_BUTTON.instantiate()
 			tile.move_done.connect(on_tile_move_done.bind(tile))
-			tile.goal_pos = pos
-			tile.position = pos * tile_size.x
+			tile.position = _grid_to_ui(pos)
+			correct_tile_pos[tile] = _grid_to_ui(pos)
 			nine_patch_rect.add_child(tile)
+			set_up_texture(tile, pos)
+	spread_tiles()
+
+func init_nine_patch_rect() -> void:
+	nine_patch_rect.custom_minimum_size = (Vector2(grid_size) * tile_size) + (2 * nine_patch_edge_width)
+
+func set_up_texture(tile: JigsawPuzzleFakeButton, pos: Vector2) -> void:
+	var rect_size: Vector2 = Vector2(texture_size.x / grid_size.x, texture_size.y / grid_size.y)
+	var rect: Rect2 = Rect2(pos * rect_size, rect_size)
+	var new_atlas: AtlasTexture = AtlasTexture.new()
+	new_atlas.atlas = texture
+	new_atlas.region = rect
+	tile.texture_rect.texture = new_atlas
+
+func check_tile_in_correct_pos(tile: JigsawPuzzleFakeButton, pos: Vector2) -> void:
+	if correct_tile_pos[tile].distance_to(pos) <= allowed_error:
+		tile.set_pos(correct_tile_pos[tile], 0.1)
 
 func on_tile_move_done(pos: Vector2, tile: JigsawPuzzleFakeButton) -> void:
-	print(tile, pos)
+	check_tile_in_correct_pos(tile, pos)
+
+func _grid_to_ui(pos: Vector2i) -> Vector2:
+	return (Vector2(pos) * tile_size) + tile_size/2 + nine_patch_edge_width
+
+func spread_tiles() -> void:
+	# Wait for nine_patch_rect to update the poistion
+	await get_tree().process_frame
+	for tile: JigsawPuzzleFakeButton in correct_tile_pos.keys():
+		var rand_pos: Vector2 = Vector2(randf_range(free_space.position.x, free_space.size.x), randf_range(free_space.position.y, free_space.size.y)) - nine_patch_rect.position
+		tile.set_pos(rand_pos)
