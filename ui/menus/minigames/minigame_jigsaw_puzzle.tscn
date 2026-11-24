@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://un6cm6po6v2u"]
+
+[ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_8opf2"]
+[ext_resource type="Script" uid="uid://dv06hmrkyc6i3" path="res://ui/menus/minigames/minigame_jigsaw_puzzle.gd" id="2_renoj"]
+[ext_resource type="Texture2D" uid="uid://pe2ewfh3kal3" path="res://aseprite/SlidingPuzzleNinePatch.png" id="3_agtod"]
+[ext_resource type="PackedScene" uid="uid://df55dndwpy1n2" path="res://objects/fake_button/jigsaw_puzzle_fake_button.tscn" id="4_4k1m8"]
+
+[node name="MinigameJigsawPuzzle" unique_id=988719515 instance=ExtResource("1_8opf2")]
+script = ExtResource("2_renoj")
+grid_size = Vector2i(3, 3)
+tile_size = Vector2(32, 32)
+tile_distance = 2.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=90735007]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_agtod")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="JigsawPuzzleFakeButton" parent="VBoxContainer/Control/NinePatchRect" index="0" unique_id=784361352 instance=ExtResource("4_4k1m8")]

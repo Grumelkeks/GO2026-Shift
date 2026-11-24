@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://df55dndwpy1n2"]
+
+[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="1_fprq2"]
+[ext_resource type="Texture2D" uid="uid://cu2h4shh1lujx" path="res://aseprite/SlidePuzzleButton.png" id="2_wsfuo"]
+[ext_resource type="Script" uid="uid://dvkfowpi4i3a8" path="res://objects/fake_button/jigsaw_puzzle_fake_button.gd" id="2_xl4ef"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfxu0"]
+size = Vector2(32, 32)
+
+[node name="JigsawPuzzleFakeButton" unique_id=784361352 instance=ExtResource("1_fprq2")]
+script = ExtResource("2_xl4ef")
+goal_pos = Vector2i(0, 0)
+button_texture = ExtResource("2_wsfuo")
+
+[node name="ButtonSprite2D" parent="." index="0" unique_id=2035641931]
+texture = ExtResource("2_wsfuo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1" unique_id=873525975]
+shape = SubResource("RectangleShape2D_lfxu0")

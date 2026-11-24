@@ -37,7 +37,7 @@ func _input(event: InputEvent) -> void:
 		place_tower_tile()
 
 func _set_difficulty(number : int) -> void:
-	stack_count_to_finish = clamp(number * 2, 4, 20)
+	stack_count_to_finish = clamp(number, 4, 16)
 
 func clear_tower_tiles() -> void:
 	for child in v_box_container.get_children():

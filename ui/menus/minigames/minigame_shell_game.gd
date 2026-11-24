@@ -51,7 +51,11 @@ func _generate():
 		spawn_position.x += cup_spawn_distance
 
 func _shuffle():
-	for i in range(shuffle_count):
+	# Always use winning cup for first shuffle (Had runs with only the other cups switching)
+	cups.shuffle()
+	await _switch_cups(cups.front(), winning_cup)
+	
+	for i in range(shuffle_count - 1):
 		cups.shuffle()
 		await _switch_cups(cups.front(), cups.back())
 
