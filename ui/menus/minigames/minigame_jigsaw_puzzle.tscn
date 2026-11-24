@@ -5,9 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://pe2ewfh3kal3" path="res://aseprite/SlidingPuzzleNinePatch.png" id="3_agtod"]
 [ext_resource type="Texture2D" uid="uid://qgdevv72t44n" path="res://aseprite/buttons/JigsawButton.png" id="3_ddrjb"]
 [ext_resource type="PackedScene" uid="uid://df55dndwpy1n2" path="res://objects/fake_button/jigsaw_puzzle_fake_button.tscn" id="4_4k1m8"]
+[ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="6_tnjau"]
+[ext_resource type="Texture2D" uid="uid://dvgb4cf1a5lmq" path="res://aseprite/buttons/Button.png" id="7_b1ghb"]
+[ext_resource type="Texture2D" uid="uid://cd85ute6vwvmc" path="res://aseprite/buttons/BigButton.png" id="8_ykbq8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ddrjb"]
 atlas = ExtResource("3_ddrjb")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtggu"]
+size = Vector2(128, 128)
 
 [node name="MinigameJigsawPuzzle" unique_id=988719515 instance=ExtResource("1_8opf2")]
 script = ExtResource("2_renoj")
@@ -42,3 +48,32 @@ patch_margin_right = 2
 patch_margin_bottom = 2
 
 [node name="JigsawPuzzleFakeButton" parent="VBoxContainer/Control/NinePatchRect" index="0" unique_id=784361352 instance=ExtResource("4_4k1m8")]
+
+[node name="YesButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=715946396 instance=ExtResource("6_tnjau")]
+unique_name_in_owner = true
+position = Vector2(510, 0)
+button_texture = ExtResource("7_b1ghb")
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/YesButton" index="2" unique_id=827280172]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+theme_type_variation = &"TodoLabel"
+text = "Yes"
+
+[node name="BigNoButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="3" unique_id=1772204323 instance=ExtResource("6_tnjau")]
+unique_name_in_owner = true
+position = Vector2(64, 264)
+button_texture = ExtResource("8_ykbq8")
+
+[node name="ButtonSprite2D" parent="VBoxContainer/Control/BigNoButton" index="0" unique_id=2035641931]
+texture = ExtResource("8_ykbq8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VBoxContainer/Control/BigNoButton" index="2" unique_id=840697489]
+shape = SubResource("RectangleShape2D_xtggu")
+
+[editable path="VBoxContainer/Control/BigNoButton"]
