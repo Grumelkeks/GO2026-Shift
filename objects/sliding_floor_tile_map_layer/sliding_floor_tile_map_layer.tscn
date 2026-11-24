@@ -7,6 +7,11 @@
 [node name="SlidingFloorTileMapLayer" type="TileMapLayer" unique_id=1215251699]
 tile_set = ExtResource("1_ga7js")
 script = ExtResource("2_2cxbj")
+grid_size = null
+needed_steps = null
+max_tries = null
+dirs = null
+opposite_dirs = null
 metadata/_custom_type_script = "uid://c2m25k64oothm"
 
 [node name="SlideFloorFakeButton" parent="." unique_id=784361352 instance=ExtResource("3_lumav")]

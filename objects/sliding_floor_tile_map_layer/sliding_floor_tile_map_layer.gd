@@ -44,6 +44,7 @@ var goal_pos: Vector2i
 
 func _ready() -> void:
 	slide_floor_fake_button.move_direction.connect(on_move_direction)
+	slide_floor_fake_button.move_ghost_direction.connect(on_move_ghost_direction)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
@@ -51,6 +52,10 @@ func _input(event: InputEvent) -> void:
 
 func on_move_direction(dir: DIRS) -> void:
 	slide_tile_and_update(grid.find_key(TILES.Tile), dir)
+
+func on_move_ghost_direction(dir: DIRS) -> void:
+	var pos: Vector2 = _grid_to_ui(slide_tile(grid.find_key(TILES.Tile), dir)) - slide_floor_fake_button.position
+	slide_floor_fake_button.set_ghost_pos(pos , 0.1)
 
 func reset_grid() -> void:
 	grid.clear()
