@@ -18,7 +18,6 @@ func _input(event: InputEvent) -> void:
 		active = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event.is_action_pressed("left_mouse") and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
-		print("Here")
 		active = true
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 

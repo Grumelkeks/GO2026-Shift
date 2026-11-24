@@ -36,21 +36,21 @@ enum TILES {
 	DIRS.Right: DIRS.Left,
 }
 
+@onready var slide_floor_fake_button: SlideFloorFakeButton = %SlideFloorFakeButton
+
 var grid: Dictionary[Vector2i, TILES] = {}
 var start_pos: Vector2i
 var goal_pos: Vector2i
 
+func _ready() -> void:
+	slide_floor_fake_button.move_direction.connect(on_move_direction)
+
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_up"):
-		slide_tile_and_update(grid.find_key(TILES.Tile), DIRS.Up)
-	if event.is_action_pressed("ui_down"):
-		slide_tile_and_update(grid.find_key(TILES.Tile), DIRS.Down)
-	if event.is_action_pressed("ui_left"):
-		slide_tile_and_update(grid.find_key(TILES.Tile), DIRS.Left)
-	if event.is_action_pressed("ui_right"):
-		slide_tile_and_update(grid.find_key(TILES.Tile), DIRS.Right)
 	if event.is_action_pressed("ui_accept"):
 		create_puzzle()
+
+func on_move_direction(dir: DIRS) -> void:
+	slide_tile_and_update(grid.find_key(TILES.Tile), dir)
 
 func reset_grid() -> void:
 	grid.clear()
@@ -137,7 +137,8 @@ func slide_tile_and_update(pos: Vector2i, dir: DIRS) -> void:
 	var new_pos: Vector2i = slide_tile(pos, dir)
 	grid[pos] = TILES.Floor
 	grid[new_pos] = TILES.Tile
-	_draw_ui()
+	_draw_ui(0.2)
+	await slide_floor_fake_button.move_completed
 	check_win(new_pos)
 
 func check_win(new_pos: Vector2i) -> void:
@@ -161,7 +162,7 @@ func _grid_to_ui(pos: Vector2i) -> Vector2:
 func get_ui_size() -> Vector2:
 	return _grid_to_ui(grid_size)
 
-func _draw_ui() -> void:
+func _draw_ui(duration: float = 0.0) -> void:
 	var tile_array: Array[Vector2i]
 	clear()
 	for tile in grid:
@@ -171,7 +172,8 @@ func _draw_ui() -> void:
 		if grid[tile] == TILES.End:
 			set_cell(tile, 0, Vector2i(0, 1))
 		if grid[tile] == TILES.Tile:
-			set_cell(tile, 0, Vector2i(0, 2))
+			slide_floor_fake_button.set_pos(_grid_to_ui(tile), duration) 
+			#set_cell(tile, 0, Vector2i(0, 2))
 	#set_cells_terrain_connect(tile_array, 0, 0)
 
 #endregion UI
