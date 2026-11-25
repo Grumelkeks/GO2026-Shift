@@ -112,6 +112,7 @@ func grid_to_ui(pos: Vector2i) -> Vector2:
 	return Vector2(pos.x * grid_to_ui_multi.x, pos.y * grid_to_ui_multi.y)
 
 func ui_to_grid(pos: Vector2) -> Vector2i:
+	@warning_ignore("integer_division")
 	return Vector2i(pos.x / grid_to_ui_multi.x, pos.y / grid_to_ui_multi.y)
 
 func init_ui_grid() -> void:

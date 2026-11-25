@@ -4,10 +4,13 @@
 [ext_resource type="Script" uid="uid://dkp2tvycaslle" path="res://ui/menus/minigames/minigame_gear_shift.gd" id="2_hko8n"]
 [ext_resource type="PackedScene" uid="uid://e054lkcaet36" path="res://objects/gear_shifter/gear_shifter.tscn" id="3_gfpq0"]
 [ext_resource type="Texture2D" uid="uid://dxri50dk8wwx1" path="res://aseprite/TrackFrame.png" id="4_mdyle"]
+[ext_resource type="Script" uid="uid://cgybn37xs0f51" path="res://ui/menus/minigames/car_game/car_game.gd" id="5_dikvi"]
 [ext_resource type="Texture2D" uid="uid://daqtdihagjkmi" path="res://aseprite/GearstickButton.png" id="5_ent1f"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_1vivr"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_dikvi"]
 viewport_path = NodePath("SubViewport")
+
+[sub_resource type="Curve2D" id="Curve2D_dikvi"]
 
 [node name="MinigameGearShift" unique_id=988719515 instance=ExtResource("1_ywpu5")]
 script = ExtResource("2_hko8n")
@@ -26,15 +29,31 @@ texture = ExtResource("4_mdyle")
 
 [node name="Viewport" type="Sprite2D" parent="VBoxContainer/Control/TrackFrameSprite" index="0" unique_id=1035266402]
 show_behind_parent = true
-texture = SubResource("ViewportTexture_1vivr")
+texture = SubResource("ViewportTexture_dikvi")
 
 [node name="SubViewport" type="SubViewport" parent="." index="1" unique_id=584812948]
 canvas_item_default_texture_filter = 0
 size = Vector2i(128, 128)
 
-[node name="Car" type="Sprite2D" parent="SubViewport" index="0" unique_id=328765062]
+[node name="CarGame" type="Node2D" parent="SubViewport" index="0" unique_id=1129643996]
+unique_name_in_owner = true
 position = Vector2(64, 64)
+script = ExtResource("5_dikvi")
+
+[node name="Path2D" type="Path2D" parent="SubViewport/CarGame" index="0" unique_id=1979973908]
+unique_name_in_owner = true
+curve = SubResource("Curve2D_dikvi")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="SubViewport/CarGame/Path2D" index="0" unique_id=1120042614]
+unique_name_in_owner = true
+
+[node name="Car" type="Sprite2D" parent="SubViewport/CarGame/Path2D/PathFollow2D" index="0" unique_id=328765062]
 texture = ExtResource("5_ent1f")
 vframes = 2
 
-[node name="Node2D" type="Node2D" parent="SubViewport" index="1" unique_id=1129643996]
+[node name="Camera2D" type="Camera2D" parent="SubViewport/CarGame/Path2D/PathFollow2D/Car" index="0" unique_id=841872082]
+position = Vector2(32, 0)
+rotation = 1.5707964
+ignore_rotation = false
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true

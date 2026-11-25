@@ -1,6 +1,7 @@
 class_name MinigameGearShift extends Minigame
 
 @onready var gear_shifter: GearShifter = %GearShifter
+@onready var car_game: CarGame = %CarGame
 
 func _ready() -> void:
 	super()
@@ -16,4 +17,4 @@ func _lost() -> void:
 	super()
 
 func on_shift_gear(new_gear: GearShifter.GEARS) -> void:
-	pass
+	car_game.current_gear = new_gear
