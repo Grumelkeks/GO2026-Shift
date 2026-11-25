@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://e054lkcaet36"]
+
+[ext_resource type="Script" uid="uid://ti8jtu5jq6xv" path="res://objects/gear_shifter/gear_shifter.gd" id="1_fbbet"]
+[ext_resource type="Texture2D" uid="uid://bynk1sewq803g" path="res://aseprite/GearShift.png" id="2_jnqb6"]
+[ext_resource type="PackedScene" uid="uid://duaswc885xbnq" path="res://objects/fake_button/gearstick_fake_button.tscn" id="3_efnj7"]
+[ext_resource type="Texture2D" uid="uid://bc34iub6fa1bw" path="res://aseprite/GearshiftButton.png" id="4_efnj7"]
+
+[node name="GearShifter" type="Node2D" unique_id=1105984701]
+scale = Vector2(2, 2)
+script = ExtResource("1_fbbet")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=955578508]
+texture = ExtResource("2_jnqb6")
+
+[node name="GearstickFakeButton" parent="." unique_id=784361352 instance=ExtResource("3_efnj7")]
+unique_name_in_owner = true
+
+[node name="ShiftSprite" type="Sprite2D" parent="." unique_id=1708724425]
+unique_name_in_owner = true
+position = Vector2(0, -52)
+texture = ExtResource("4_efnj7")
+vframes = 2

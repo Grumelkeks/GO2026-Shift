@@ -20,6 +20,7 @@ extends Node
 
 
 var active: bool = true
+var keystrok_audio_active: bool = true
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
@@ -32,6 +33,8 @@ func change_volume(new_volume: float) -> void:
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("SoundEffects"), remap(new_volume, 0.0, 1.0, -20.0, 20.0))
 
 func play_keystroke_audio() -> void:
+	if not keystrok_audio_active:
+		return
 	play_sound(keystroke_audio_stream_player)
 
 func play_beep() -> void:

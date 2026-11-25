@@ -95,6 +95,8 @@ func on_desktop_app_pressed(app_name: String) -> void:
 			on_switch_to_minigame("Tower")
 		"JigsawPuzzle", "jp":
 			on_switch_to_minigame("JigsawPuzzle")
+		"GearShift", "gs":
+			on_switch_to_minigame("GearShift")
 		"scores.txt":
 			desktop.txt_app_pop_up_window.open()
 		"credits.mp4":

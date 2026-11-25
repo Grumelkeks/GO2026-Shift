@@ -4,13 +4,18 @@ extends Node
 	"Buttons" : "uid://c0n3o0ekkik5p",
 	"ButtonsEscape" : "uid://d2ang6gmhhhts",
 	"ButtonShift" : "uid://cgmc00q75mox7",
+	
 	"SlidePuzzle" : "uid://0cl5yg7vylpf",
 	"Maze": "uid://cl2361e62ld3f",
 	"ShiftingCups": "uid://cmq0rf60f1cmy",
+	
 	"CaesarShift": "uid://sfng3j00ckxh",
 	"Tower": "uid://c0ngqffxvccgr",
 	"SlidingFloor": "uid://unq8hsjw4dsq",
+	
 	"JigsawPuzzle": "uid://un6cm6po6v2u",
+	"GearShift": "uid://c4ybk5xt7njqb",
+	
 }
 
 var minigames : Array[String] = []

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c4ybk5xt7njqb"]
+
+[ext_resource type="PackedScene" uid="uid://oc5ex1t0pwya" path="res://ui/menus/minigames/minigame.tscn" id="1_ywpu5"]
+[ext_resource type="Script" uid="uid://dkp2tvycaslle" path="res://ui/menus/minigames/minigame_gear_shift.gd" id="2_hko8n"]
+[ext_resource type="PackedScene" uid="uid://e054lkcaet36" path="res://objects/gear_shifter/gear_shifter.tscn" id="3_gfpq0"]
+
+[node name="MinigameGearShift" unique_id=988719515 instance=ExtResource("1_ywpu5")]
+script = ExtResource("2_hko8n")
+
+[node name="GearShifter" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="1" unique_id=1432816942 instance=ExtResource("3_gfpq0")]
+unique_name_in_owner = true
+position = Vector2(510, 154)
