@@ -3,12 +3,19 @@
 [ext_resource type="PackedScene" uid="uid://jbqsw1wdcx52" path="res://objects/tower_tile/tower_tile.tscn" id="1_4vatx"]
 [ext_resource type="Script" uid="uid://ct8o081sc4le8" path="res://objects/tower_tile/clickable_tower_tile.gd" id="2_hae7c"]
 [ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="2_pginq"]
+[ext_resource type="Texture2D" uid="uid://2s5ycn6eydxj" path="res://aseprite/ClcikableTowerTile.png" id="2_rieqa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hae7c"]
+atlas = ExtResource("2_rieqa")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
 size = Vector2(256, 16)
 
 [node name="ClickableTowerTile" unique_id=457256802 instance=ExtResource("1_4vatx")]
 offset_transform_visual_only = false
+texture = SubResource("AtlasTexture_hae7c")
+region_rect = Rect2(0, 0, 0, 0)
 script = ExtResource("2_hae7c")
 
 [node name="Label" type="Label" parent="." index="0" unique_id=1876626129]

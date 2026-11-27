@@ -4,7 +4,11 @@
 [ext_resource type="Script" uid="uid://f85sqiyuvmhl" path="res://ui/menus/minigames/minigame_tower.gd" id="2_eevyj"]
 [ext_resource type="PackedScene" uid="uid://jbqsw1wdcx52" path="res://objects/tower_tile/tower_tile.tscn" id="3_epmef"]
 [ext_resource type="PackedScene" uid="uid://b78lxjak2csq7" path="res://objects/tower_tile/clickable_tower_tile.tscn" id="3_wv7ac"]
-[ext_resource type="Texture2D" uid="uid://bn0e0baj45djo" path="res://aseprite/TowerTileNo.png" id="4_a5nl1"]
+[ext_resource type="Texture2D" uid="uid://bbgw4mf83d3hj" path="res://aseprite/ClickableTowerTileNo.png" id="4_a5nl1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5nl1"]
+atlas = ExtResource("4_a5nl1")
+region = Rect2(0, 0, 16, 16)
 
 [node name="MinigameTower" unique_id=988719515 instance=ExtResource("1_ominm")]
 script = ExtResource("2_eevyj")
@@ -28,7 +32,7 @@ theme_override_constants/separation = 1
 unique_name_in_owner = true
 layout_mode = 2
 offset_transform_position = Vector2(0, 0)
-texture = ExtResource("4_a5nl1")
+texture = SubResource("AtlasTexture_a5nl1")
 
 [node name="TowerTile2" parent="VBoxContainer/Control/CenterContainer/VBoxContainer" index="1" unique_id=252434285 instance=ExtResource("3_epmef")]
 layout_mode = 2

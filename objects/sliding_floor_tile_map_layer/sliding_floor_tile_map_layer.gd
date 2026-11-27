@@ -55,7 +55,7 @@ func on_move_direction(dir: DIRS) -> void:
 
 func on_move_ghost_direction(dir: DIRS) -> void:
 	var pos: Vector2 = _grid_to_ui(slide_tile(grid.find_key(TILES.Tile), dir)) - slide_floor_fake_button.position
-	slide_floor_fake_button.set_ghost_pos(pos , 0.1)
+	slide_floor_fake_button.set_ghost_pos(pos , 0.05)
 
 func reset_grid() -> void:
 	grid.clear()
@@ -85,6 +85,7 @@ func try_generate() -> bool:
 	var fixed_floor_tiles: Array[Vector2i] = [pos]
 	var prev_dir: DIRS
 	
+	var step: Vector2i
 	for i in needed_steps:
 		# list of all valid movements with the step count Array[Array[DIRS, int]]
 		var valid_dir_steps: Array[Array] = []
@@ -92,7 +93,7 @@ func try_generate() -> bool:
 			if prev_dir and (dir == prev_dir or dir == opposite_dirs[prev_dir]):
 				continue
 			
-			var step: Vector2i = dirs[dir]
+			step = dirs[dir]
 			var steps: int = 0
 			var cur: Vector2i = pos
 			while grid[cur + step] != TILES.Wall:
@@ -106,7 +107,7 @@ func try_generate() -> bool:
 			return false
 		
 		var picked_dir_steps: Array = valid_dir_steps.pick_random()
-		var step: Vector2i = dirs[picked_dir_steps[0]]
+		step = dirs[picked_dir_steps[0]]
 		for s in picked_dir_steps[1]:
 			pos += step
 			fixed_floor_tiles.append(pos)

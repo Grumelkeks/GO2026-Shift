@@ -53,7 +53,12 @@ func _generate():
 func _shuffle():
 	# Always use winning cup for first shuffle (Had runs with only the other cups switching)
 	cups.shuffle()
-	await _switch_cups(cups.front(), winning_cup)
+	var cup_idx: int = 0
+	var cup: FakeButton = cups[cup_idx]
+	while cup == winning_cup:
+		cup_idx += 1
+		cup = cups[cup_idx]
+	await _switch_cups(cup, winning_cup)
 	
 	for i in range(shuffle_count - 1):
 		cups.shuffle()

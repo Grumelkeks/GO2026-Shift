@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://df55dndwpy1n2" path="res://objects/fake_button/jigsaw_puzzle_fake_button.tscn" id="4_4k1m8"]
 [ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="6_tnjau"]
 [ext_resource type="Texture2D" uid="uid://dvgb4cf1a5lmq" path="res://aseprite/buttons/Button.png" id="7_b1ghb"]
-[ext_resource type="Texture2D" uid="uid://cd85ute6vwvmc" path="res://aseprite/buttons/BigButton.png" id="8_ykbq8"]
+[ext_resource type="Texture2D" uid="uid://b6yj61d8ve0q8" path="res://aseprite/buttons/JigsawBigButton.png" id="8_ykbq8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ddrjb"]
 atlas = ExtResource("3_ddrjb")

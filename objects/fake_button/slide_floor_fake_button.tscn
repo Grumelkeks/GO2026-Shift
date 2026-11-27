@@ -4,11 +4,11 @@
 [ext_resource type="Script" uid="uid://kagni3eg4eh6" path="res://objects/fake_button/slide_floor_fake_button.gd" id="2_x7357"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x7357"]
-size = Vector2(16, 16)
+size = Vector2(512, 512)
 
 [node name="SlideFloorFakeButton" unique_id=784361352 instance=ExtResource("1_k2jc2")]
 script = ExtResource("2_x7357")
-drag_distance = null
+drag_distance = 8.0
 
 [node name="Label" type="Label" parent="." index="1" unique_id=1280270590]
 anchors_preset = 8

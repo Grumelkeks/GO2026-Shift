@@ -1,12 +1,12 @@
 class_name MinigameSlidingFloor extends Minigame
 
 @onready var sliding_floor_tile_map_layer: SlidingFloorTileMapLayer = %SlidingFloorTileMapLayer
-@onready var maze_fake_button: FakeButton = %MazeFakeButton
+@onready var yes_fake_button: FakeButton = %YesFakeButton
 
 func _ready() -> void:
 	super()
 	sliding_floor_tile_map_layer.done.connect(on_sliding_floor_done)
-	maze_fake_button.pressed.connect(on_sliding_floor_done.bind(false))
+	yes_fake_button.pressed.connect(on_sliding_floor_done.bind(false))
 	_center_sliding_floor()
 	sliding_floor_tile_map_layer.create_puzzle()
 

@@ -73,7 +73,7 @@ func _move_button_to_rect():
 	var rect_size = nine_patch_rect.size
 	var middle_pos = (2 * top_left_pos + rect_size) / 2
 
-	var width : float = grid_size.x * 32 + 4
+	var width : float = grid_size.x * 32
 	var button_scale : float = width / 64.0
 	
 	big_no_button.global_position = middle_pos

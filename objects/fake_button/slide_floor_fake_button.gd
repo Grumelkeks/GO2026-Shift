@@ -26,7 +26,7 @@ func _input(event: InputEvent) -> void:
 			else:
 				move_ghost_direction.emit(SlidingFloorTileMapLayer.DIRS.Right)
 		else:
-			set_ghost_pos(Vector2.ZERO, 0.1)
+			set_ghost_pos(Vector2.ZERO, 0.05)
 
 func set_pos(pos: Vector2, duration: float = 0.0) -> void:
 	if duration <= 0:

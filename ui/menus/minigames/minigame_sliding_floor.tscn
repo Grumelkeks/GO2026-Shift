@@ -23,17 +23,17 @@ region = Rect2(0, 16, 16, 16)
 script = ExtResource("2_cb8i3")
 
 [node name="CapslockLabel" parent="VBoxContainer" parent_id_path=PackedInt32Array(1260058554) index="1" unique_id=2008907479]
-text = "Touch green grass if not! | Press Yes if yes!"
+text = "Get to the goal if not! | Press Yes if yes!"
 
 [node name="SlidingFloorTileMapLayer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=1656009898 instance=ExtResource("3_4o88h")]
 unique_name_in_owner = true
 tile_set = SubResource("TileSet_4o88h")
 
-[node name="MazeFakeButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=784361352 instance=ExtResource("5_af31l")]
+[node name="YesFakeButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=784361352 instance=ExtResource("5_af31l")]
 unique_name_in_owner = true
 position = Vector2(510, 154)
 
-[node name="Label" type="Label" parent="VBoxContainer/Control/MazeFakeButton" index="2" unique_id=2027534684]
+[node name="Label" type="Label" parent="VBoxContainer/Control/YesFakeButton" index="2" unique_id=2027534684]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -52,6 +52,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Control/MarginContainer" index="0" unique_id=1951116078]
 layout_mode = 2
@@ -85,3 +87,11 @@ stretch_mode = 3
 layout_mode = 2
 theme_type_variation = &"TodoLabel"
 text = " <- goal"
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/MarginContainer" index="1" unique_id=1789769695]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_type_variation = &"TodoLabel"
+text = "click and drag to move"
+horizontal_alignment = 1

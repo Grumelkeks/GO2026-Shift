@@ -14,7 +14,7 @@ extends Node
 	"SlidingFloor": "uid://unq8hsjw4dsq",
 	
 	"JigsawPuzzle": "uid://un6cm6po6v2u",
-	"GearShift": "uid://c4ybk5xt7njqb",
+	#"GearShift": "uid://c4ybk5xt7njqb",
 	
 }
 

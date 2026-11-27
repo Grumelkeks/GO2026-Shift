@@ -2,9 +2,24 @@
 
 [ext_resource type="PackedScene" uid="uid://c4gx7f0v7fgjr" path="res://ui/menus/app_pop_ups/app_pop_up_window.tscn" id="1_ctxhx"]
 [ext_resource type="Script" uid="uid://c6m2ckhfb2vbl" path="res://ui/menus/app_pop_ups/Files/files_app_pop_up_window.gd" id="2_rrgv4"]
+[ext_resource type="PackedScene" uid="uid://bqlypnu74jrwr" path="res://objects/clickable_file/clickable_file.tscn" id="3_ayss4"]
 
 [node name="FilesAppPopUpWindow" unique_id=136482560 instance=ExtResource("1_ctxhx")]
 script = ExtResource("2_rrgv4")
+
+[node name="DataContainer" parent="MarginContainer/NinePatchRect" parent_id_path=PackedInt32Array(1439256622) index="0" unique_id=749297957]
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 34
+
+[node name="FilesContainer" type="VBoxContainer" parent="MarginContainer/NinePatchRect/DataContainer" index="0" unique_id=22431396]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+
+[node name="ClickableFile" parent="MarginContainer/NinePatchRect/DataContainer/FilesContainer" index="0" unique_id=1361711994 instance=ExtResource("3_ayss4")]
+layout_mode = 2
+text = "e=mc^2.exe"
 
 [node name="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" parent_id_path=PackedInt32Array(1955579409) index="0" unique_id=47364533]
 text = "Einstein Files"

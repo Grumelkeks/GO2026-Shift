@@ -19,8 +19,8 @@ class_name CaesarShiftMinigame extends Minigame
 
 func _ready() -> void:
 	super()
-	no_fake_button.pressed.connect(func(): won.emit())
-	yes_fake_button.pressed.connect(func(): lost.emit())
+	no_fake_button.pressed.connect(func(): _won())
+	yes_fake_button.pressed.connect(func(): _lost())
 	
 	shift_key = randi_range(1, 25)
 	init_alphabet(alphabet_length)
@@ -28,7 +28,7 @@ func _ready() -> void:
 	move_buttons()
 
 func _set_difficulty(number : int) -> void:
-	alphabet_length -= (number * 4)
+	alphabet_length -= (number * 2)
 
 func init_alphabet(length: int) -> void:
 	alphabet_label.text = get_alphabet_string(length)
