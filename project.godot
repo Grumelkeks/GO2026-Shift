@@ -29,7 +29,6 @@ ShaderManager="*uid://bbqhq5l5qlptr"
 
 window/size/viewport_width=960
 window/size/viewport_height=540
-window/size/mode=2
 window/stretch/mode="canvas_items"
 window/vsync/vsync_mode=0
 

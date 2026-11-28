@@ -4,6 +4,7 @@ enum CLIPS {
 	Desktop,
 	Game,
 	Minigame,
+	GameEnd,
 	Silence,
 }
 
@@ -14,7 +15,7 @@ var clips_dict: Dictionary[CLIPS, String] = {
 	CLIPS.Game: "Game",
 	CLIPS.Minigame: "Minigame",
 	CLIPS.Silence: "Silence",
-	
+	CLIPS.GameEnd: "GameEnd"
 }
 
 func _ready() -> void:

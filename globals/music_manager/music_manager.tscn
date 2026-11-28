@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://0ajw3lg1yfrr" path="res://globals/music_manager/music/silence.ogg" id="4_34knp"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_ae4ak"]
-clip_count = 4
+clip_count = 5
 clip_0/name = &"Desktop"
 clip_0/stream = ExtResource("2_rn6vu")
 clip_0/auto_advance = 0
@@ -16,33 +16,24 @@ clip_1/auto_advance = 0
 clip_2/name = &"Minigame"
 clip_2/stream = ExtResource("2_rn6vu")
 clip_2/auto_advance = 0
-clip_3/name = &"Silence"
-clip_3/stream = ExtResource("4_34knp")
+clip_3/name = &"GameEnd"
+clip_3/stream = ExtResource("2_rn6vu")
 clip_3/auto_advance = 0
+clip_4/name = &"Silence"
+clip_4/stream = ExtResource("4_34knp")
+clip_4/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
 "fade_beats": 1.0,
-"fade_mode": 3,
-"from_time": 0,
-"to_time": 0
-},
-Vector2i(1, 2): {
-"fade_beats": 0.1,
 "fade_mode": 4,
 "from_time": 0,
 "to_time": 0
 },
-Vector2i(2, 1): {
-"fade_beats": 0.1,
+Vector2i(1, 3): {
+"fade_beats": 4.0,
 "fade_mode": 4,
 "from_time": 0,
 "to_time": 0
-},
-Vector2i(3, 1): {
-"fade_beats": 0.0,
-"fade_mode": 4,
-"from_time": 0,
-"to_time": 1
 }
 }
 

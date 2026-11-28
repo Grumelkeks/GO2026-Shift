@@ -161,6 +161,7 @@ func minigame_failed() -> void:
 	game_loop_container.lock_game(1.0)
 
 func _on_game_loop_container_done(won: bool) -> void:
+	MusicManager.switch_music(MusicManager.CLIPS.GameEnd)
 	tween.stop()
 	game_loop_container.disable()
 	live_v_box_container.deactivate(2.0)
