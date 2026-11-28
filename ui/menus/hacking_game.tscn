@@ -40,7 +40,7 @@ theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 48
 theme_override_constants/margin_right = 80
 
-[node name="TimingBar" type="TextureProgressBar" parent="MarginContainer2" unique_id=109082805]
+[node name="TimingBar" type="TextureProgressBar" parent="MarginContainer2" unique_id=986885116]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
 custom_maximum_size = Vector2(400, 16)
@@ -58,6 +58,7 @@ stretch_margin_bottom = 8
 texture_over = ExtResource("3_fhvjq")
 texture_progress = ExtResource("4_u433f")
 script = ExtResource("5_u433f")
+metadata/_custom_type_script = "uid://cuur7kuwqwwlh"
 
 [node name="MarginContainer3" type="MarginContainer" parent="." unique_id=1681112873]
 layout_mode = 1
