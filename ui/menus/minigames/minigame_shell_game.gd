@@ -3,9 +3,9 @@ extends Minigame
 @export var cup_number : int = 3
 @export var shuffle_count : int = 5
 @export var shuffle_time : float = 0.2
-@export var max_cup_number : int = 5
-@export var max_shuffle_count : int = 20
-@export var min_shuffle_time : float = 0.1
+@export var max_cup_number : int = 3
+@export var max_shuffle_count : int = 5
+@export var min_shuffle_time : float = 0.0
 
 @export var pause_time : float = 0.1
 @export var start_pause_time : float = 1.0
@@ -38,7 +38,7 @@ func _ready() -> void:
 func _set_difficulty(number : int) -> void:
 	cup_number += clamp(floor(float(2 * number)/3.0), 0, max_cup_number)
 	shuffle_count += clamp(number, 0, max_shuffle_count)
-	shuffle_time -= clamp(number * 0.01, min_shuffle_time, 1.0)
+	shuffle_time -= clampf(number * 0.02, min_shuffle_time, 0.1)
 
 func _generate():
 	var spawn_offset = (cup_spawn_distance * (cup_number - 1)) / 2
