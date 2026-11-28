@@ -32,8 +32,8 @@ func generate() -> void:
 	_draw_ui()
 
 func set_difficulty(number : int) -> void:
-	var extra_size_x = clamp(floor(float(number)/4), 0, 3) * 2
-	var extra_size_y = clamp(floor(float(number)/6), 0, 1) * 2
+	var extra_size_x = clamp(number, 0, 3) * 2
+	var extra_size_y = clamp(floor(float(2 * number)/3.0), 0, 1) * 2
 	# Max Size without needing to resize the PopUp is 37x17
 	field_size += Vector2i(extra_size_x, extra_size_y)
 

@@ -11,8 +11,8 @@ func _ready() -> void:
 	sliding_floor_tile_map_layer.create_puzzle()
 
 func _set_difficulty(number : int) -> void:
-	sliding_floor_tile_map_layer.grid_size = clamp(Vector2i(number * 2, number * 2), Vector2i(6, 6), Vector2i(18, 18))
-	sliding_floor_tile_map_layer.needed_steps = clamp(number, 3, 12)
+	sliding_floor_tile_map_layer.grid_size = clamp(Vector2i(number * 2, number * 2), Vector2i(6, 6), Vector2i(16, 16))
+	sliding_floor_tile_map_layer.needed_steps = clamp(number, 3, 8)
 
 func _center_sliding_floor() -> void:
 	var sliding_floor_top_center : Vector2 = sliding_floor_tile_map_layer.get_ui_size() / 2

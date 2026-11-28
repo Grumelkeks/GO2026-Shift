@@ -9,8 +9,10 @@ const LIVE = preload("uid://dpkfoh2ri3iv5")
 var healthy_lives: Array[Live]
 
 var tween: Tween
+var active: bool = false
 
 func activate(duration: float = 0.8) -> void:
+	active = true
 	if duration <= 0.0:
 		modulate = Color(1.0, 1.0, 1.0, 1.0)
 		return
@@ -19,6 +21,7 @@ func activate(duration: float = 0.8) -> void:
 	tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, 1.0), duration)
 
 func deactivate(duration: float = 0.0) -> void:
+	active = false
 	if duration <= 0.0:
 		modulate = Color(1.0, 1.0, 1.0, 0.0)
 		return
@@ -43,7 +46,9 @@ func init() -> void:
 		add_child(live)
 
 func damage_live() -> void:
-	if healthy_lives:
+	if not active:
+		return
+	if not healthy_lives.is_empty():
 		healthy_lives.pop_back().damage()
-		if healthy_lives.is_empty():
-			healthy_lives_changed.emit(healthy_lives.size())
+	if healthy_lives.is_empty():
+		healthy_lives_changed.emit(healthy_lives.size())

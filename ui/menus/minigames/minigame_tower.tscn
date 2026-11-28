@@ -12,8 +12,9 @@ region = Rect2(0, 0, 16, 16)
 
 [node name="MinigameTower" unique_id=988719515 instance=ExtResource("1_ominm")]
 script = ExtResource("2_eevyj")
-stack_count_to_finish = 3
+stack_count_to_finish = 4
 start_size = 256.0
+minigame_name = "Tower"
 
 [node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=577882459]
 layout_mode = 1

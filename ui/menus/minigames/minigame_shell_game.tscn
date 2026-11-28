@@ -15,3 +15,4 @@ pause_time = 0.1
 start_pause_time = 1.0
 cup_spawn_center = Vector2(318, 180)
 cup_spawn_distance = 106.0
+minigame_name = "ShiftingCups"

@@ -27,8 +27,7 @@ func _ready() -> void:
 	big_no_button.pressed.connect(func(): _won())
 
 func _set_difficulty(number : int) -> void:
-	@warning_ignore("integer_division")
-	var new_size: int = clamp(number/2, 2, 5)
+	var new_size: int = clamp(number, 2, 4)
 	grid_size = Vector2i(new_size, new_size)
 
 func clear() -> void:

@@ -10,6 +10,7 @@
 [node name="MinigameMaze" unique_id=1209737737 instance=ExtResource("1_4snms")]
 custom_maximum_size = Vector2(1272, 688)
 script = ExtResource("2_hj2ei")
+minigame_name = "Maze"
 
 [node name="MazeTileMapLayer" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=2005813961 instance=ExtResource("3_vwfr5")]
 unique_name_in_owner = true

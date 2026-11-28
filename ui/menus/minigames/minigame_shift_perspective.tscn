@@ -9,6 +9,7 @@
 script = ExtResource("2_hn1yl")
 sensitivity = 0.7
 max_scramble = 0.5
+minigame_name = "ButtonShift"
 
 [node name="ShiftFakeButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=784361352 instance=ExtResource("3_hn1yl")]
 unique_name_in_owner = true

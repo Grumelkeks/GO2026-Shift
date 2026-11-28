@@ -36,9 +36,9 @@ func _ready() -> void:
 	_enable_cups()
 
 func _set_difficulty(number : int) -> void:
-	cup_number += clamp(floor(float(number)/6), 0, max_cup_number)
-	shuffle_count += clamp(floor(float(number)/4), 0, max_shuffle_count)
-	shuffle_time -= clamp(float(number)/4 * 0.01, min_shuffle_time, 1.0)
+	cup_number += clamp(floor(float(2 * number)/3.0), 0, max_cup_number)
+	shuffle_count += clamp(number, 0, max_shuffle_count)
+	shuffle_time -= clamp(number * 0.01, min_shuffle_time, 1.0)
 
 func _generate():
 	var spawn_offset = (cup_spawn_distance * (cup_number - 1)) / 2

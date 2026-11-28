@@ -21,6 +21,7 @@ region = Rect2(0, 16, 16, 16)
 
 [node name="MinigameSlidingFloor" unique_id=988719515 instance=ExtResource("1_d8cyr")]
 script = ExtResource("2_cb8i3")
+minigame_name = "SlidingFloor"
 
 [node name="CapslockLabel" parent="VBoxContainer" parent_id_path=PackedInt32Array(1260058554) index="1" unique_id=2008907479]
 text = "Get to the goal if not! | Press Yes if yes!"

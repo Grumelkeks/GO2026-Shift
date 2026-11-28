@@ -12,6 +12,7 @@ var minigame: Minigame:
 func _emit_done(won : bool) -> void:
 	done.emit(won)
 	GlobalVariables.minigames_played += 1
+	GlobalVariables.increase_minigame_play_time(minigame.minigame_name)
 
 func _reset_random() -> void:
 	_reset(GlobalVariables.pick_next_minigame())

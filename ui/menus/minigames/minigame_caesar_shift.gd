@@ -28,7 +28,7 @@ func _ready() -> void:
 	move_buttons()
 
 func _set_difficulty(number : int) -> void:
-	alphabet_length -= (number * 2)
+	alphabet_length -= (number * 4)
 
 func init_alphabet(length: int) -> void:
 	alphabet_label.text = get_alphabet_string(length)

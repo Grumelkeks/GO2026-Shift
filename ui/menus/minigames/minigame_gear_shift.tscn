@@ -14,6 +14,7 @@ viewport_path = NodePath("SubViewport")
 
 [node name="MinigameGearShift" unique_id=988719515 instance=ExtResource("1_ywpu5")]
 script = ExtResource("2_hko8n")
+minigame_name = "GearShift"
 
 [node name="FakeCursorSpawnMarker" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="0" unique_id=639812382]
 position = Vector2(592, 154)

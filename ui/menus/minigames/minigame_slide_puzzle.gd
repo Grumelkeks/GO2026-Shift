@@ -35,7 +35,7 @@ func _ready() -> void:
 	_hide_big_button()
 
 func _set_difficulty(number : int) -> void:
-	scramble_count += clamp(ceil(float(number) / 2), 0, 40)
+	scramble_count += clamp(4 * number, 0, 40)
 
 #region internal logic
 func _init_grid() -> void:

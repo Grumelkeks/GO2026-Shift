@@ -35,7 +35,7 @@ func on_fake_mouse_detection_area_entered() -> void:
 		tween.tween_property(no_button, "position", target_pos, tween_duration)
 
 func _set_difficulty(number : int) -> void:
-	button_escapes += clamp(floor(float(number)/4), 0, max_button_escapes)
+	button_escapes += clamp(number, 0, max_button_escapes)
 
 func _reset_tween() -> void:
 	if tween:

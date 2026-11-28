@@ -25,6 +25,7 @@ var last_minigame : String = "ButtonsEscape"
 
 var hacking_rows_highscore : int = 0
 var minigames_played : int = 0
+var minigame_play_times: Dictionary[String, int]
 var hacking_rows_completed : int = 0
 
 var game_won: bool = false
@@ -72,3 +73,9 @@ func _semi_random_minigame() -> String:
 	unlock_minigame(next_minigame)
 	last_minigame = next_minigame # for future reference
 	return next_minigame
+
+func increase_minigame_play_time(minigame_name: String) -> void:
+	minigame_play_times.set(minigame_name, minigame_play_times.get_or_add(minigame_name, 0) + 1)
+
+func get_minigame_play_times(minigame_name: String) -> int:
+	return minigame_play_times.get_or_add(minigame_name, 0)
