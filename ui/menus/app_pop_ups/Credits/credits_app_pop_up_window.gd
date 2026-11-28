@@ -6,7 +6,13 @@ extends AppPopUpWindow
 @onready var credits: Credits = $MarginContainer/NinePatchRect/DataContainer/SubViewportContainer/SubViewport/Credits
 @onready var play_button: FakeButton = $MarginContainer/NinePatchRect/PlayButton
 
-var playing : bool = true
+var playing : bool = true:
+	set(new_value):
+		playing = new_value
+		if playing:
+			play_button.button_sprite_2d.texture = pause_texture
+		else:
+			play_button.button_sprite_2d.texture = play_texture
 
 @onready var fake_slider: FakeSlider = %FakeSlider
 
@@ -20,14 +26,13 @@ func open(data: String = "", duration: float = 0.4) -> void:
 
 func close(duration: float = 0.2) -> void:
 	super(duration)
+	_stop_playing()
 	credits.stop()
 
 func _on_fake_button_2_pressed() -> void:
 	if playing:
-		play_button.button_sprite_2d.texture = play_texture
 		_stop_playing()
 	else:
-		play_button.button_sprite_2d.texture = pause_texture
 		_play_credits()
 
 func _play_credits():

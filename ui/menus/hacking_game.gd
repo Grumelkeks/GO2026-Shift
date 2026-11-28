@@ -50,12 +50,17 @@ func _ready() -> void:
 	add_child(timer)
 	connect_sticky_key_manager()
 	live_v_box_container.healthy_lives_changed.connect(on_healthy_lives_changed)
+	
+	game_loop_container.ran_into_branch.connect(on_ran_into_branch)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("win"):
 		game_loop_container._win()
 	elif event.is_action_pressed("lose"):
 		game_loop_container._fail()
+
+func on_ran_into_branch() -> void:
+	live_v_box_container.damage_live()
 
 func connect_sticky_key_manager() -> void:
 		sticky_key_manager.activate.connect(on_sticky_key_manager_activate)
@@ -178,8 +183,10 @@ func _on_game_loop_container_done(won: bool) -> void:
 	match won:
 		true:
 			terminal_bg.show_win()
+			SoundManager.play_success()
 		false:
 			terminal_bg.show_fail()
+			SoundManager.play_fail()
 	
 	# TODO: Replace with waiting for input or something
 	await get_tree().create_timer(5.0).timeout

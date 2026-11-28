@@ -27,8 +27,8 @@ func _ready() -> void:
 	big_no_button.pressed.connect(func(): _won())
 
 func _set_difficulty(number : int) -> void:
-	var new_size: int = clamp(number, 2, 4)
-	grid_size = Vector2i(new_size, new_size)
+	var extra_size: int = clamp(floor(float(number) / 2), 0, 2)
+	grid_size += Vector2i(extra_size, extra_size)
 
 func clear() -> void:
 	for child in nine_patch_rect.get_children():

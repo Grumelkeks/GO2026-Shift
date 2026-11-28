@@ -81,6 +81,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 540.0
 grow_horizontal = 2
+mouse_filter = 1
 color = Color(0.14, 0.14, 0.14, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=1287794237]
@@ -92,6 +93,7 @@ anchor_bottom = 1.0
 offset_bottom = 539.99963
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 1
 color = Color(0.14117648, 0.14117648, 0.14117648, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=469244088]

@@ -18,7 +18,7 @@ var blocked : bool = false:
 			process_mode = Node.PROCESS_MODE_DISABLED
 
 func _ready() -> void:
-	_set_difficulty(GlobalVariables.minigames_played)
+	_set_difficulty(GlobalVariables.get_minigame_play_times(minigame_name))
 
 func _won() -> void:
 	#TODO: REMOVE

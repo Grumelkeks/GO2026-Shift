@@ -25,9 +25,9 @@ func _ready() -> void:
 	sticky_note_app_pop_up_window.activate.connect(on_sticky_note_activate)
 	inf_hack_button.deactivate()
 	
-	push_error("Reactivate for final release")
-	#files_button.deactivate()
-	#files_button.lock()
+	#push_error("Reactivate for final release")
+	files_button.deactivate()
+	files_button.lock()
 
 func on_sticky_note_activate(task: StickyKeyAppPopUpWindow.TASKS) -> void:
 	match task:

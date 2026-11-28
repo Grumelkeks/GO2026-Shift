@@ -12,6 +12,8 @@ extends Node
 @onready var correct_player: AudioStreamPlayer = %CorrectPlayer
 @onready var clickable_label_hover_player: AudioStreamPlayer = %ClickableLabelHoverPlayer
 @onready var glitch_player: AudioStreamPlayer = %GlitchPlayer
+@onready var success_player: AudioStreamPlayer = %SuccessPlayer
+@onready var fail_player: AudioStreamPlayer = %FailPlayer
 # Ambient
 @onready var loading_player: AudioStreamPlayer = %LoadingPlayer
 @onready var computer_hum_player: AudioStreamPlayer = %ComputerHumPlayer
@@ -43,6 +45,7 @@ func play_beep() -> void:
 func play_whoosh() -> void:
 	play_sound(whoosh_player)
 
+
 func play_mouse_click(time: float = 0.0) -> void:
 	play_sound(mouse_click_player, time)
 
@@ -66,6 +69,13 @@ func play_glitch() -> void:
 
 func stop_glitch() -> void:
 	stop_sound(glitch_player)
+
+func play_success() -> void:
+	play_sound(success_player)
+
+func play_fail() -> void:
+	play_sound(fail_player)
+
 
 func play_loading() -> void:
 	play_sound(loading_player)

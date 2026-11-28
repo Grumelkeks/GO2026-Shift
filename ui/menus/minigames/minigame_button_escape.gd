@@ -2,8 +2,8 @@ extends Minigame
 
 ## Number of times the button tries to escape
 @export_category("Button Escape")
-@export var button_escapes : int = 4
-@export var max_button_escapes : int = 12
+@export var button_escapes : int = 3
+@export var max_button_escapes : int = 8
 @export var button_escape_distance : int = 256
 @export var bounds: Rect2 = Rect2(Vector2(64, 48), Vector2(508, 216))
 

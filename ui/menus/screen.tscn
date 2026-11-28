@@ -71,4 +71,4 @@ scale = Vector2(1e-05, 1e-05)
 
 [node name="Startup" parent="." unique_id=99019049 instance=ExtResource("10_ihwwh")]
 layout_mode = 1
-mouse_filter = 2
+mouse_filter = 1

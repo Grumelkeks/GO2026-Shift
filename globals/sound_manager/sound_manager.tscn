@@ -25,7 +25,9 @@
 [ext_resource type="AudioStream" uid="uid://4oer8swsqkpp" path="res://globals/sound_manager/clickable_label_hover.ogg" id="21_03lfp"]
 [ext_resource type="AudioStream" uid="uid://c0538hwhslwht" path="res://sounds/glitch.mp3" id="22_3bva8"]
 [ext_resource type="AudioStream" uid="uid://bc72he4f85wmn" path="res://sounds/computer_startup.mp3" id="23_7it2u"]
+[ext_resource type="AudioStream" uid="uid://cug8csenjjltu" path="res://sounds/success.mp3" id="23_rd8jc"]
 [ext_resource type="AudioStream" uid="uid://csy8d04dpb665" path="res://sounds/turn_on.mp3" id="24_03lfp"]
+[ext_resource type="AudioStream" uid="uid://cvnkmb5vkek4l" path="res://sounds/fail.mp3" id="24_67kta"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_servx"]
 random_pitch = 1.0594631
@@ -122,6 +124,14 @@ bus = &"SoundEffects"
 [node name="GlitchPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=1380833034]
 unique_name_in_owner = true
 stream = ExtResource("22_3bva8")
+
+[node name="SuccessPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=1227604604]
+unique_name_in_owner = true
+stream = ExtResource("23_rd8jc")
+
+[node name="FailPlayer" type="AudioStreamPlayer" parent="SingleSFX" unique_id=383345766]
+unique_name_in_owner = true
+stream = ExtResource("24_67kta")
 
 [node name="Ambient" type="Node" parent="." unique_id=1305496887]
 

@@ -13,8 +13,8 @@ height = 112.0
 
 [node name="MinigameButtonEscape" unique_id=988719515 instance=ExtResource("1_s7rqo")]
 script = ExtResource("2_26tq8")
-button_escapes = 4
-max_button_escapes = 12
+button_escapes = 3
+max_button_escapes = 8
 button_escape_distance = 256
 bounds = Rect2(64, 48, 508, 216)
 tween_duration = 0.2

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://gecqceh57qmp" path="res://objects/sliding_floor_tile_map_layer/sliding_floor_tile_map_layer.tscn" id="3_4o88h"]
 [ext_resource type="Texture2D" uid="uid://8yd4e68hhwkb" path="res://aseprite/SlidingFloorTileMap.png" id="4_egy8k"]
 [ext_resource type="PackedScene" uid="uid://btb3vsna320bh" path="res://objects/fake_button/maze_fake_button.tscn" id="5_af31l"]
+[ext_resource type="Texture2D" uid="uid://dvgb4cf1a5lmq" path="res://aseprite/buttons/Button.png" id="6_ypdcs"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_af31l"]
 texture = ExtResource("4_egy8k")
@@ -33,6 +34,7 @@ tile_set = SubResource("TileSet_4o88h")
 [node name="YesFakeButton" parent="VBoxContainer/Control" parent_id_path=PackedInt32Array(1498289272) index="2" unique_id=784361352 instance=ExtResource("5_af31l")]
 unique_name_in_owner = true
 position = Vector2(510, 154)
+button_texture = ExtResource("6_ypdcs")
 
 [node name="Label" type="Label" parent="VBoxContainer/Control/YesFakeButton" index="2" unique_id=2027534684]
 anchors_preset = 15

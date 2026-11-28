@@ -19,6 +19,7 @@ pause_texture = ExtResource("3_lceqy")
 play_texture = ExtResource("7_lceqy")
 
 [node name="NinePatchRect" parent="MarginContainer" parent_id_path=PackedInt32Array(725174578) index="0" unique_id=1439256622]
+mouse_filter = 1
 texture = ExtResource("2_wmkpc")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer/NinePatchRect/DataContainer" parent_id_path=PackedInt32Array(749297957) index="0" unique_id=2021191533]
@@ -30,6 +31,7 @@ size = Vector2i(636, 286)
 render_target_update_mode = 4
 
 [node name="Credits" parent="MarginContainer/NinePatchRect/DataContainer/SubViewportContainer/SubViewport" index="0" unique_id=1948970561 instance=ExtResource("3_i8du5")]
+mouse_filter = 1
 
 [node name="Label" parent="MarginContainer/NinePatchRect/MarginContainer2" parent_id_path=PackedInt32Array(1955579409) index="0" unique_id=47364533]
 text = " credits.mp4"

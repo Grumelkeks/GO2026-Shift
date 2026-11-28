@@ -2,6 +2,7 @@ extends VBoxContainer
 class_name GameLoopContainer
 
 signal done(won: bool)
+signal ran_into_branch
 
 @export var row_count: int = 49
 @export var lock_duration: float = 1.0
@@ -88,6 +89,7 @@ func on_pointer_done() -> void:
 
 func _wrong_side() -> void:
 	SoundManager.play_error()
+	ran_into_branch.emit()
 	lock_game(lock_duration)
 
 func lock_game(duration: float) -> void:

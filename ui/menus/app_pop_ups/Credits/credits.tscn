@@ -55,7 +55,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, -700)
+offset_transform_position = Vector2(0, 540)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CreditRoll" unique_id=1861509291]
 layout_mode = 1
@@ -81,7 +81,7 @@ horizontal_alignment = 1
 [node name="Text2" type="Label" parent="CreditRoll/VBoxContainer" unique_id=1439784271]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "This is a placeholder for the game name"
+text = "A game about sticky keys"
 horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="CreditRoll/VBoxContainer" unique_id=685027362]
