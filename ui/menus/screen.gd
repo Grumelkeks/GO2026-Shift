@@ -19,6 +19,7 @@ STATE! THIS! STATE! Yes this is state property.
 @onready var desktop: Desktop = %Desktop
 
 @onready var fake_cursor_spawn_marker: FakeCursorSpawnMarker = %FakeCursorSpawnMarker
+@onready var game_close_fake_button: FakeButton = %GameCloseFakeButton
 
 var prev_state : STATES
 var state : STATES = STATES.Desktop:
@@ -58,6 +59,11 @@ var minigame_pop_up_open: bool = false:
 			
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		game_close_fake_button.area_active = false
+		game_close_fake_button.visible = false
+	game_close_fake_button.pressed.connect(func(): get_tree().quit())
+	
 	desktop.app_pressed.connect(on_desktop_app_pressed)
 	
 	connect_hacking_game()

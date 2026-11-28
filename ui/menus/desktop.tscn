@@ -140,9 +140,9 @@ scale = Vector2(1e-05, 1e-05)
 unique_name_in_owner = true
 layout_mode = 1
 offset_left = 315.0
-offset_top = -57.0
+offset_top = -25.0
 offset_right = 315.0
-offset_bottom = -57.0
+offset_bottom = -25.0
 
 [node name="FilesAppPopUpWindow" parent="AppPopUpContainer" unique_id=383067348 instance=ExtResource("18_1v8jq")]
 unique_name_in_owner = true
