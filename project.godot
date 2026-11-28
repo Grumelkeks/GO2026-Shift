@@ -13,7 +13,9 @@ config_version=5
 config/name="GO2026-Shift"
 run/main_scene="uid://db4q3fc85yfs6"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/image="uid://dwu4q825nsm24"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=200
 
 [autoload]
 
