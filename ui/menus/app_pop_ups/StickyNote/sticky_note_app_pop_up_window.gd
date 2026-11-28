@@ -24,6 +24,10 @@ var prev_shown_tasks: Array[TASKS] = [
 	TASKS.Groceries,
 ]
 
+var prev_striked_tasks: Array[TASKS] = [
+	TASKS.Groceries,
+]
+
 var shown_tasks: Array[TASKS] = [
 	TASKS.Groceries,
 	TASKS.Hack,
@@ -44,9 +48,10 @@ func update_tasks() -> void:
 	for task in shown_tasks:
 		var bbcode : String = task_text[task]
 		if completed_tasks.has(task):
-			if prev_shown_tasks.has(task):
+			if prev_striked_tasks.has(task):
 				bbcode = "-" + await strike_through(bbcode)
 			else:
+				prev_striked_tasks.append(task)
 				bbcode = "-" + await strike_through(bbcode, 1.0)
 		else:
 			bbcode = "- " + bbcode
@@ -93,14 +98,10 @@ func animate_char_removal(bbcode: String, count: int, duration: float) -> void:
 		erased_char = bbcode[bbcode.length() - 1]
 
 func show_task(task: TASKS) -> void:
+	if shown_tasks.has(task):
+		return
 	shown_tasks.append(task)
 	activate.emit(task)
-
-func force_complete_files_task(task: TASKS) -> void:
-	if completed_tasks.has(task):
-		return
-	completed_tasks.append(task)
-	show_task(task)
 
 func complete_task(task: TASKS) -> void:
 	if completed_tasks.has(task):
