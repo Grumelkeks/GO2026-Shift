@@ -54,10 +54,11 @@ func _ready() -> void:
 	game_loop_container.ran_into_branch.connect(on_ran_into_branch)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("win"):
-		game_loop_container._win()
-	elif event.is_action_pressed("lose"):
-		game_loop_container._fail()
+	if Engine.is_embedded_in_editor():
+		if event.is_action_pressed("win"):
+			game_loop_container._win()
+		elif event.is_action_pressed("lose"):
+			game_loop_container._fail()
 
 func on_ran_into_branch() -> void:
 	live_v_box_container.damage_live()

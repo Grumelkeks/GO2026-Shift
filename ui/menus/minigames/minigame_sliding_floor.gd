@@ -1,5 +1,8 @@
 class_name MinigameSlidingFloor extends Minigame
 
+@export var min_grid_size: Vector2i = Vector2i(6, 6)
+@export var min_needed_steps: int = 3
+
 @onready var sliding_floor_tile_map_layer: SlidingFloorTileMapLayer = %SlidingFloorTileMapLayer
 @onready var yes_fake_button: FakeButton = %YesFakeButton
 
@@ -11,8 +14,10 @@ func _ready() -> void:
 	sliding_floor_tile_map_layer.create_puzzle()
 
 func _set_difficulty(number : int) -> void:
-	sliding_floor_tile_map_layer.grid_size = clamp(Vector2i(number * 2, number * 2), Vector2i(6, 6), Vector2i(16, 16))
-	sliding_floor_tile_map_layer.needed_steps = clamp(number, 3, 8)
+	var extra_grid_size: Vector2i = clamp(Vector2i(number * 2, number * 2), Vector2i(0, 0), Vector2i(8, 8))
+	sliding_floor_tile_map_layer.grid_size = min_grid_size + extra_grid_size
+	var extra_needed_steps : int = clamp(number, 0, 5)
+	sliding_floor_tile_map_layer.needed_steps = min_needed_steps + extra_needed_steps
 
 func _center_sliding_floor() -> void:
 	var sliding_floor_top_center : Vector2 = sliding_floor_tile_map_layer.get_ui_size() / 2

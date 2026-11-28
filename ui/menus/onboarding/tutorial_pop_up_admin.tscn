@@ -56,7 +56,8 @@ texture = ExtResource("4_tdhik")
 [node name="Label2" type="Label" parent="MarginContainer/NinePatchRect/DataContainer/VBoxContainer" index="2" unique_id=2092004588]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Losing a minigame damages one computerchip!
+text = "Losing a minigame or choosing the wrong side
+damages one computerchip!
 
 Damaging ALL chips makes you FAIL instantly!"
 horizontal_alignment = 1

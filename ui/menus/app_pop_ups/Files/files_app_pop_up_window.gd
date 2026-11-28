@@ -7,5 +7,7 @@ func _ready() -> void:
 	connect_files()
 
 func connect_files() -> void:
-	for file: ClickableFile in files_container.get_children():
-		file.activate()
+	for file in files_container.get_children():
+		var clickable_file : ClickableFile = file as ClickableFile
+		if clickable_file:
+			clickable_file.activate()

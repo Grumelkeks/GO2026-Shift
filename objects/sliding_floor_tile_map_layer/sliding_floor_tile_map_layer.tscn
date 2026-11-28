@@ -3,6 +3,11 @@
 [ext_resource type="TileSet" uid="uid://dif4irrxke63q" path="res://objects/maze_tile_map_layer/maze_tile_set.tres" id="1_ga7js"]
 [ext_resource type="Script" uid="uid://c2m25k64oothm" path="res://objects/sliding_floor_tile_map_layer/sliding_floor_tile_map_layer.gd" id="2_2cxbj"]
 [ext_resource type="PackedScene" uid="uid://dtnmv0qw8wgpq" path="res://objects/fake_button/slide_floor_fake_button.tscn" id="3_lumav"]
+[ext_resource type="PackedScene" uid="uid://c2a1ftal4884" path="res://objects/fake_button/fake_button.tscn" id="4_uvyka"]
+[ext_resource type="Texture2D" uid="uid://u3odnjla5f1k" path="res://aseprite/RewindButton.png" id="5_jxgwt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o40kw"]
+radius = 8.0
 
 [node name="SlidingFloorTileMapLayer" type="TileMapLayer" unique_id=1215251699]
 tile_set = ExtResource("1_ga7js")
@@ -11,3 +16,11 @@ metadata/_custom_type_script = "uid://c2m25k64oothm"
 
 [node name="SlideFloorFakeButton" parent="." unique_id=784361352 instance=ExtResource("3_lumav")]
 unique_name_in_owner = true
+
+[node name="RewindButton" parent="." unique_id=344527765 instance=ExtResource("4_uvyka")]
+unique_name_in_owner = true
+position = Vector2(-8, -8)
+button_texture = ExtResource("5_jxgwt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RewindButton" unique_id=1927404797]
+shape = SubResource("CircleShape2D_o40kw")

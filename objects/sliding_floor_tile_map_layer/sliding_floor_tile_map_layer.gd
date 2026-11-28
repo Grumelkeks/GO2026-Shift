@@ -37,6 +37,7 @@ enum TILES {
 }
 
 @onready var slide_floor_fake_button: SlideFloorFakeButton = %SlideFloorFakeButton
+@onready var rewind_button: FakeButton = %RewindButton
 
 var grid: Dictionary[Vector2i, TILES] = {}
 var start_pos: Vector2i
@@ -45,10 +46,11 @@ var goal_pos: Vector2i
 func _ready() -> void:
 	slide_floor_fake_button.move_direction.connect(on_move_direction)
 	slide_floor_fake_button.move_ghost_direction.connect(on_move_ghost_direction)
+	
+	rewind_button.pressed.connect(on_rewind_pressed)
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		create_puzzle()
+func on_rewind_pressed() -> void:
+	create_puzzle()
 
 func on_move_direction(dir: DIRS) -> void:
 	slide_tile_and_update(grid.find_key(TILES.Tile), dir)
