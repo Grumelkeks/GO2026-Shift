@@ -146,7 +146,6 @@ func start_game_lives() -> void:
 
 func on_healthy_lives_changed(healthy_lives: int) -> void:
 	if healthy_lives <= 0:
-		live_v_box_container.deactivate(2.0)
 		game_lost()
 
 func _reset_tween() -> void:
@@ -164,6 +163,7 @@ func minigame_failed() -> void:
 func _on_game_loop_container_done(won: bool) -> void:
 	tween.stop()
 	game_loop_container.disable()
+	live_v_box_container.deactivate(2.0)
 	
 	ShaderManager.activate_error()
 	await get_tree().create_timer(0.3).timeout

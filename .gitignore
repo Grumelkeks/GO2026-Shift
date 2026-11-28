@@ -4,3 +4,6 @@
 
 .import/
 *.tmp
+
+/exports/Windows
+/exports/Linux
