@@ -144,13 +144,13 @@ func on_game_done(won: bool) -> void:
 					GlobalVariables.game_won = true
 					desktop.sticky_note_app_pop_up_window.complete_task(StickyKeyAppPopUpWindow.TASKS.Hack)
 				HackingGame.MODES.Admin:
-					desktop.sticky_note_app_pop_up_window.show_task(StickyKeyAppPopUpWindow.TASKS.Files)
+					desktop.sticky_note_app_pop_up_window.force_complete_files_task(StickyKeyAppPopUpWindow.TASKS.Files)
 					GlobalVariables.admin_game_won = true
 					desktop.sticky_note_app_pop_up_window.complete_task(StickyKeyAppPopUpWindow.TASKS.InfHack)
 		false:
 			match hacking_game.current_mode:
 				HackingGame.MODES.Admin:
-					desktop.sticky_note_app_pop_up_window.show_task(StickyKeyAppPopUpWindow.TASKS.Files)
+					desktop.sticky_note_app_pop_up_window.force_complete_files_task(StickyKeyAppPopUpWindow.TASKS.Files)
 	state = prev_state
 
 func on_minigame_done(won: bool) -> void:

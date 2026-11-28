@@ -92,9 +92,15 @@ func animate_char_removal(bbcode: String, count: int, duration: float) -> void:
 		delete_label(temp_label)
 		erased_char = bbcode[bbcode.length() - 1]
 
-func show_task(task: TASKS) -> void:	
+func show_task(task: TASKS) -> void:
 	shown_tasks.append(task)
 	activate.emit(task)
+
+func force_complete_files_task(task: TASKS) -> void:
+	if completed_tasks.has(task):
+		return
+	completed_tasks.append(task)
+	show_task(task)
 
 func complete_task(task: TASKS) -> void:
 	if completed_tasks.has(task):
