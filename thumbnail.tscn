@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b7su6xndni0nw"]
+
+[ext_resource type="Texture2D" uid="uid://b5stlmwm72v4r" path="res://aseprite/CoverImage.png" id="1_fcgxq"]
+[ext_resource type="Script" uid="uid://bg1rfygokvdhy" path="res://thumbnail.gd" id="2_qpapm"]
+
+[node name="Thumbnail" type="TextureRect" unique_id=173937998]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fcgxq")
+stretch_mode = 5
+script = ExtResource("2_qpapm")
