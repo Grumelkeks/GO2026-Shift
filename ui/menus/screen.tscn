@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bcak5mp18dghp" path="res://ui/menus/minigame_pop_up.tscn" id="9_4crq8"]
 [ext_resource type="Texture2D" uid="uid://p2coba673g0" path="res://aseprite/GameCloseButton.png" id="9_ihwwh"]
 [ext_resource type="Script" uid="uid://cm163k627b2m3" path="res://objects/fake_cursor_spawn_marker/fake_cursor_spawn_marker.gd" id="9_pqmom"]
+[ext_resource type="Script" uid="uid://bg1rfygokvdhy" path="res://screenshots/screenshot_taker.gd" id="10_1m65g"]
 [ext_resource type="PackedScene" uid="uid://ogt2434b57le" path="res://ui/menus/onboarding/startup.tscn" id="10_ihwwh"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_l0bqs"]
@@ -76,6 +77,7 @@ scale = Vector2(1e-05, 1e-05)
 
 [node name="GameCloseFakeButton" parent="." unique_id=784361352 instance=ExtResource("8_1qwq6")]
 unique_name_in_owner = true
+visible = false
 position = Vector2(896, 64)
 scale = Vector2(2, 2)
 button_texture = ExtResource("9_ihwwh")
@@ -86,3 +88,7 @@ shape = SubResource("CircleShape2D_1vivr")
 [node name="Startup" parent="." unique_id=99019049 instance=ExtResource("10_ihwwh")]
 layout_mode = 1
 mouse_filter = 1
+
+[node name="ScreenshotTaker" type="Node" parent="." unique_id=2062507012]
+script = ExtResource("10_1m65g")
+metadata/_custom_type_script = "uid://bg1rfygokvdhy"

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b7su6xndni0nw"]
+
+[ext_resource type="Script" uid="uid://bg1rfygokvdhy" path="res://screenshots/screenshot_taker.gd" id="1_j6lsi"]
+
+[node name="ScreenshotTaker" type="Node" unique_id=672394395]
+script = ExtResource("1_j6lsi")
+metadata/_custom_type_script = "uid://bg1rfygokvdhy"
