@@ -31,7 +31,7 @@ text = "Are you new to hacking? Here's how it works:
                           obstacles!
 The controls are:
 - [shift] for left
-- [Y] for right
+- [Y] or [Z] for right
 The mouse might be needed...
 DON'T LET POP-UPS DISTRACT YOU!"
 horizontal_alignment = 1
